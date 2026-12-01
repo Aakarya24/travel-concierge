@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aura Voyages Travel Concierge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- PWA & Mobile Meta -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00183c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aura Voyages Concierge">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+">
+
+  <!-- Firebase SDKs for Real-Time Firestore Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <style>
+  :root {
+    color-scheme: light;
+    --navy-dark: #00183c;
+    --navy: #00265f;
+    --navy-mid: #0040b8;
+    --navy-light: #0051e9;
+    --gold: #F5C542;
+    --gold-dark: #D4A373;
+    --gold-soft: #FEF9C3;
+    --page: #F8FAFC;
+    --surface: #FFFFFF;
+    --card: #FFFFFF;
+    --line: #E2E8F0;
+    --line-soft: #EEF2F6;
+    --line-gold: rgba(245, 197, 66, 0.4);
+    --text-main: #071E3D;
+    --text-muted: #4A5B6E;
+    --text-faint: #7B8CA0;
+    --ok: #10B981;
+    --ok-wash: #ECFDF5;
+    --ok-border: #A7F3D0;
+    --wa: #25D366;
+    --wa-dark: #128C7E;
+    --bad: #EF4444;
+    --bad-wash: #FEE2E2;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 8px;
+    --font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --shadow-sm: 0 2px 6px rgba(7, 30, 61, 0.04);
+    --shadow-md: 0 6px 18px rgba(7, 30, 61, 0.08);
+    --shadow-lg: 0 12px 32px rgba(7, 30, 61, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--navy-dark);
+    color: var(--text-main);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--page);
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* =========================================================================
+     SCREEN 1: TRIP ID ENTRY / ROOT WELCOME
+     ========================================================================= */
+  #view-entry {
+    display: none;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 20%, #00265f 0%, #00183c 80%);
+    color: #fff;
+    padding: 40px 24px 30px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #view-entry.on { display: flex; animation: fadeIn 0.3s ease-out; }
+  .entry-logo {
+    width: 170px;
+    height: auto;
+    margin-bottom: 24px;
+  }
+  .entry-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid var(--line-gold);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  .entry-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .entry-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    max-width: 340px;
+    margin-bottom: 28px;
+  }
+  .entry-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--r-lg);
+    padding: 24px 20px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .entry-input {
+    width: 100%;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--navy-dark);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    outline: 0;
+    text-transform: uppercase;
+  }
+  .entry-input::placeholder {
+    color: var(--text-faint);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .btn-entry {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: 0;
+    border-radius: var(--r-sm);
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: var(--font);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245, 197, 66, 0.4);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-entry:active { transform: scale(0.98); }
+  .entry-quick {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .entry-quick-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-top: 6px;
+    cursor: pointer;
+  }
+
+  /* =========================================================================
+     SCREEN 2: LUXURY CONCIERGE PORTAL (MINIMALIST & CLASSY)
+     ========================================================================= */
+  #view-portal {
+    display: none;
+    min-height: 100vh;
+    padding-bottom: 40px;
+    background: var(--page);
+  }
+  #view-portal.on { display: block; animation: fadeIn 0.25s ease-out; }
+
+  /* Top Header on NAVY BLUE BACKGROUND (White/light-blue logo pops brilliantly!) */
+  .portal-header {
+    background: var(--navy-dark);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .header-brand img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+  .header-trip-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid var(--line-gold);
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  /* Minimalist circular WhatsApp Chat Icon Button */
+  .btn-chat-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--wa);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    transition: transform 0.15s;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+  .btn-chat-circle:active { transform: scale(0.92); }
+
+  /* Minimalist Hero: Overview at a glance */
+  .portal-hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 24px 20px 28px;
+    border-radius: 0 0 24px 24px;
+    position: relative;
+    box-shadow: var(--shadow-md);
+  }
+  .client-greeting {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-destination {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  /* 3 Key Metadata Badges: Duration, Destination, Dates */
+  .meta-pills-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .meta-pill {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .meta-pill small {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2px;
+  }
+  .meta-pill b {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .live-pill {
+    background: rgba(16, 185, 129, 0.2);
+    color: #A7F3D0;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+    display: inline-block;
+  }
+
+  /* =========================================================================
+     SEGMENT SELECTION PANELS (Interactive Minimalist Grid)
+     ========================================================================= */
+  .panels-container {
+    padding: 20px 18px;
+  }
+  .panels-intro {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panels-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .panel-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+  }
+  .panel-card:active {
+    transform: scale(0.98);
+  }
+  .panel-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF5 100%);
+    border: 1.5px solid var(--gold);
+  }
+  .panel-icon-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-icon {
+    font-size: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(245, 197, 66, 0.16), rgba(0, 38, 95, 0.05));
+    border: 1px solid rgba(245, 197, 66, 0.25);
+    display: grid;
+    place-items: center;
+  }
+  .panel-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 12px;
+    background: var(--page);
+    color: var(--navy-mid);
+    border: 1px solid var(--line);
+  }
+  .panel-card.featured .panel-badge {
+    background: var(--gold-soft);
+    color: #92400E;
+    border-color: var(--gold);
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .panel-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+
+  /* =========================================================================
+     FOCUSED SEGMENT VIEWS (Clean & Distraction-Free Modal / Fullsheet)
+     ========================================================================= */
+  .segment-sheet {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--page);
+    z-index: 2000;
+    overflow-y: auto;
+    padding-bottom: 60px;
+  }
+  .segment-sheet.on { display: block; animation: slideUp 0.25s ease-out; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .sheet-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btn-sheet-back {
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .sheet-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .sheet-body {
+    padding: 20px 18px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* Details inside segments */
+  .card-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  /* Buttons inside segments */
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 2px 6px rgba(245, 197, 66, 0.35);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Flight pass styling */
+  .pass-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .pass-head {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pass-route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .pass-code {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  /* "Show to Driver" Fullscreen Card */
+  #driver-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 24, 60, 0.9);
+    backdrop-filter: blur(14px);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #driver-modal.on { display: flex; animation: fadeIn 0.15s ease-out; }
+  .driver-card-box {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px;
+    padding: 24px 22px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .driver-local-script {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy-dark);
+    line-height: 1.25;
+    background: var(--page);
+    padding: 18px 14px;
+    border-radius: 16px;
+    border: 2px dashed var(--line);
+    margin: 14px 0;
+    word-break: break-word;
+  }
+
+  /* Checklist items */
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .check-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--navy);
+  }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- =========================================================================
+       SCREEN 1: TRIP CODE ENTRY (When user visits root concierge.auravoyages.example)
+       ========================================================================= -->
+  <section id="view-entry">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjRjVDNTQyIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iIzAwMTgzQyIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjRjVDNTQyIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI0ZGRkZGRiIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Y1QzU0MiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjQ0JENUUxIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5QUklWQVRFIENMSUVOVCBQT1JUQUw8L3RleHQ+Cjwvc3ZnPg==" alt="Aura Voyages" class="entry-logo" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+'">
+    <span class="entry-tag">VIP Concierge Portal</span>
+    <h1 class="entry-title">Your Journey Awaits</h1>
+    <p class="entry-subtitle">Enter your private Aura Voyages Trip Code to access your real-time itinerary, confirmed bookings, and live concierge tools.</p>
+    
+    <div class="entry-card">
+      <input type="text" id="entry-trip-input" class="entry-input" placeholder="e.g. HM-DEMO-2026" maxlength="20" autofocus>
+      <button type="button" class="btn-entry" id="entry-submit-btn">Open My Concierge →</button>
+    </div>
+
+    <div class="entry-quick">
+      <span>Demo Access:</span><br>
+      <button type="button" class="entry-quick-btn" data-code="HM-DEMO-2026">HM-DEMO-2026 (Switzerland Alpine Retreat)</button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SCREEN 2: MINIMALIST CONCIERGE DASHBOARD
+       ========================================================================= -->
+  <section id="view-portal">
+    <!-- Luxury Header on NAVY BLUE BACKGROUND -->
+    <header class="portal-header">
+      <a href="#" class="header-brand" id="btn-back-to-entry" title="Switch or exit trip">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjRjVDNTQyIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iIzAwMTgzQyIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjRjVDNTQyIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI0ZGRkZGRiIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Y1QzU0MiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjQ0JENUUxIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5QUklWQVRFIENMSUVOVCBQT1JUQUw8L3RleHQ+Cjwvc3ZnPg==" alt="Aura Voyages" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+'">
+      </a>
+      <div class="header-trip-badge" id="portal-trip-code" title="Click to switch trip">
+        <span>HM-LCT-1203</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <!-- WhatsApp / Chat Icon -->
+      <a href="#" class="btn-chat-circle" id="btn-wa-chat" target="_blank" rel="noopener" aria-label="Chat with Concierge on WhatsApp">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.04c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a7.92 7.92 0 0 1-1.22-4.27c0-4.41 3.59-8 8-8 2.14 0 4.15.83 5.66 2.34a7.95 7.95 0 0 1 2.34 5.66c0 4.41-3.59 8-8 8z"/></svg>
+      </a>
+    </header>
+
+    <!-- Minimalist Hero Card: Overview Only -->
+    <div class="portal-hero">
+      <div class="client-greeting">
+        <span style="font-size:14px">✨</span> <span id="portal-greeting">Welcome, Mr. Julian Sterling</span>
+      </div>
+      <h1 class="hero-destination" id="portal-title">Laos, Cambodia & Thailand</h1>
+      
+      <!-- 3 Key Metadata Badges: Duration, Destination, Dates -->
+      <div class="meta-pills-row">
+        <div class="meta-pill">
+          <small>Duration</small>
+          <b id="meta-duration">10 Days</b>
+        </div>
+        <div class="meta-pill">
+          <small>Destinations</small>
+          <b id="meta-destinations">3 Countries</b>
+        </div>
+        <div class="meta-pill">
+          <small>Travel Dates</small>
+          <b id="meta-dates">3–12 Dec</b>
+        </div>
+      </div>
+
+      <div class="status-ribbon">
+        <span id="portal-countdown">✈️ 9 days to departure</span>
+        <span class="live-pill"><span class="live-dot"></span> LIVE CONCIERGE</span>
+      </div>
+    </div>
+
+    <!-- Segment Selection Panels: Choose what to see -->
+    <div class="panels-container">
+      <div class="panels-intro">
+        <span>Trip Portals & Segments</span>
+        <span style="font-size:11px;color:var(--gold-dark);cursor:pointer" id="btn-feedback">⭐ Rate Experience</span>
+      </div>
+
+      <div class="panels-grid">
+        <!-- Panel 1: Day-by-Day Itinerary (Featured) -->
+        <div class="panel-card featured" data-sheet="itinerary">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🗓️</span>
+            <span class="panel-badge">Full Timeline</span>
+          </div>
+          <div>
+            <div class="panel-title">Day-by-Day Journey</div>
+            <div class="panel-desc">Daily sightseeing timeline, dress code & highlights.</div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Flights & Boarding Passes -->
+        <div class="panel-card" data-sheet="flights">
+          <div class="panel-icon-row">
+            <span class="panel-icon">✈️</span>
+            <span class="panel-badge" id="badge-flights-count">3 Flights</span>
+          </div>
+          <div>
+            <div class="panel-title">Flight Tickets</div>
+            <div class="panel-desc">PNRs, departure times & terminals.</div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Hotels & Driver Scripts -->
+        <div class="panel-card" data-sheet="hotels">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🛏️</span>
+            <span class="panel-badge" id="badge-hotels-count">2 Stays</span>
+          </div>
+          <div>
+            <div class="panel-title">Hotels & Resorts</div>
+            <div class="panel-desc">Vouchers & "Show to Driver" cards.</div>
+          </div>
+        </div>
+
+        <!-- Panel 3b: Tours & Activities -->
+        <div class="panel-card" data-sheet="tours">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🎟️</span>
+            <span class="panel-badge" id="badge-tours-count">0 Tours</span>
+          </div>
+          <div>
+            <div class="panel-title">Tours & Activities</div>
+            <div class="panel-desc">Confirmations, timings & vouchers.</div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Transfers -->
+        <div class="panel-card" data-sheet="chauffeur">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🚐</span>
+            <span class="panel-badge" id="badge-transfers-count">VIP Fleet</span>
+          </div>
+          <div>
+            <div class="panel-title">Transfers</div>
+            <div class="panel-desc">Pick-up/drop-off timings, vehicles & driver.</div>
+          </div>
+        </div>
+
+        <!-- Panel 4b: Local Greetings & Essential Phrases -->
+        <div class="panel-card featured" data-sheet="phrases">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🗣️</span>
+            <span class="panel-badge" id="badge-phrases-count">Native & Audio</span>
+          </div>
+          <div>
+            <div class="panel-title">Local Greetings & Phrases</div>
+            <div class="panel-desc">Essential greetings, taxi directions, dining & courtesy in local script with audio pronunciation.</div>
+          </div>
+        </div>
+
+        <!-- Panel 5: Local Sights & Dining -->
+        <div class="panel-card" data-sheet="explore">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🏛️</span>
+            <span class="panel-badge">Sights & Food</span>
+          </div>
+          <div>
+            <div class="panel-title">Local Sights & Dining</div>
+            <div class="panel-desc">Handpicked monuments, sights, cafes & fine dining.</div>
+          </div>
+        </div>
+
+        <!-- Panel 6: Essential Documents & Locker -->
+        <div class="panel-card featured" data-sheet="documents">
+          <div class="panel-icon-row">
+            <span class="panel-icon">📑</span>
+            <span class="panel-badge" id="badge-docs-count">VIP Locker</span>
+          </div>
+          <div>
+            <div class="panel-title">Essential Documents</div>
+            <div class="panel-desc">Passports, approved e-visas, insurance policy & e-vouchers.</div>
+          </div>
+        </div>
+
+        <!-- Panel 6: Live Weather -->
+        <div class="panel-card" data-sheet="weather">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🌤️</span>
+            <span class="panel-badge" id="badge-weather-temp">28°C Live</span>
+          </div>
+          <div>
+            <div class="panel-title">Live Weather</div>
+            <div class="panel-desc">Satellite forecast & packing tips.</div>
+          </div>
+        </div>
+
+        <!-- Panel 7: Currency Converter -->
+        <div class="panel-card" data-sheet="currency">
+          <div class="panel-icon-row">
+            <span class="panel-icon">💱</span>
+            <span class="panel-badge">Live FX</span>
+          </div>
+          <div>
+            <div class="panel-title">Currency Calc</div>
+            <div class="panel-desc">Instant foreign to INR conversion.</div>
+          </div>
+        </div>
+
+        <!-- Panel 8: Before-You-Fly Checklist -->
+        <div class="panel-card" data-sheet="checklist">
+          <div class="panel-icon-row">
+            <span class="panel-icon">📋</span>
+            <span class="panel-badge" id="badge-checklist-pct">Ready</span>
+          </div>
+          <div>
+            <div class="panel-title">Fly Checklist</div>
+            <div class="panel-desc">Packing, e-visas & roaming prep.</div>
+          </div>
+        </div>
+
+        <!-- Panel 9: 24/7 Assistance & Embassies -->
+        <div class="panel-card" data-sheet="sos">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🆘</span>
+            <span class="panel-badge">Priority SOS</span>
+          </div>
+          <div>
+            <div class="panel-title">24x7 Assistance</div>
+            <div class="panel-desc">Direct hotline, hospital & embassy.</div>
+          </div>
+        </div>
+
+        <!-- Panel 10: Miles Bank Loyalty Privilege -->
+        <div class="panel-card featured" data-sheet="miles">
+          <div class="panel-icon-row">
+            <span class="panel-icon">🎫</span>
+            <span class="panel-badge">Aura Voyages VIP</span>
+          </div>
+          <div>
+            <div class="panel-title">Frequent Flyer Miles Bank</div>
+            <div class="panel-desc">Accrue miles on every flight segment. Tap to submit boarding passes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SCREEN 3: FOCUSED DETAIL SHEETS (One segment open at a time)
+       ========================================================================= -->
+
+  <!-- SHEET 1: ITINERARY -->
+  <div class="segment-sheet" id="sheet-itinerary">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Day-by-Day Journey</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="itinerary-body"></div>
+  </div>
+
+  <!-- SHEET 2: FLIGHTS -->
+  <div class="segment-sheet" id="sheet-flights">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Flight Tickets & PNRs</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="flights-body"></div>
+  </div>
+
+  <!-- SHEET 3: HOTELS -->
+  <div class="segment-sheet" id="sheet-hotels">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Hotels & Stays</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="hotels-body"></div>
+  </div>
+
+  <!-- SHEET 3b: TOURS -->
+  <div class="segment-sheet" id="sheet-tours">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Tours & Activities</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="tours-body"></div>
+  </div>
+
+  <!-- SHEET 4: TRANSFERS -->
+  <div class="segment-sheet" id="sheet-chauffeur">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Transfers</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="chauffeur-body"></div>
+  </div>
+
+  <!-- SHEET 5: CURATED EXPLORE -->
+  <div class="segment-sheet" id="sheet-explore">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Local Sights & Dining</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body">
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px" id="reco-filter-chips">
+        <button type="button" class="btn-outline btn-gold" data-rk="All">All</button>
+        <button type="button" class="btn-outline" data-rk="See">📍 Sights</button>
+        <button type="button" class="btn-outline" data-rk="Eat">🍽️ Dining</button>
+        <button type="button" class="btn-outline" data-rk="Café">☕ Cafes</button>
+      </div>
+      <div id="explore-body"></div>
+    </div>
+  </div>
+
+  <!-- SHEET: ESSENTIAL DOCUMENTS & LOCKER -->
+  <div class="segment-sheet" id="sheet-documents">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Essential Documents</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body">
+      <div style="background:linear-gradient(135deg, #00183c, #00265f);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;border:1px solid rgba(245,197,66,0.3)">
+        <span style="font-size:26px">🔐</span>
+        <div style="font-size:12px;line-height:1.4">
+          <b style="color:var(--gold);display:block;font-size:13px;letter-spacing:0.3px">Offline VIP Document Locker</b>
+          Stored securely in device cache. Accessible at 35,000 ft or anywhere with zero roaming data.
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px" id="docs-filter-chips">
+        <button type="button" class="btn-outline btn-gold" data-dk="All">All Docs</button>
+        <button type="button" class="btn-outline" data-dk="Passport">🛂 Passports</button>
+        <button type="button" class="btn-outline" data-dk="E-Visa">📄 E-Visas</button>
+        <button type="button" class="btn-outline" data-dk="Insurance">🛡️ Insurance</button>
+        <button type="button" class="btn-outline" data-dk="Ticket">✈️ E-Tickets</button>
+        <button type="button" class="btn-outline" data-dk="Hotel">🏨 Hotel Vouchers</button>
+      </div>
+
+      <div id="documents-body"></div>
+    </div>
+  </div>
+
+  <!-- SHEET: LOCAL GREETINGS & ESSENTIAL PHRASES -->
+  <div class="segment-sheet" id="sheet-phrases">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Local Greetings & Useful Phrases</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body">
+      <!-- Destination Tabs -->
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px" id="phrases-country-tabs"></div>
+      
+      <!-- Category Filter Chips -->
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px" id="phrases-cat-chips">
+        <button type="button" class="btn-outline btn-gold" data-pk="All">All Phrases</button>
+        <button type="button" class="btn-outline" data-pk="Greetings">👋 Greetings</button>
+        <button type="button" class="btn-outline" data-pk="Courtesy">🙏 Courtesy</button>
+        <button type="button" class="btn-outline" data-pk="Chauffeur">🚕 Taxi & Chauffeur</button>
+        <button type="button" class="btn-outline" data-pk="Dining">🍽️ Dining</button>
+        <button type="button" class="btn-outline" data-pk="Emergency">🚨 Emergency</button>
+      </div>
+
+      <div id="phrases-body"></div>
+    </div>
+  </div>
+
+  <!-- Phrase Full-Screen Modal for Showing to Driver / Local -->
+  <div class="modal-overlay" id="phrase-zoom-modal" style="display:none;position:fixed;inset:0;background:rgba(0,18,48,0.92);z-index:9999;align-items:center;justify-content:center;padding:24px;text-align:center">
+    <div style="background:#fff;border-radius:24px;padding:32px 24px;max-width:420px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.5)">
+      <div style="font-size:12px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px" id="pz-cat">Show to Driver / Local</div>
+      <div style="font-size:36px;font-weight:900;color:var(--navy);margin:16px 0 8px;line-height:1.2" id="pz-local">ສະບາຍດີ</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gold-dark)" id="pz-phonetic">Sa-bai-dee</div>
+      <div style="font-size:15px;color:var(--text-muted);margin:8px 0 20px" id="pz-en">Hello / Good Day</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button type="button" class="btn-gold" id="pz-speak-btn" style="padding:10px 20px">🔊 Listen</button>
+        <button type="button" class="btn-outline" id="pz-close-btn" style="padding:10px 20px">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 6: WEATHER -->
+  <div class="segment-sheet" id="sheet-weather">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Live Weather & Climate</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="weather-body"></div>
+  </div>
+
+  <!-- SHEET 7: CURRENCY -->
+  <div class="segment-sheet" id="sheet-currency">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Live Currency Converter</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="currency-body"></div>
+  </div>
+
+  <!-- SHEET 8: CHECKLIST -->
+  <div class="segment-sheet" id="sheet-checklist">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Before-You-Fly Checklist</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="checklist-body"></div>
+  </div>
+
+  <!-- SHEET 9: 24/7 SOS -->
+  <div class="segment-sheet" id="sheet-sos">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">24x7 Assistance & Embassies</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="sos-body"></div>
+  </div>
+
+  <!-- SHEET 10: MILES BANK -->
+  <div class="segment-sheet" id="sheet-miles">
+    <div class="sheet-top">
+      <button type="button" class="btn-sheet-back">← Overview</button>
+      <span class="sheet-title">Miles Bank Privilege</span>
+      <div style="width:40px"></div>
+    </div>
+    <div class="sheet-body" id="miles-body"></div>
+  </div>
+
+</div>
+
+<!-- Fullscreen "Show to Driver" Modal -->
+<div id="driver-modal">
+  <div class="driver-card-box">
+    <div style="font-size:11px;font-weight:700;color:var(--navy-mid);letter-spacing:1px;text-transform:uppercase">🚕 Show to Taxi Driver</div>
+    <div class="driver-local-script" id="modal-local-script">ໂຮງແຮມ ອະວານີ ຫຼວງພະບາງ</div>
+    <h3 style="font-size:18px;font-weight:800;color:var(--navy)" id="modal-hotel-name">Avani+ Luang Prabang</h3>
+    <p style="font-size:12.5px;color:var(--text-muted);margin:4px 0 16px" id="modal-hotel-addr">Setthathirath Road, Luang Prabang, Laos</p>
+    <button type="button" class="btn-gold" style="width:100%;justify-content:center;padding:12px" id="modal-close-btn">✓ Close Card</button>
+  </div>
+</div>
+
+<!-- Fullscreen Voucher & Itinerary PDF Viewer Modal -->
+<style>
+  #voucher-viewer-modal { display:none; position:fixed; inset:0; background:rgba(0,17,43,0.88); backdrop-filter:blur(6px); z-index:2500; align-items:center; justify-content:center; padding:16px; }
+  #voucher-viewer-modal.on { display:flex; }
+</style>
+<div id="voucher-viewer-modal">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,0.5)">
+    <div style="background:var(--navy-dark);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div style="min-width:0">
+        <div id="vv-subtitle" style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.8px">VOUCHER</div>
+        <div id="vv-title" style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Document</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <a id="vv-download" href="#" download="document" class="btn-gold" style="padding:5px 10px;font-size:11px;text-decoration:none">⬇️ Save</a>
+        <button type="button" id="vv-close" style="background:rgba(255,255,255,0.15);color:#fff;border:0;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">✕</button>
+      </div>
+    </div>
+    <div id="vv-content" style="flex:1;overflow:auto;background:#F1F5F9;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   CORE CLIENT CONCIERGE ENGINE
+   ========================================================================= */
+
+const BLANK_TRIP_TEMPLATE = {
+  client: "",
+  firstName: "",
+  clientPhone: "",
+  whatsapp: "",
+  tripRef: "",
+  title: "VIP Travel Concierge",
+  start: "",
+  end: "",
+  route: "",
+  country: "",
+  flags: [],
+  travellers: [],
+  letter: "",
+  letterFrom: "Aura Voyages Concierge Team",
+  days: [],
+  flights: [],
+  hotels: [],
+  tours: [],
+  chauffeurs: [],
+  recos: [],
+  currencies: [],
+  itineraryPdf: null,
+  checklist: [
+    "Valid passport with minimum 6 months validity",
+    "International credit cards with zero forex fee enabled",
+    "Aura Voyages Concierge saved on WhatsApp (+1 555 019 2834)"
+  ],
+  sos: [
+    { name: "Aura Voyages 24/7 VIP Concierge", phone: "+1 555 019 2834" }
+  ],
+  documents: [],
+  phrases: []
+};
+
+const DEMO_TRIP_DEMO = {
+  "client": "Julian & Maya Sterling",
+  "firstName": "Mr & Mrs Sterling",
+  "clientPhone": "15550192834",
+  "whatsapp": "15550192834",
+  "tripRef": "HM-DEMO-2026",
+  "title": "Swiss Alpine & Lake Lucerne Retreat",
+  "start": "2026-12-10",
+  "end": "2026-12-18",
+  "route": "Zurich · Lucerne · Interlaken · Zermatt",
+  "country": "Switzerland",
+  "flags": [
+    "🇨🇭"
+  ],
+  "travellers": [
+    [
+      "JS",
+      "#f6d7a8"
+    ],
+    [
+      "MS",
+      "#cfe5d8"
+    ]
+  ],
+  "letter": "Welcome to your private Swiss winter escape. Every flight connection, glacier excursion, and lakefront chauffeur transfer has been curated for effortless alpine luxury.",
+  "letterFrom": "Elena & your Aura Voyages Concierge Team",
+  "days": [
+    {
+      "date": "2026-12-10",
+      "city": "Zurich",
+      "title": "Arrival & Paradeplatz Lakefront Suite",
+      "star": true,
+      "meals": "Swiss Champagne Welcome & Fine Dining",
+      "summary": "VIP tarmac arrival in Zurich followed by check-in at Baur au Lac and an illuminated Old Town evening walk.",
+      "morning": "Private Lufthansa / SWISS Business Class arrival at Zurich Airport (ZRH). VIP Greeter escort through priority passport control.",
+      "afternoon": "Private Mercedes-Maybach transfer to Baur au Lac on Lake Zurich. Lakeside suite check-in & chocolate pairing welcome.",
+      "evening": "Guided twilight stroll along Bahnhofstrasse Christmas lights and reservation at Kronenhalle.",
+      "drive": "Mercedes-Maybach S580",
+      "wear": "Cashmere coat & winter boots",
+      "stay": "Baur au Lac Zurich",
+      "slots": [
+        [
+          "06:45",
+          "Arrive Zurich (LX 139)",
+          "VIP Tarmac Meet & Greet",
+          "Zurich Airport"
+        ],
+        [
+          "10:00",
+          "Early Suite Check-In",
+          "Lakeside Suite",
+          "Baur au Lac"
+        ],
+        [
+          "19:30",
+          "Dinner at Kronenhalle",
+          "Private Corner Table",
+          "Zurich Old Town"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "city": "Lucerne",
+      "title": "Lake Lucerne Yacht & Bürgenstock Ridge",
+      "star": true,
+      "meals": "Breakfast & Alpine Fondue Lunch",
+      "summary": "Scenic drive along Lake Zug to Bürgenstock Resort perched 500m above Lake Lucerne.",
+      "morning": "Breakfast overlooking the Limmat Canal before scenic transfer via Chapel Bridge.",
+      "afternoon": "Private classic yacht crossing on Lake Lucerne and infinity thermal spa session at Bürgenstock Alpine Spa.",
+      "evening": "Sunset apéritif at Lakeview Lounge followed by Swiss Chalet Raclette dinner.",
+      "drive": "Mercedes V-Class Executive",
+      "wear": "Smart Alpine Casual",
+      "stay": "Bürgenstock Resort",
+      "slots": [
+        [
+          "10:30",
+          "Transfer to Lucerne",
+          "Scenic lakefront drive",
+          "Bürgenstock"
+        ],
+        [
+          "15:00",
+          "Private Yacht Charter",
+          "90-min Lake Lucerne cruise",
+          "Kehrsiten Pier"
+        ],
+        [
+          "20:00",
+          "Alpine Spa & Dinner",
+          "Reserved panoramic table",
+          "Bürgenstock"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "city": "Engelberg / Mount Titlis",
+      "title": "Mount Titlis Glacier Rotair & Cliff Walk",
+      "star": true,
+      "meals": "Breakfast Included",
+      "summary": "Full-day private summit excursion to 3,020m aboard the world's first rotating cable car.",
+      "morning": "Chauffeur departure at 08:45 AM to Engelberg Valley Station with priority boarding.",
+      "afternoon": "Ascend via Titlis Rotair gondola, walk the Highest Suspension Bridge in Europe, and ride the Ice Flyer.",
+      "evening": "Return to Bürgenstock for hot stone spa recovery.",
+      "drive": "Private Alpine Chauffeur",
+      "wear": "Heavy thermal jacket, sunglasses, gloves",
+      "stay": "Bürgenstock Resort",
+      "slots": [
+        [
+          "08:45",
+          "Depart for Engelberg",
+          "Private Chauffeur",
+          "Bürgenstock Lobby"
+        ],
+        [
+          "10:15",
+          "Titlis Rotair Summit",
+          "Voucher #TITLIS-DEMO-8841",
+          "Mount Titlis"
+        ],
+        [
+          "16:30",
+          "Return & Thermal Spa",
+          "Evening relaxation",
+          "Alpine Spa"
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "city": "Zermatt",
+      "title": "Glacier Express Excellence Class to Matterhorn",
+      "meals": "5-Course Excellence Class Luncheon",
+      "summary": "Scenic rail journey through 291 bridges and Oberalp Pass directly into car-free Zermatt.",
+      "morning": "Transfer to Brig / Andermatt station for reserved Excellence Class concierge seating.",
+      "afternoon": "Champagne 5-course alpine lunch onboard overlooking Landwasser Viaduct & snowy gorges.",
+      "evening": "Electric hotel shuttle pickup in Zermatt to The Omnia mountain lodge.",
+      "drive": "Glacier Express & Electric Lodge Shuttle",
+      "wear": "Smart lounge travel wear",
+      "stay": "The Omnia Zermatt",
+      "slots": [
+        [
+          "09:50",
+          "Board Glacier Express",
+          "Coach EX-1 · Seats 4A/4B",
+          "Andermatt"
+        ],
+        [
+          "12:30",
+          "5-Course Rail Dining",
+          "Wine Pairing Included",
+          "Excellence Lounge"
+        ],
+        [
+          "17:15",
+          "Arrive Zermatt",
+          "Matterhorn twilight view",
+          "The Omnia"
+        ]
+      ]
+    }
+  ],
+  "flights": [
+    {
+      "airline": "SWISS International Air Lines",
+      "flight": "LX 155",
+      "date": "2026-12-10",
+      "arrDate": "2026-12-10",
+      "from": "BOM",
+      "fromCity": "Mumbai",
+      "to": "ZRH",
+      "toCity": "Zurich",
+      "dep": "01:20",
+      "arr": "06:45",
+      "dur": "9h 55m",
+      "layover": "2h 30m connection in Zurich (ZRH)",
+      "bag": "2 x 32kg",
+      "pnr": "STRL89",
+      "cabin": "Business",
+      "terminal": "T2"
+    },
+    {
+      "airline": "SWISS International Air Lines",
+      "flight": "LX 2804",
+      "date": "2026-12-10",
+      "arrDate": "2026-12-10",
+      "from": "ZRH",
+      "fromCity": "Zurich",
+      "to": "GVA",
+      "toCity": "Geneva",
+      "dep": "09:15",
+      "arr": "10:05",
+      "dur": "50m",
+      "layover": "",
+      "bag": "2 x 32kg",
+      "pnr": "LX7742",
+      "cabin": "Business",
+      "terminal": "T1"
+    }
+  ],
+  "hotels": [
+    {
+      "name": "Baur au Lac Zurich",
+      "city": "Zurich",
+      "nights": "2 nights (Dec 10 – Dec 12)",
+      "room": "Deluxe Parkview Junior Suite",
+      "meals": "Daily À La Carte Breakfast & Minibar",
+      "conf": "BAL-44910",
+      "address": "Talstrasse 1, 8001 Zürich, Switzerland",
+      "local": "Talstrasse 1, Paradeplatz, Zürich",
+      "extra": "Early check-in guaranteed · Welcome Champagne & Artisanal Truffles"
+    },
+    {
+      "name": "Bürgenstock Resort Lake Lucerne",
+      "city": "Lucerne",
+      "nights": "4 nights (Dec 12 – Dec 16)",
+      "room": "Lakeview Panoramic Suite",
+      "meals": "Gourmet Breakfast & Alpine Spa Access",
+      "conf": "BRG-88204",
+      "address": "Obbürgen 6363, Lake Lucerne, Switzerland",
+      "local": "Bürgenstock Hotels & Resort, Obbürgen",
+      "extra": "Complimentary 90-min Couples Alpine Spa Ritual & Lake Boat Pass"
+    }
+  ],
+  "tours": [
+    {
+      "name": "Mount Titlis Rotair Glacier Cableway & Cliff Walk",
+      "city": "Engelberg · Lucerne",
+      "date": "2026-12-13",
+      "time": "08:45",
+      "adults": "2",
+      "conf": "TITLIS-DEMO-8841",
+      "voucherName": "Mount_Titlis_Priority_Pass_Voucher.svg",
+      "voucherData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDIwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQyMCI+CiAgPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0MjAiIHJ4PSIxNiIgZmlsbD0iI0Y4RkFGQyIvPgogIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzODAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI2NDAiIGhlaWdodD0iODQiIHJ4PSIxMiIgZmlsbD0iIzAwMTgzQyIvPgogIDx0ZXh0IHg9IjQ4IiB5PSI1OCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjRjVDNTQyIj5BVVJBIFZPWUFHRVMgwrcgQ09ORklSTUVEIFRPVVIgVk9VQ0hFUjwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iODQiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjQ0JENUUxIj5FWENVUlNJT04gUEFTUyDCtyBQUkUtUEFJRCBQUklWQVRFIEVYUEVSSUVOQ0UgKERFTU8gU0FOREJPWCk8L3RleHQ+CiAgPHRleHQgeD0iNDgiIHk9IjE0NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNjQ3NDhCIj5FWENVUlNJT04gLyBBQ1RJVklUWTwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwRjE3MkEiPk1vdW50IFRpdGxpcyBSb3RhaXIgR2xhY2llciBDYWJsZXdheSAmYW1wOyBDbGlmZiBXYWxrPC90ZXh0PgogIDx0ZXh0IHg9IjQ4IiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzY0NzQ4QiI+R1VFU1RTICZhbXA7IExFQUQgVFJBVkVMTEVSPC90ZXh0PgogIDx0ZXh0IHg9IjQ4IiB5PSIyNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj5KdWxpYW4gU3RlcmxpbmcgJmFtcDsgTWF5YSBTdGVybGluZyAoMiBBZHVsdHMpPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjE4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPkNPTkZJUk1BVElPTiBDT0RFPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjQyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzA0Nzg1NyI+VElUTElTLURFTU8tODg0MTwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPkRBVEUgJmFtcDsgUElDS1VQIFRJTUU8L3RleHQ+CiAgPHRleHQgeD0iNDgiIHk9IjMxNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPjEzIERlYyAyMDI2IMK3IDA4OjQ1IEFNIChFbmdlbGJlcmcgVmFsbGV5IFN0YXRpb24pPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPlNUQVRVUzwvdGV4dD4KICA8cmVjdCB4PSIzOTAiIHk9IjI5OCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiNEQ0ZDRTciLz4KICA8dGV4dCB4PSI0MTAiIHk9IjMxNyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTY2NTM0Ij5DT05GSVJNRUQ8L3RleHQ+CiAgPGxpbmUgeDE9IjQ4IiB5MT0iMzQ2IiB4Mj0iNjMyIiB5Mj0iMzQ2IiBzdHJva2U9IiNFMkU4RjAiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjM3NCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OEIiPkluY2x1ZGVzIFByaW9yaXR5IFJvdGFpciBHb25kb2xhLCBJY2UgRmx5ZXIgQ2hhaXJsaWZ0ICZhbXA7IFByaXZhdGUgR3VpZGUgwrcgQ29uY2llcmdlICsxIDU1NSAwMTkgMjgzNDwvdGV4dD4KPC9zdmc+",
+      "voucher": {
+        "name": "Mount_Titlis_Priority_Pass_Voucher.svg",
+        "type": "image/svg+xml",
+        "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgNDIwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQyMCI+CiAgPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSI0MjAiIHJ4PSIxNiIgZmlsbD0iI0Y4RkFGQyIvPgogIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzODAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI2NDAiIGhlaWdodD0iODQiIHJ4PSIxMiIgZmlsbD0iIzAwMTgzQyIvPgogIDx0ZXh0IHg9IjQ4IiB5PSI1OCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjRjVDNTQyIj5BVVJBIFZPWUFHRVMgwrcgQ09ORklSTUVEIFRPVVIgVk9VQ0hFUjwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iODQiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjQ0JENUUxIj5FWENVUlNJT04gUEFTUyDCtyBQUkUtUEFJRCBQUklWQVRFIEVYUEVSSUVOQ0UgKERFTU8gU0FOREJPWCk8L3RleHQ+CiAgPHRleHQgeD0iNDgiIHk9IjE0NiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNjQ3NDhCIj5FWENVUlNJT04gLyBBQ1RJVklUWTwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iMTcyIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMwRjE3MkEiPk1vdW50IFRpdGxpcyBSb3RhaXIgR2xhY2llciBDYWJsZXdheSAmYW1wOyBDbGlmZiBXYWxrPC90ZXh0PgogIDx0ZXh0IHg9IjQ4IiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzY0NzQ4QiI+R1VFU1RTICZhbXA7IExFQUQgVFJBVkVMTEVSPC90ZXh0PgogIDx0ZXh0IHg9IjQ4IiB5PSIyNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMEYxNzJBIj5KdWxpYW4gU3RlcmxpbmcgJmFtcDsgTWF5YSBTdGVybGluZyAoMiBBZHVsdHMpPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjE4IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPkNPTkZJUk1BVElPTiBDT0RFPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjQyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzA0Nzg1NyI+VElUTElTLURFTU8tODg0MTwvdGV4dD4KICA8dGV4dCB4PSI0OCIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPkRBVEUgJmFtcDsgUElDS1VQIFRJTUU8L3RleHQ+CiAgPHRleHQgeD0iNDgiIHk9IjMxNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwRjE3MkEiPjEzIERlYyAyMDI2IMK3IDA4OjQ1IEFNIChFbmdlbGJlcmcgVmFsbGV5IFN0YXRpb24pPC90ZXh0PgogIDx0ZXh0IHg9IjM5MCIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM2NDc0OEIiPlNUQVRVUzwvdGV4dD4KICA8cmVjdCB4PSIzOTAiIHk9IjI5OCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiNEQ0ZDRTciLz4KICA8dGV4dCB4PSI0MTAiIHk9IjMxNyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTY2NTM0Ij5DT05GSVJNRUQ8L3RleHQ+CiAgPGxpbmUgeDE9IjQ4IiB5MT0iMzQ2IiB4Mj0iNjMyIiB5Mj0iMzQ2IiBzdHJva2U9IiNFMkU4RjAiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjM3NCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NDc0OEIiPkluY2x1ZGVzIFByaW9yaXR5IFJvdGFpciBHb25kb2xhLCBJY2UgRmx5ZXIgQ2hhaXJsaWZ0ICZhbXA7IFByaXZhdGUgR3VpZGUgwrcgQ29uY2llcmdlICsxIDU1NSAwMTkgMjgzNDwvdGV4dD4KPC9zdmc+"
+      }
+    },
+    {
+      "name": "Private Lake Lucerne Classic Yacht Charter",
+      "city": "Lucerne",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "adults": "2",
+      "conf": "LCL-YACHT-309",
+      "voucher": null
+    }
+  ],
+  "chauffeurs": [
+    {
+      "date": "2026-12-10",
+      "city": "Zurich",
+      "pickupLoc": "Zurich Airport (ZRH) · VIP Arrival Hall",
+      "pickupTime": "07:15",
+      "dropLoc": "Baur au Lac Hotel, Talstrasse 1",
+      "dropTime": "07:45",
+      "guests": "2",
+      "car": "Mercedes-Maybach S580 (Plate ZH-90218)",
+      "name": "Lukas Meyer",
+      "phone": "+41 44 555 0140",
+      "service": "VIP Tarmac Meet & Hotel Transfer",
+      "note": "Chauffeur holds iPad displaying Mr & Mrs Sterling",
+      "local": "Flughafen Zürich -> Baur au Lac"
+    },
+    {
+      "date": "2026-12-12",
+      "city": "Lucerne",
+      "pickupLoc": "Baur au Lac Zurich Lobby",
+      "pickupTime": "10:30",
+      "dropLoc": "Bürgenstock Resort, Lake Lucerne",
+      "dropTime": "11:45",
+      "guests": "2",
+      "car": "Mercedes V-Class Exclusive (Plate LU-41092)",
+      "name": "Fabian Keller",
+      "phone": "+41 41 555 0188",
+      "service": "Intercity Alpine Chauffeur Transfer",
+      "note": "Complimentary sparkling water, Wi-Fi & luggage assistance",
+      "local": "Zürich -> Bürgenstock Resort"
+    }
+  ],
+  "itineraryPdf": null,
+  "phrases": [
+    {
+      "country": "Switzerland (German / French)",
+      "flag": "🇨🇭",
+      "langCode": "de-CH",
+      "items": [
+        {
+          "cat": "Greetings",
+          "en": "Hello / Good day",
+          "local": "Grüezi / Bonjour",
+          "phonetic": "Groo-et-zi / Bon-zhoor"
+        },
+        {
+          "cat": "Courtesy",
+          "en": "Thank you very much",
+          "local": "Merci vielmals",
+          "phonetic": "Mer-see feel-mahls"
+        },
+        {
+          "cat": "Dining",
+          "en": "The bill please",
+          "local": "Die Rechnung bitte",
+          "phonetic": "Dee rekh-nung bit-tuh"
+        },
+        {
+          "cat": "Chauffeur",
+          "en": "Take us to the hotel",
+          "local": "Zum Hotel bitte",
+          "phonetic": "Tsoom Ho-tel bit-tuh"
+        }
+      ]
+    }
+  ],
+  "recos": [
+    {
+      "name": "Kronenhalle",
+      "city": "Zurich",
+      "kind": "Eat",
+      "why": "Historic Zurich brasserie dining beneath original Chagall, Miró, and Matisse paintings.",
+      "tags": [
+        "Fine Dining",
+        "Historic Icon"
+      ]
+    },
+    {
+      "name": "Chapel Bridge (Kapellbrücke)",
+      "city": "Lucerne",
+      "kind": "See",
+      "why": "Europe's oldest covered wooden bridge spanning the emerald Reuss River.",
+      "tags": [
+        "Heritage",
+        "Must Visit"
+      ]
+    },
+    {
+      "name": "Confiserie Sprüngli Paradeplatz",
+      "city": "Zurich",
+      "kind": "Café",
+      "why": "Iconic 1836 Swiss chocolatier famous for warm hot chocolate and Luxemburgerli macarons.",
+      "tags": [
+        "Artisanal Sweets",
+        "Classic"
+      ]
+    }
+  ],
+  "currencies": [
+    {
+      "code": "CHF",
+      "flag": "🇨🇭",
+      "label": "Swiss Franc",
+      "sym": "CHF ",
+      "perINR": 0.0105,
+      "tip": "Cards accepted everywhere; carry 50-100 CHF cash for mountain kiosks."
+    },
+    {
+      "code": "EUR",
+      "flag": "🇪🇺",
+      "label": "Euro",
+      "sym": "€",
+      "perINR": 0.011,
+      "tip": "Widely accepted at border rail corridors and airport boutiques."
+    }
+  ],
+  "checklist": [
+    "Valid Schengen Visa & Passport (6+ months validity)",
+    "Winter thermal layers & UV polarized alpine sunglasses",
+    "Aura Voyages 24/7 Concierge saved (+1 555 019 2834)"
+  ],
+  "sos": [
+    [
+      "Aura Voyages 24/7 VIP Concierge",
+      "+1 555 019 2834"
+    ],
+    [
+      "Swiss Emergency / Alpine Rescue",
+      "144 / 1414"
+    ],
+    [
+      "University Hospital Zurich",
+      "+41 44 255 11 11"
+    ]
+  ],
+  "documents": [
+    {
+      "type": "Passport",
+      "title": "Passport · Mr Julian Sterling",
+      "number": "DEMO998877",
+      "details": "Status: Verified · Valid thru Dec 2031",
+      "status": "Verified",
+      "note": "Synthetic demonstration credential for portfolio showcase."
+    }
+  ]
+};
+const DEMO_TRIP_INDOCHINA = DEMO_TRIP_DEMO;
+
+let TRIP = JSON.parse(JSON.stringify(BLANK_TRIP_TEMPLATE));
+
+const HM_FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "voyageops-demo.example.app",
+  projectId: "voyageops-demo",
+  storageBucket: "voyageops-demo.example.storage",
+  messagingSenderId: "000000000000",
+  appId: ""
+};
+
+let db = null;
+try {
+  if (typeof firebase !== 'undefined' && HM_FIREBASE_CONFIG.apiKey && !firebase.apps.length) {
+    firebase.initializeApp(HM_FIREBASE_CONFIG);
+    db = firebase.firestore();
+  }
+} catch(e) { console.warn('Firebase init:', e); }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const waUrl = msg => (TRIP.whatsapp ? "https://wa.me/" + TRIP.whatsapp : "https://wa.me/15550192834") + "?text=" + encodeURIComponent(msg);
+const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+/* Determine Trip Slug from URL */
+function getSlugFromUrl() {
+  const p = new URLSearchParams(window.location.search);
+  if (p.get("trip")) return p.get("trip").trim();
+  if (p.get("id")) return p.get("id").trim();
+  if (window.location.hash && window.location.hash.length > 2) return window.location.hash.replace(/^#\/?/, '').trim();
+  
+  const segs = window.location.pathname.split('/').filter(Boolean);
+  if (segs.length > 0) {
+    const lastSeg = decodeURIComponent(segs[segs.length - 1]).trim();
+    if (lastSeg && !lastSeg.includes('.') && lastSeg.toLowerCase() !== 'index' && lastSeg.toLowerCase() !== 'travel-concierge-portal') {
+      return lastSeg;
+    }
+  }
+  return null;
+}
+
+/* Switch UI Between Entry Screen and Portal Screen */
+function showEntryScreen() {
+  $('#view-entry').classList.add('on');
+  $('#view-portal').classList.remove('on');
+  document.querySelectorAll('.segment-sheet').forEach(s => s.classList.remove('on'));
+}
+
+function showPortalScreen(tripCode) {
+  $('#view-entry').classList.remove('on');
+  $('#view-portal').classList.add('on');
+  $('#portal-trip-code span').textContent = tripCode;
+  loadTripData(tripCode);
+}
+
+/* Hydrate and Render Concierge */
+function loadTripData(tripCode) {
+  if (window.HM_PREVIEW_TRIP) {
+    TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, window.HM_PREVIEW_TRIP);
+    renderConciergeOverview();
+    return;
+  }
+
+  // Demo trip explicitly requested
+  if (tripCode === 'HM-DEMO-2026' || tripCode === 'HM-LCT-1203') {
+    TRIP = Object.assign({}, DEMO_TRIP_INDOCHINA);
+    renderConciergeOverview();
+    return;
+  }
+
+  // Clean blank template as base
+  TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, { tripRef: tripCode });
+  const cacheKey = "hm_concierge_v3_" + tripCode;
+  try {
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, JSON.parse(cached));
+    }
+  } catch(e){}
+
+  renderConciergeOverview();
+
+  // Firestore Real-Time Listener
+  if (db) {
+    db.collection("trips").doc(tripCode).onSnapshot(doc => {
+      if (doc.exists) {
+        TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, doc.data());
+        try { localStorage.setItem(cacheKey, JSON.stringify(TRIP)); } catch(e){}
+        renderConciergeOverview();
+      } else if (!TRIP.client && !(TRIP.flights || []).length && !(TRIP.hotels || []).length) {
+        const cd = $('#portal-countdown');
+        if (cd) cd.textContent = '⚠️ Trip "' + tripCode + '" not published to cloud yet';
+      }
+    }, err => console.warn('Firestore offline:', err));
+  }
+}
+
+/* Render Minimalist Overview */
+function renderConciergeOverview() {
+  const tag = (TRIP.client ? TRIP.client + ' · ' : '') + (TRIP.tripRef || 'VIP');
+
+  // 1. Greeting & Title
+  const guestName = (TRIP.firstName && TRIP.firstName !== 'undefined') ? TRIP.firstName : ((TRIP.client && TRIP.client !== 'undefined') ? TRIP.client : 'VIP Guest');
+  $('#portal-greeting').textContent = `Welcome, ${guestName}`;
+  $('#portal-title').textContent = TRIP.title || 'VIP Travel Concierge';
+  $('#portal-trip-code span').textContent = TRIP.tripRef || 'VIP';
+
+  // 2. 3 Key Isolated Metadata Badges
+  const startD = TRIP.start ? new Date(TRIP.start + "T00:00:00") : null;
+  const endD = TRIP.end ? new Date(TRIP.end + "T00:00:00") : null;
+  const hasDates = startD && endD && !isNaN(startD.getTime()) && !isNaN(endD.getTime());
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const totalDays = (TRIP.days || []).length || (hasDates ? Math.max(1, Math.round((endD - startD) / 864e5) + 1) : 0);
+
+  $('#meta-duration').textContent = totalDays ? `${totalDays} Days` : 'TBD';
+  const destLabel = ((TRIP.flags || []).join(' ') + ' ' + (TRIP.country || 'Journey')).trim();
+  $('#meta-destinations').textContent = destLabel;
+  $('#meta-dates').textContent = hasDates
+    ? `${startD.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}–${endD.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`
+    : 'Dates TBD';
+
+  if (!hasDates) {
+    $('#portal-countdown').textContent = `✨ VIP Concierge Active`;
+  } else {
+    const diffDays = Math.round((today - startD) / 864e5);
+    if (diffDays < 0) {
+      $('#portal-countdown').textContent = `✈️ ${-diffDays} day${diffDays === -1 ? '' : 's'} to departure`;
+    } else if (diffDays < (totalDays || 1)) {
+      const curCity = (TRIP.days && TRIP.days[diffDays]) ? TRIP.days[diffDays].city : (TRIP.country || 'Journey');
+      $('#portal-countdown').textContent = `🌴 Day ${diffDays + 1} of ${totalDays || 1} · ${curCity}`;
+    } else {
+      $('#portal-countdown').textContent = `🏡 Welcome Home`;
+    }
+  }
+
+  // 3. Panel Badges Count
+  $('#badge-flights-count').textContent = `${(TRIP.flights || []).length} Flights`;
+  $('#badge-hotels-count').textContent = `${(TRIP.hotels || []).length} Stays`;
+  if ($('#badge-tours-count')) $('#badge-tours-count').textContent = `${(TRIP.tours || []).length} ${(TRIP.tours || []).length === 1 ? 'Tour' : 'Tours'}`;
+  const trfCount = (TRIP.chauffeurs && TRIP.chauffeurs.length) ? TRIP.chauffeurs.length : (TRIP.driver && (TRIP.driver.name || TRIP.driver.car || TRIP.driver.pickupLoc) ? 1 : 0);
+  if ($('#badge-transfers-count')) $('#badge-transfers-count').textContent = trfCount ? `${trfCount} ${trfCount === 1 ? 'Transfer' : 'Transfers'}` : 'Transfers';
+  const docCount = (TRIP.documents || []).length + (TRIP.flights || []).length + (TRIP.hotels || []).length + (TRIP.tours || []).length;
+  if ($('#badge-docs-count')) $('#badge-docs-count').textContent = `${docCount} Verified`;
+
+  // 4. WhatsApp Chat Icon URL
+  $('#btn-wa-chat').href = waUrl(`Hi Aura Voyages Concierge! (${tag}): `);
+  $('#btn-feedback').onclick = () => window.open(waUrl(`⭐ Trip Feedback for ${tag}: `), '_blank');
+
+  // Populate All Detail Sheets in Background
+  populateDetailSheets();
+}
+
+/* Populate All Detail Sheets Content */
+function populateDetailSheets() {
+  const tag = (TRIP.client ? TRIP.client + ' · ' : '') + (TRIP.tripRef || 'VIP');
+  const startD = TRIP.start ? new Date(TRIP.start + "T00:00:00") : null;
+  const hasStart = startD && !isNaN(startD.getTime());
+
+  // A. Itinerary Sheet
+  const daysList = TRIP.days || [];
+  const itinPdf = TRIP.itineraryPdf && TRIP.itineraryPdf.data ? TRIP.itineraryPdf : null;
+  const itinPdfBanner = itinPdf ? `
+    <div class="card-item" style="border:1.5px solid rgba(212,175,55,0.45);background:linear-gradient(135deg,#fffdf6 0%,#fff 100%);margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <div style="width:38px;height:38px;border-radius:10px;background:rgba(212,175,55,0.16);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📄</div>
+          <div style="min-width:0">
+            <div style="font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:0.5px">Complete Itinerary Document</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(itinPdf.name || 'Full_Itinerary.pdf')}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <button type="button" class="btn-gold" data-view-itin-pdf="1" style="padding:8px 14px;font-size:12px">👁️ View PDF</button>
+          <a href="${itinPdf.data}" download="${esc(itinPdf.name || 'Aura Voyages_Itinerary.pdf')}" class="btn-outline" style="padding:8px 12px;font-size:12px;text-decoration:none">⬇️ Save</a>
+        </div>
+      </div>
+    </div>` : '';
+
+  if (!daysList.length && !itinPdf) {
+    $('#itinerary-body').innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">📅</div><b style="color:var(--navy);font-size:14px">Itinerary in Preparation</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Your bespoke day-by-day itinerary is being crafted and will appear here shortly.</p></div>';
+  } else {
+    $('#itinerary-body').innerHTML = itinPdfBanner + daysList.map((d, i) => {
+      const dateStr = d.date ? (' · ' + esc(d.date)) : (hasStart ? (' · ' + new Date(startD.getTime() + i * 864e5).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})) : '');
+      const hasPeriods = d.morning || d.afternoon || d.evening;
+      return `
+        <div class="card-item">
+          <div class="card-item-head">
+            <div>
+              <span style="font-size:11px;font-weight:700;color:var(--navy-mid);text-transform:uppercase">Day ${i + 1}${dateStr}</span>
+              <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:2px">${esc(d.title)} ${d.star ? '⭐' : ''}</h3>
+              ${d.city ? `<span style="font-size:12px;color:var(--text-muted)">📍 ${esc(d.city)}</span>` : ''}
+            </div>
+          </div>
+          ${d.summary ? `<p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;margin:8px 0 10px">${esc(d.summary)}</p>` : ''}
+          ${hasPeriods ? `
+            <div style="display:grid;gap:8px;margin:10px 0;padding:10px 12px;background:var(--page);border-radius:var(--r-sm);border:1px solid var(--line)">
+              ${d.morning ? `<div style="font-size:12.5px;line-height:1.45"><span style="font-weight:800;color:var(--navy);font-size:11px;text-transform:uppercase;display:block">☀️ Morning</span>${esc(d.morning)}</div>` : ''}
+              ${d.afternoon ? `<div style="font-size:12.5px;line-height:1.45;${d.morning ? 'border-top:1px dashed var(--line);padding-top:8px' : ''}"><span style="font-weight:800;color:var(--navy);font-size:11px;text-transform:uppercase;display:block">🌤️ Afternoon</span>${esc(d.afternoon)}</div>` : ''}
+              ${d.evening ? `<div style="font-size:12.5px;line-height:1.45;${(d.morning || d.afternoon) ? 'border-top:1px dashed var(--line);padding-top:8px' : ''}"><span style="font-weight:800;color:var(--navy);font-size:11px;text-transform:uppercase;display:block">🌙 Evening</span>${esc(d.evening)}</div>` : ''}
+            </div>` : ''}
+          ${d.meals ? `<div style="font-size:12px;color:var(--text-muted);margin:6px 0">🍽️ <b>Meals:</b> ${esc(d.meals)}</div>` : ''}
+          ${d.drive ? `<div style="font-size:12px;color:var(--text-muted);margin:6px 0">🚐 <b>Transfer:</b> ${esc(d.drive)}</div>` : ''}
+          ${d.wear ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">👕 <b>Attire:</b> ${esc(d.wear)}</div>` : ''}
+          ${(d.slots && d.slots.length) ? `<div style="border-top:1px dashed var(--line);padding-top:10px">
+            ${d.slots.map(s => {
+              const sTime = Array.isArray(s) ? s[0] : (s.time || '');
+              const sTitle = Array.isArray(s) ? s[1] : (s.title || '');
+              const sDesc = Array.isArray(s) ? s[2] : (s.desc || '');
+              const sLoc = Array.isArray(s) ? s[3] : (s.loc || '');
+              return `
+              <div style="display:grid;grid-template-columns:55px 1fr;gap:10px;padding:6px 0;font-size:12.5px">
+                <span style="font-weight:700;color:var(--navy-mid)">${esc(sTime)}</span>
+                <div>
+                  <b>${esc(sTitle)}</b>
+                  ${sDesc ? `<p style="font-size:11.5px;color:var(--text-muted)">${esc(sDesc)}</p>` : ''}
+                  ${sLoc ? `<a href="${mapsUrl(sLoc)}" target="_blank" style="font-size:11.5px;color:var(--navy-light);font-weight:600;text-decoration:none">📍 Open in Maps</a>` : ''}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>` : ''}
+          ${d.notes ? `<div style="font-size:11.5px;color:var(--navy-mid);background:#fff9eb;border-left:3px solid var(--gold);padding:7px 10px;border-radius:4px;margin-top:8px">💡 ${esc(d.notes)}</div>` : ''}
+          ${d.stay ? `<div style="margin-top:10px;padding:8px 12px;background:var(--page);border-radius:var(--r-sm);font-size:12px;font-weight:600;color:var(--navy)">🛏️ Tonight: ${esc(d.stay)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // B. Flights Sheet
+  const flightsList = TRIP.flights || [];
+  function parseHM(s) {
+    if (!s) return null;
+    const m = String(s).trim().match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+    if (!m) return null;
+    let hr = parseInt(m[1], 10), mn = parseInt(m[2], 10);
+    const ap = (m[3] || '').toLowerCase();
+    if (ap === 'pm' && hr < 12) hr += 12;
+    if (ap === 'am' && hr === 12) hr = 0;
+    return hr * 60 + mn;
+  }
+  function fmtMins(mins) {
+    if (mins == null || mins <= 0) return '';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return (h ? h + 'h ' : '') + (m ? m + 'm' : (h ? '' : '0m'));
+  }
+  function flightDurText(f) {
+    if (f.dur) return f.dur;
+    const dM = parseHM(f.dep), aM = parseHM(f.arr);
+    if (dM == null || aM == null) return '';
+    let dayDiff = 0;
+    if (f.date && f.arrDate && f.arrDate !== f.date) {
+      dayDiff = Math.round((new Date(f.arrDate + 'T00:00:00') - new Date(f.date + 'T00:00:00')) / 864e5);
+    }
+    let diff = (aM + dayDiff * 1440) - dM;
+    if (diff <= 0) diff += 1440;
+    return diff > 0 && diff < 2880 ? fmtMins(diff) : '';
+  }
+  function layoverBetween(f1, f2) {
+    if (f1.layover) return f1.layover;
+    if (!f2) return '';
+    const d1 = f1.arrDate || f1.date, d2 = f2.date;
+    const t1 = parseHM(f1.arr), t2 = parseHM(f2.dep);
+    if (!d1 || !d2 || t1 == null || t2 == null) return '';
+    const ms1 = new Date(d1 + 'T00:00:00').getTime() + t1 * 60000;
+    const ms2 = new Date(d2 + 'T00:00:00').getTime() + t2 * 60000;
+    const diffMin = Math.round((ms2 - ms1) / 60000);
+    if (diffMin >= 25 && diffMin <= 1440) {
+      const sameApt = (f1.to || '').toUpperCase() === (f2.from || '').toUpperCase();
+      const transitPlace = sameApt ? `${f1.toCity || f1.to} (${f1.to})` : `${f1.to} → ${f2.from} (Airport Transfer)`;
+      return `${fmtMins(diffMin)} Layover · ${transitPlace}`;
+    }
+    return '';
+  }
+
+  if (!flightsList.length) {
+    $('#flights-body').innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">✈️</div><b style="color:var(--navy);font-size:14px">No Flights Booked</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Flight confirmations, e-tickets, and terminal details will be displayed here once booked.</p></div>';
+  } else {
+    $('#flights-body').innerHTML = flightsList.map((f, idx) => {
+      const dur = flightDurText(f);
+      const layText = layoverBetween(f, flightsList[idx + 1]);
+      const overnight = (f.arrDate && f.date && f.arrDate > f.date) ? ' (+1d)' : '';
+      return `
+      <div class="pass-card">
+        <div class="pass-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-family:var(--mono);font-size:13px;font-weight:700">${esc(f.airline)} ${esc(f.flight)}</span>
+            ${f.cabin ? `<span style="background:rgba(212,175,55,0.22);color:var(--gold);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;text-transform:uppercase">${esc(f.cabin)}</span>` : ''}
+          </div>
+          <span style="background:rgba(255,255,255,0.2);font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px">PNR: ${esc(f.pnr || 'CONFIRMED')}</span>
+        </div>
+        <div class="pass-route">
+          <div style="text-align:left">
+            <div class="pass-code">${esc(f.from)}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${esc(f.fromCity || f.from)}</div>
+            ${f.dep ? `<div style="font-family:var(--mono);font-size:13px;font-weight:800;color:var(--navy);margin-top:2px">${esc(f.dep)}</div>` : ''}
+          </div>
+          <div style="text-align:center">
+            <div style="color:var(--gold-dark);font-size:18px">✈️</div>
+            ${dur ? `<div style="font-size:10.5px;font-weight:700;color:var(--navy-mid);background:var(--page);padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-top:3px">⏱️ ${esc(dur)}</div>` : ''}
+          </div>
+          <div style="text-align:right">
+            <div class="pass-code">${esc(f.to)}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${esc(f.toCity || f.to)}</div>
+            ${f.arr ? `<div style="font-family:var(--mono);font-size:13px;font-weight:800;color:var(--navy);margin-top:2px">${esc(f.arr)}${esc(overnight)}</div>` : ''}
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--page);padding:10px;text-align:center;font-size:12px;border-top:1px solid var(--line)">
+          <div><small style="display:block;color:var(--text-faint);font-size:9.5px;text-transform:uppercase">Date</small><b>${esc(f.date || 'TBD')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:9.5px;text-transform:uppercase">Departure</small><b>${esc(f.dep || 'TBD')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:9.5px;text-transform:uppercase">Arrival</small><b>${esc((f.arr || 'TBD') + (f.arr ? overnight : ''))}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:9.5px;text-transform:uppercase">Baggage</small><b>${esc(f.bag || '30kg')}</b></div>
+        </div>
+        ${f.terminal ? `<div style="padding:6px 12px;font-size:11px;color:var(--navy-mid);background:#F8FAFC;border-top:1px dashed var(--line);font-weight:600">🚪 Terminal: ${esc(f.terminal)}</div>` : ''}
+      </div>
+      ${layText ? `<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 12px;padding:7px 12px;background:#FFFDF5;border:1px dashed rgba(212,175,55,0.7);border-radius:10px;font-size:11.5px;font-weight:700;color:var(--gold-dark)">⏳ ${esc(layText)}</div>` : ''}
+      `;
+    }).join('');
+  }
+
+  // C. Hotels Sheet
+  const hotelsList = TRIP.hotels || [];
+  if (!hotelsList.length) {
+    $('#hotels-body').innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">🏨</div><b style="color:var(--navy);font-size:14px">No Hotel Stays Booked</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Luxury stays, hotel vouchers, and check-in instructions will appear here.</p></div>';
+  } else {
+    $('#hotels-body').innerHTML = hotelsList.map((h, idx) => `
+      <div class="card-item">
+        <div class="card-item-head">
+          <div>
+            <span style="font-size:10.5px;font-weight:700;color:var(--navy-mid);text-transform:uppercase">${esc(h.city)}</span>
+            <h3 style="font-size:17px;font-weight:800;color:var(--navy)">${esc(h.name)}</h3>
+            <span style="font-size:12px;color:var(--text-muted)">${esc(h.nights)}</span>
+          </div>
+          <span style="background:var(--ok-wash);color:var(--ok);border:1px solid var(--ok-border);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px">Confirmed</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--page);padding:10px;border-radius:8px;font-size:12px;margin:12px 0">
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Room</small><b>${esc(h.room || 'Deluxe Room')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Meal Plan</small><b>${esc(h.meals || 'Breakfast Included')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Voucher</small><b>${esc(h.conf || 'Verified')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">VIP Perk</small><b>${esc(h.extra || 'Amenity Included')}</b></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a href="${mapsUrl((h.name || '') + ' ' + (h.city || ''))}" target="_blank" class="btn-outline">📍 Directions</a>
+          <button type="button" class="btn-gold" data-show-driver="${idx}">🚕 Show to Taxi Driver</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // D. Transfers & Tours Sheets
+  renderToursSheet();
+  renderChauffeurSheet();
+
+  // E. Explore Recos Sheet
+  renderExploreRecos('All');
+
+  // E2. Essential Documents Sheet
+  renderDocumentsSheet('All');
+  renderPhrasesSheet();
+
+  // F. Weather Sheet
+  renderWeatherSheet();
+
+  // G. Currency Sheet
+  renderCurrencySheet();
+
+  // H. Checklist Sheet
+  renderChecklistSheet();
+
+  // I. SOS Sheet
+  $('#sos-body').innerHTML = (TRIP.sos || []).map(s => {
+    const sName = Array.isArray(s) ? s[0] : (s.name || s[0] || '');
+    const sPhone = Array.isArray(s) ? s[1] : (s.phone || s[1] || '');
+    return `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px">
+      <div>
+        <b style="color:var(--navy);font-size:13.5px">${esc(sName)}</b>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--text-muted);margin-top:2px">${esc(sPhone)}</div>
+      </div>
+      <a href="tel:${esc(String(sPhone).replace(/[^0-9+]/g,''))}" class="btn-gold" style="padding:6px 12px">📞 Call</a>
+    </div>`;
+  }).join('');
+
+  // J. Miles Bank Sheet
+  $('#miles-body').innerHTML = `
+    <div class="card-item" style="background:var(--navy);color:#fff">
+      <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px">Loyalty Privilege</div>
+      <h3 style="font-size:18px;font-weight:800;margin:6px 0 10px">Earn Frequent Flyer Points</h3>
+      <p style="font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.5;margin-bottom:16px">Aura Voyages audits every ticket to ensure zero points leakage. Send us your physical boarding passes after boarding or landing.</p>
+      <a href="${waUrl(`🎫 Here are my boarding passes for ${tag}: `)}" target="_blank" class="btn-gold" style="width:100%;justify-content:center;padding:12px">📸 Send Boarding Passes on WhatsApp</a>
+    </div>
+  `;
+}
+
+/* Explore Recos Renderer */
+function renderExploreRecos(kind) {
+  const recos = TRIP.recos || [];
+  const filtered = (!kind || kind === 'All') ? recos : recos.filter(r => (r.kind || '').toLowerCase() === kind.toLowerCase());
+  
+  if (!filtered.length) {
+    $('#explore-body').innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">✨</div><b style="color:var(--navy);font-size:14px">Curated Guide in Preparation</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Your Aura Voyages concierge team is curating top local sights and dining for your journey.</p></div>';
+    return;
+  }
+
+  $('#explore-body').innerHTML = filtered.map(r => `
+    <div class="card-item">
+      <div class="card-item-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <h3 style="font-size:15.5px;font-weight:800;color:var(--navy);margin:0">${esc(r.name)}</h3>
+            ${r.rating ? `<span style="font-size:11px;font-weight:700;background:rgba(212,175,55,0.18);color:var(--navy);padding:1px 6px;border-radius:4px;border:1px solid rgba(212,175,55,0.3)">⭐ ${esc(r.rating)}</span>` : ''}
+          </div>
+          <span style="font-size:11.5px;font-weight:600;color:var(--navy-mid)">${esc(r.kind || 'Must-Visit')} · ${esc(r.city || '')} ${r.price ? '· ' + esc(r.price) : ''}</span>
+        </div>
+        <a href="${mapsUrl(r.q || (r.name + ' ' + (r.city || '')))}" target="_blank" class="btn-outline" style="padding:4px 8px;font-size:11px">📍 Maps</a>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;margin:8px 0 10px">${esc(r.why || r.desc || '')}</p>
+      ${r.review ? `<div style="font-size:11.5px;font-style:italic;color:var(--navy);background:var(--page);padding:8px 12px;border-left:3px solid var(--gold);border-radius:4px;margin-bottom:10px">💬 "${esc(r.review)}"</div>` : ''}
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        ${(r.tags || []).map(t => `<span style="font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--page);color:var(--text-muted)">${esc(t)}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* Essential Documents & Offline Locker Renderer */
+function renderDocumentsSheet(kind) {
+  const docs = TRIP.documents || [];
+  let items = [];
+
+  // Passports & Visas & Insurance
+  docs.forEach(d => {
+    if (kind === 'All' || d.type === kind) {
+      items.push({
+        type: d.type,
+        icon: d.type === 'Passport' ? '🛂' : d.type === 'E-Visa' ? '📄' : '🛡️',
+        badge: d.status || 'Verified',
+        title: d.title || d.name,
+        num: d.number,
+        details: d.details || '',
+        note: d.note || '',
+        hotline: d.hotline || ''
+      });
+    }
+  });
+
+  // Flight E-Tickets if kind is 'All' or 'Ticket'
+  if (kind === 'All' || kind === 'Ticket') {
+    (TRIP.flights || []).forEach(f => {
+      items.push({
+        type: 'Ticket',
+        icon: '✈️',
+        badge: 'CONFIRMED FLIGHT',
+        title: `${f.airline} · ${f.flight}`,
+        num: `PNR: ${f.pnr}`,
+        details: `${f.date} · ${f.from} (${f.dep}) → ${f.to} (${f.arr})`,
+        note: `Baggage: ${f.bag} · Terminal departure voucher`,
+        hotline: ''
+      });
+    });
+  }
+
+  // Hotel Stays if kind is 'All' or 'Hotel'
+  if (kind === 'All' || kind === 'Hotel') {
+    (TRIP.hotels || []).forEach(h => {
+      items.push({
+        type: 'Hotel',
+        icon: '🏨',
+        badge: 'CONFIRMED STAY',
+        title: h.name,
+        num: `Voucher: ${h.conf || 'Guaranteed'}`,
+        details: `${h.nights} · ${h.room}`,
+        note: `${h.address} (${h.meals || 'Breakfast Included'})`,
+        hotline: ''
+      });
+    });
+  }
+
+  const container = $('#documents-body');
+  if (!container) return;
+
+  if (!items.length) {
+    container.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-faint)">No documents in this category.</div>';
+    return;
+  }
+
+  container.innerHTML = items.map(doc => `
+    <div class="card-item" style="border-left:4px solid var(--gold)">
+      <div class="card-item-head">
+        <div>
+          <span style="font-size:10.5px;font-weight:700;color:var(--navy-mid);letter-spacing:0.5px;text-transform:uppercase">${doc.icon} ${esc(doc.type)}</span>
+          <h3 style="font-size:15px;font-weight:800;color:var(--navy);margin:2px 0">${esc(doc.title)}</h3>
+        </div>
+        <span class="panel-badge" style="background:var(--page);color:var(--navy);font-size:11px">${esc(doc.badge)}</span>
+      </div>
+      <div style="background:var(--page);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--navy)">${esc(doc.num)}</span>
+        <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="navigator.clipboard.writeText('${esc(doc.num)}');toast('Copied: ${esc(doc.num)}');">Copy</button>
+      </div>
+      ${doc.details ? `<div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:4px">${esc(doc.details)}</div>` : ''}
+      ${doc.note ? `<div style="font-size:11.5px;color:var(--text-faint);line-height:1.4">${esc(doc.note)}</div>` : ''}
+      ${doc.hotline ? `<div style="margin-top:8px"><a href="tel:${esc(doc.hotline.replace(/[^0-9+]/g,''))}" class="btn-gold" style="padding:4px 10px;font-size:11px">📞 24/7 Hotline: ${esc(doc.hotline)}</a></div>` : ''}
+    </div>
+  `).join('');
+}
+
+function toast(msg) {
+  let t = document.getElementById('portal-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'portal-toast';
+    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#00183c;color:#fff;padding:10px 18px;border-radius:20px;font-size:12.5px;font-weight:600;z-index:9999;box-shadow:0 4px 14px rgba(0,0,0,0.25);border:1px solid #F5C542;pointer-events:none;transition:opacity 0.2s';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+}
+
+/* Weather Sheet & Open-Meteo API */
+const IATA_CITY_MAP = {
+  BKK:'Bangkok', DMK:'Bangkok', USM:'Koh Samui', HKT:'Phuket', CNX:'Chiang Mai', KBV:'Krabi',
+  LPQ:'Luang Prabang', VTE:'Vientiane', REP:'Siem Reap', PNH:'Phnom Penh', HAN:'Hanoi', SGN:'Ho Chi Minh City', DAD:'Da Nang',
+  SIN:'Singapore', KUL:'Kuala Lumpur', DPS:'Bali', CGK:'Jakarta',
+  DXB:'Dubai', AUH:'Abu Dhabi', DOH:'Doha', MCT:'Muscat',
+  ZRH:'Zurich', GVA:'Geneva', LHR:'London', LGW:'London', CDG:'Paris', FCO:'Rome', MXP:'Milan', MAD:'Madrid', BCN:'Barcelona', AMS:'Amsterdam', FRA:'Frankfurt', MUC:'Munich', VIE:'Vienna', IST:'Istanbul', ATH:'Athens', JTR:'Santorini',
+  NRT:'Tokyo', HND:'Tokyo', KIX:'Osaka', ICN:'Seoul', HKG:'Hong Kong', MLE:'Male',
+  JFK:'New York', LAX:'Los Angeles', SFO:'San Francisco', YYZ:'Toronto', SYD:'Sydney', MEL:'Melbourne',
+  DEL:'New Delhi', BOM:'Mumbai', BLR:'Bengaluru', LKO:'Lucknow', IXC:'Chandigarh', JAI:'Jaipur', GOI:'Goa', UDR:'Udaipur'
+};
+const INDIA_IATA = { DEL:1, BOM:1, BLR:1, MAA:1, CCU:1, HYD:1, LKO:1, IXC:1, AMD:1, PNQ:1, JAI:1, GOI:1, GOX:1, COK:1, TRV:1, ATQ:1, VNS:1 };
+
+function resolveWeatherCity() {
+  if (TRIP.days && TRIP.days.length && TRIP.days[0].city) return TRIP.days[0].city.trim();
+  if (TRIP.hotels && TRIP.hotels.length && TRIP.hotels[0].city) return TRIP.hotels[0].city.trim();
+  if (TRIP.tours && TRIP.tours.length && TRIP.tours[0].city) return TRIP.tours[0].city.trim();
+  if (TRIP.chauffeurs && TRIP.chauffeurs.length && TRIP.chauffeurs[0].city) return TRIP.chauffeurs[0].city.trim();
+  if (TRIP.flights && TRIP.flights.length) {
+    // Prefer destination airport of outbound flights (skip Indian departure hubs)
+    for (let i = 0; i < TRIP.flights.length; i++) {
+      const code = (TRIP.flights[i].to || '').toUpperCase().trim();
+      if (code && !INDIA_IATA[code]) {
+        return TRIP.flights[i].toCity || IATA_CITY_MAP[code] || code;
+      }
+    }
+    const f0 = TRIP.flights[0];
+    return f0.toCity || IATA_CITY_MAP[(f0.to || '').toUpperCase()] || f0.to || '';
+  }
+  const tokens = (TRIP.route || '').split(/[·\-,→>]+/).map(s => s.trim()).filter(Boolean);
+  for (let i = 0; i < tokens.length; i++) {
+    const up = tokens[i].toUpperCase();
+    if (!INDIA_IATA[up]) return IATA_CITY_MAP[up] || tokens[i];
+  }
+  if (tokens.length) return IATA_CITY_MAP[tokens[0].toUpperCase()] || tokens[0];
+  return (TRIP.country || 'Destination').trim();
+}
+
+function renderWeatherSheet() {
+  const cityLabel = resolveWeatherCity();
+  $('#weather-body').innerHTML = `
+    <div style="background:linear-gradient(135deg,#00265f 0%,#105493 100%);color:#fff;border-radius:var(--r-md);padding:18px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b style="font-size:15px" id="wt-city-name">${esc(cityLabel)} Live Forecast</b>
+        <span style="font-size:10.5px;font-weight:700;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:20px" id="wt-live-tag">● LIVE METEO</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin:10px 0">
+        <span style="font-family:var(--mono);font-size:36px;font-weight:800" id="wt-temp-val">--°C</span>
+        <span style="font-size:13.5px;opacity:0.9" id="wt-cond-val">Fetching weather...</span>
+      </div>
+      <p style="font-size:12px;opacity:0.8" id="wt-advice-val">Checking live conditions for ${esc(cityLabel)}...</p>
+    </div>
+  `;
+  fetchLiveWeatherAPI();
+}
+
+async function fetchLiveWeatherAPI() {
+  const city = resolveWeatherCity();
+  if (!city || city === 'Destination') return;
+  const knownCoords = {
+    "bangkok": { lat: 13.7563, lon: 100.5018 },
+    "koh samui": { lat: 9.5120, lon: 100.0136 },
+    "phuket": { lat: 7.8804, lon: 98.3923 },
+    "chiang mai": { lat: 18.7883, lon: 98.9853 },
+    "krabi": { lat: 8.0863, lon: 98.9063 },
+    "thailand": { lat: 13.7563, lon: 100.5018 },
+    "luang prabang": { lat: 19.8893, lon: 102.1347 },
+    "siem reap": { lat: 13.3671, lon: 103.8448 },
+    "hanoi": { lat: 21.0285, lon: 105.8542 },
+    "singapore": { lat: 1.3521, lon: 103.8198 },
+    "dubai": { lat: 25.2048, lon: 55.2708 },
+    "zurich": { lat: 47.3769, lon: 8.5417 },
+    "switzerland": { lat: 46.8182, lon: 8.2275 },
+    "london": { lat: 51.5074, lon: -0.1278 },
+    "paris": { lat: 48.8566, lon: 2.3522 },
+    "bali": { lat: -8.3405, lon: 115.0920 },
+    "tokyo": { lat: 35.6762, lon: 139.6503 }
+  };
+
+  let coords = knownCoords[city.toLowerCase()];
+  let displayCity = city;
+
+  try {
+    if (!coords) {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+      const gRes = await fetch(geoUrl);
+      if (gRes.ok) {
+        const gData = await gRes.json();
+        if (gData && gData.results && gData.results.length) {
+          coords = { lat: gData.results[0].latitude, lon: gData.results[0].longitude };
+          displayCity = gData.results[0].name || city;
+        }
+      }
+    }
+    if (!coords) return;
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,weather_code&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Weather API error");
+    const data = await res.json();
+    if (data && data.current) {
+      const temp = Math.round(data.current.temperature_2m);
+      const wc = data.current.weather_code;
+      const condText = wc === 0 ? 'Clear Sky ☀️' : wc <= 3 ? 'Partly Cloudy ⛅' : wc <= 48 ? 'Misty / Fog 🌫️' : wc <= 67 ? 'Showers / Rain 🌦️' : wc <= 82 ? 'Scattered Showers 🌧️' : 'Thunderstorms ⛈️';
+      const advice = temp >= 26 ? 'Warm destination climate — light breathable clothing & sun protection advised.' : temp >= 16 ? 'Pleasant mild weather — comfortable daywear with a light evening layer.' : 'Cool weather — carry warm layers and an insulated jacket.';
+      if ($('#badge-weather-temp')) $('#badge-weather-temp').textContent = `${temp}°C · ${displayCity}`;
+      if ($('#wt-temp-val')) $('#wt-temp-val').textContent = `${temp}°C`;
+      if ($('#wt-cond-val')) $('#wt-cond-val').textContent = condText;
+      if ($('#wt-advice-val')) $('#wt-advice-val').textContent = advice;
+      if ($('#wt-city-name')) $('#wt-city-name').textContent = `${displayCity} Live Forecast`;
+    }
+  } catch(e) { console.log('Weather offline fallback:', e); }
+}
+
+
+/* Tours & Activities Sheet + Document/Voucher Modal Viewer */
+function openDocViewer(title, subtitle, dataUrl, filename) {
+  const modal = $('#voucher-viewer-modal');
+  if (!modal || !dataUrl) return;
+  $('#vv-title').textContent = title || 'Document Preview';
+  $('#vv-subtitle').textContent = subtitle || 'Aura Voyages CONCIERGE';
+  const dl = $('#vv-download');
+  dl.href = dataUrl;
+  dl.download = filename || 'voucher';
+  const box = $('#vv-content');
+  const isPdf = dataUrl.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(filename || dataUrl);
+  if (isPdf) {
+    box.innerHTML = `<iframe src="${dataUrl}" title="${esc(title || 'PDF')}" style="width:100%;height:74vh;border:none;border-radius:8px;background:#fff"></iframe>`;
+  } else {
+    box.innerHTML = `<img src="${dataUrl}" alt="${esc(title || 'Voucher')}" style="max-width:100%;max-height:74vh;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.12);object-fit:contain">`;
+  }
+  modal.classList.add('on');
+}
+
+function renderToursSheet() {
+  const container = $('#tours-body');
+  if (!container) return;
+  const tours = TRIP.tours || [];
+  if (!tours.length) {
+    container.innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">🧭</div><b style="color:var(--navy);font-size:14px">No Tours Added Yet</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Guided excursions, tickets, and curated activities with confirmation vouchers will appear here.</p></div>';
+    return;
+  }
+
+  container.innerHTML = tours.map((t, idx) => {
+    const vData = t.voucherData || (t.voucher && (t.voucher.dataUrl || t.voucher.data)) || '';
+    const vName = t.voucherName || (t.voucher && t.voucher.name) || 'Tour Voucher Attached';
+    const hasVoucher = !!(vData);
+    return `
+      <div class="card-item ${hasVoucher ? 'tour-card-clickable' : ''}" ${hasVoucher ? `data-tour-idx="${idx}" style="cursor:pointer;border-left:4px solid var(--gold);margin-bottom:14px"` : 'style="margin-bottom:14px"'}>
+        <div class="card-item-head">
+          <div>
+            ${t.city ? `<span style="font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:0.5px">📍 ${esc(t.city)}</span>` : ''}
+            <h3 style="font-size:16.5px;font-weight:800;color:var(--navy);margin-top:2px">${esc(t.name || 'Curated Experience')}</h3>
+          </div>
+          ${t.conf ? `<span style="background:var(--page);color:var(--navy);font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid var(--line)">Conf: ${esc(t.conf)}</span>` : ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--page);padding:10px 12px;border-radius:8px;font-size:12px;margin:10px 0">
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Tour Date</small><b>${esc(t.date || 'TBD')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Tour Time</small><b>${esc(t.time || 'TBD')}</b></div>
+          <div><small style="display:block;color:var(--text-faint);font-size:10px;text-transform:uppercase">Guests</small><b>${esc(t.adults ? (t.adults + ' Adults') : 'VIP')}</b></div>
+        </div>
+
+        ${hasVoucher ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#fff9eb;border:1px solid rgba(212,175,55,0.45);padding:8px 12px;border-radius:8px">
+            <span style="font-size:12px;font-weight:700;color:var(--navy)">🎟️ ${esc(vName)}</span>
+            <span style="font-size:11.5px;font-weight:800;color:var(--navy-mid)">Tap to View Voucher →</span>
+          </div>` : `<div style="font-size:11.5px;color:var(--text-faint)">Voucher will be attached prior to departure</div>`}
+      </div>
+    `;
+  }).join('');
+}
+
+/* Transfers Sheet (Multi-Destination Support) */
+function renderChauffeurSheet() {
+  const chauffeurs = (TRIP.chauffeurs && TRIP.chauffeurs.length) ? TRIP.chauffeurs : (TRIP.driver && (TRIP.driver.name || TRIP.driver.car || TRIP.driver.pickupLoc) ? [Object.assign({ city: TRIP.country || "Primary Destination" }, TRIP.driver)] : []);
+  if (!chauffeurs.length) {
+    $('#chauffeur-body').innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:10px">🚘</div><b style="color:var(--navy);font-size:14px">No Transfers Assigned Yet</b><p style="font-size:12px;margin-top:6px;line-height:1.5">Airport pickups, intercity transfers, and private chauffeur details will appear here prior to departure.</p></div>';
+    return;
+  }
+
+  const cities = Array.from(new Set(chauffeurs.map(c => c.city || 'Transfer')));
+  let filterCity = window.activeChauffeurCity || 'All';
+  if (filterCity !== 'All' && !cities.includes(filterCity)) filterCity = 'All';
+
+  let tabsHtml = '';
+  if (cities.length > 1) {
+    tabsHtml = `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px" id="chauffeur-city-tabs">
+      <button type="button" class="btn-outline ${filterCity === 'All' ? 'btn-gold' : ''}" data-ccity="All">All Transfers (${chauffeurs.length})</button>
+      ${cities.map(c => `<button type="button" class="btn-outline ${filterCity === c ? 'btn-gold' : ''}" data-ccity="${esc(c)}">${esc(c)}</button>`).join('')}
+    </div>`;
+  }
+
+  const list = filterCity === 'All' ? chauffeurs : chauffeurs.filter(c => (c.city || 'Transfer') === filterCity);
+
+  $('#chauffeur-body').innerHTML = tabsHtml + list.map((dr, idx) => {
+    const hasRoute = dr.pickupLoc || dr.dropLoc || dr.pickupTime || dr.dropTime;
+    return `
+    <div class="card-item" style="margin-bottom:14px">
+      <div class="card-item-head">
+        <div>
+          <span style="font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:0.5px">📍 ${esc(dr.city || 'Destination')}${dr.date ? ' · 📅 ' + esc(dr.date) : ''}</span>
+          <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-top:2px">${esc(dr.car || 'VIP Executive Vehicle')}</h3>
+          ${dr.name ? `<p style="font-weight:700;color:var(--navy-mid);margin:2px 0;font-size:13px">Chauffeur: ${esc(dr.name)}</p>` : ''}
+        </div>
+        <span style="background:var(--ok-wash);color:var(--ok);border:1px solid var(--ok-border);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px">${esc(dr.guests ? (dr.guests + ' Guests') : 'Confirmed')}</span>
+      </div>
+
+      ${hasRoute ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--page);padding:10px 12px;border-radius:8px;margin:10px 0;border:1px solid var(--line)">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--text-faint);text-transform:uppercase">Pick-up</div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:2px">${esc(dr.pickupLoc || 'TBD')}</div>
+            ${dr.pickupTime ? `<div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--navy-mid);margin-top:2px">🕒 ${esc(dr.pickupTime)}</div>` : ''}
+          </div>
+          <div style="border-left:1px dashed var(--line);padding-left:10px">
+            <div style="font-size:10px;font-weight:700;color:var(--text-faint);text-transform:uppercase">Drop-off</div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:2px">${esc(dr.dropLoc || 'TBD')}</div>
+            ${dr.dropTime ? `<div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--navy-mid);margin-top:2px">🕒 ${esc(dr.dropTime)}</div>` : ''}
+          </div>
+        </div>` : ''}
+
+      <div style="background:var(--page);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--text-muted);margin:10px 0;line-height:1.4">
+        ${dr.service ? `<div style="font-weight:700;color:var(--navy);margin-bottom:2px">Service: ${esc(dr.service)}</div>` : ''}
+        ${dr.plate ? `<div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--navy-mid)">Plate: ${esc(dr.plate)}</div>` : ''}
+        <div>${esc(dr.note || 'Chauffeur will hold Aura Voyages VIP placard at pick-up.')}</div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${dr.phone ? `<a href="https://wa.me/${esc(dr.phone.replace(/[^0-9]/g,''))}?text=${encodeURIComponent('Hello ' + (dr.name || 'Driver') + ', I am ' + (TRIP.firstName || TRIP.client) + ' with Aura Voyages VIP Concierge.')}" target="_blank" class="btn-gold" style="flex:1;justify-content:center;padding:9px 12px">💬 WhatsApp Driver</a>` : ''}
+        ${dr.phone ? `<a href="tel:${esc(dr.phone.replace(/[^0-9+]/g,''))}" class="btn-outline" style="padding:9px 12px">📞 Call</a>` : ''}
+        ${(dr.local || dr.hotel) ? `<button type="button" class="btn-outline" data-show-ch-driver="${idx}" style="padding:9px 12px">🚕 Native Card</button>` : ''}
+      </div>
+    </div>
+  `;}).join('');
+
+  // Tab listeners
+  const ct = $('#chauffeur-city-tabs');
+  if (ct) {
+    ct.onclick = e => {
+      const b = e.target.closest('[data-ccity]');
+      if (b) {
+        window.activeChauffeurCity = b.dataset.ccity;
+        renderChauffeurSheet();
+      }
+    };
+  }
+
+  // Native Driver Card trigger
+  document.querySelectorAll('[data-show-ch-driver]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.dataset.showChDriver, 10);
+      const ch = list[idx] || chauffeurs[idx];
+      if (ch) {
+        $('#modal-local-script').textContent = ch.local || ch.hotel || ch.car || 'VIP Transfer';
+        $('#modal-hotel-name').textContent = `${ch.city || 'Transfer'} · ${ch.car || 'VIP Chauffeur'}`;
+        $('#modal-hotel-addr').textContent = [ch.pickupLoc ? ('Pick-up: ' + ch.pickupLoc) : '', ch.dropLoc ? ('Drop-off: ' + ch.dropLoc) : '', ch.note || ''].filter(Boolean).join(' · ');
+        $('#driver-modal').classList.add('on');
+      }
+    };
+  });
+}
+
+/* Audio Pronunciation Engine */
+function speakPhrase(text, lang) {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio pronunciation is not supported on this device/browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  if (lang) utter.lang = lang;
+  utter.rate = 0.85;
+  window.speechSynthesis.speak(utter);
+}
+
+/* Phrases & Greetings Sheet */
+function renderPhrasesSheet() {
+  const allPhrases = TRIP.phrases || [];
+  if (!allPhrases.length) {
+    $('#phrases-body').innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:13px">No local phrases configured for this trip.</div>';
+    return;
+  }
+
+  const countries = allPhrases.map(p => p.country);
+  let activeCountry = window.activePhraseCountry || countries[0];
+  if (!countries.includes(activeCountry)) activeCountry = countries[0];
+
+  const group = allPhrases.find(p => p.country === activeCountry) || allPhrases[0];
+  const items = group.items || [];
+
+  // Render Country Switcher Tabs
+  $('#phrases-country-tabs').innerHTML = allPhrases.map(p => `
+    <button type="button" class="btn-outline ${p.country === activeCountry ? 'btn-gold' : ''}" data-pcountry="${esc(p.country)}" style="font-weight:700">
+      ${esc(p.flag || '📍')} ${esc(p.country)}
+    </button>
+  `).join('');
+
+  let activeCat = window.activePhraseCat || 'All';
+  const filtered = activeCat === 'All' ? items : items.filter(i => i.cat === activeCat);
+
+  $('#phrases-body').innerHTML = filtered.map((item, idx) => `
+    <div class="card-item" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <span style="font-size:10.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:0.5px">${esc(item.cat || 'Phrase')}</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" data-speak-text="${esc(item.local)}" data-speak-lang="${esc(group.langCode || '')}">🔊 Listen</button>
+          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" data-zoom-idx="${idx}">📱 Zoom</button>
+        </div>
+      </div>
+      <div style="font-size:20px;font-weight:800;color:var(--navy);line-height:1.3;margin-bottom:2px">${esc(item.local)}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-bottom:4px">"${esc(item.phonetic || item.local)}"</div>
+      <div style="font-size:12.5px;color:var(--text-muted)">${esc(item.en)}</div>
+    </div>
+  `).join('') || '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px">No phrases match this category.</div>';
+
+  // Listeners for speak & zoom
+  document.querySelectorAll('[data-speak-text]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      speakPhrase(btn.dataset.speakText, btn.dataset.speakLang);
+    };
+  });
+
+  document.querySelectorAll('[data-zoom-idx]').forEach(btn => {
+    btn.onclick = () => {
+      const item = filtered[parseInt(btn.dataset.zoomIdx, 10)];
+      if (item) {
+        $('#pz-cat').textContent = `${group.country} · ${item.cat}`;
+        $('#pz-local').textContent = item.local;
+        $('#pz-phonetic').textContent = `"${item.phonetic || item.local}"`;
+        $('#pz-en').textContent = item.en;
+        $('#phrase-zoom-modal').style.display = 'flex';
+
+        $('#pz-speak-btn').onclick = () => speakPhrase(item.local, group.langCode);
+        $('#pz-close-btn').onclick = () => { $('#phrase-zoom-modal').style.display = 'none'; };
+      }
+    };
+  });
+}
+
+/* Multi-Destination Currency Sheet */
+function renderCurrencySheet() {
+  const curs = (TRIP.currencies && TRIP.currencies.length) ? TRIP.currencies : [
+    { code: "LAK", flag: "🇱🇦", label: "Lao Kip", sym: "₭ ", perINR: 250, quick: [25000, 50000, 100000, 250000, 500000], tip: "Cash only for street markets & small eateries." },
+    { code: "USD", flag: "💵", label: "US Dollar", sym: "$", perINR: 0.0116, quick: [10, 20, 50, 100, 200], tip: "Ideal for visas & luxury resort incidentals." }
+  ];
+
+  let activeCode = window.activeCurrencyCode || curs[0].code;
+  let cur = curs.find(c => c.code === activeCode) || curs[0];
+
+  $('#currency-body').innerHTML = `
+    <!-- Currency Selector Tabs -->
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px" id="currency-tabs-row">
+      ${curs.map(c => `<button type="button" class="btn-outline ${c.code === cur.code ? 'btn-gold' : ''}" data-ccode="${c.code}" style="font-weight:700">${c.flag || ''} ${c.code} (${c.label || c.code})</button>`).join('')}
+    </div>
+
+    <div class="card-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <b style="font-size:14px;color:var(--navy)">${esc(cur.label || cur.code)} Live Rate</b>
+          <span style="font-size:11px;color:var(--text-faint);display:block">Real-time conversion per Indian Rupee (INR)</span>
+        </div>
+        <span style="background:var(--head);padding:4px 8px;border-radius:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--navy)">1 INR ≈ ${cur.perINR} ${cur.code}</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:14px">
+        <div>
+          <label style="font-size:10.5px;font-weight:700;color:var(--text-faint);text-transform:uppercase">${cur.code} (${cur.label || 'Local'})</label>
+          <input type="number" id="cur-inp-foreign" value="${cur.quick ? cur.quick[1] || cur.quick[0] : 100}" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--navy);margin-top:4px">
+        </div>
+        <div style="font-size:18px;font-weight:800;color:var(--gold-dark);padding-top:14px">⇄</div>
+        <div>
+          <label style="font-size:10.5px;font-weight:700;color:var(--text-faint);text-transform:uppercase">INR (₹)</label>
+          <input type="number" id="cur-inp-inr" value="${Math.round((cur.quick ? cur.quick[1] || cur.quick[0] : 100) / cur.perINR)}" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--navy);margin-top:4px">
+        </div>
+      </div>
+
+      <div style="font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;margin-bottom:6px">Quick Preset Calculations</div>
+      <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:14px" id="cur-chips-row">
+        ${(cur.quick || [100, 500, 1000, 2500, 5000]).map(q => `<button type="button" class="btn-outline" style="border-radius:20px;font-size:11px;font-weight:600" data-qval="${q}">${cur.sym || ''}${q.toLocaleString('en-IN')}</button>`).join('')}
+      </div>
+
+      ${cur.tip ? `
+        <div style="background:var(--page);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;font-size:11.5px;color:var(--text-muted);line-height:1.4">
+          <b style="color:var(--navy);display:block;margin-bottom:2px">💡 Destination Payment Advice:</b>
+          ${esc(cur.tip)}
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  // Currency Tab listener
+  const crow = $('#currency-tabs-row');
+  if (crow) {
+    crow.onclick = e => {
+      const b = e.target.closest('[data-ccode]');
+      if (b) {
+        window.activeCurrencyCode = b.dataset.ccode;
+        renderCurrencySheet();
+      }
+    };
+  }
+
+  const inF = $('#cur-inp-foreign');
+  const inI = $('#cur-inp-inr');
+  if (inF && inI) {
+    inF.oninput = () => { inI.value = Math.round((parseFloat(inF.value) || 0) / cur.perINR); };
+    inI.oninput = () => { inF.value = Math.round((parseFloat(inI.value) || 0) * cur.perINR); };
+  }
+  $('#cur-chips-row').onclick = e => {
+    const b = e.target.closest('[data-qval]');
+    if (b && inF && inI) {
+      inF.value = b.dataset.qval;
+      inI.value = Math.round(parseFloat(b.dataset.qval) / cur.perINR);
+    }
+  };
+}
+
+/* Checklist Sheet */
+function renderChecklistSheet() {
+  const items = TRIP.checklist || [];
+  const key = "hm_chk_v3_" + (TRIP.tripRef || 'default');
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e){}
+
+  const doneCount = items.filter((_, i) => done[i]).length;
+  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 100;
+  if ($('#badge-checklist-pct')) $('#badge-checklist-pct').textContent = `${pct}% Ready`;
+
+  $('#checklist-body').innerHTML = `
+    <div class="card-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b style="font-size:14px;color:var(--navy)">Readiness Status</b>
+        <span style="font-size:12px;font-weight:700;color:var(--ok)">${pct}% Ready (${doneCount}/${items.length})</span>
+      </div>
+      <div style="background:var(--page);height:6px;border-radius:3px;overflow:hidden;margin-bottom:14px">
+        <div style="background:var(--ok);width:${pct}%;height:100%;transition:width .2s"></div>
+      </div>
+      <div id="chk-rows-container">
+        ${items.map((c, i) => `
+          <label class="check-row">
+            <input type="checkbox" data-chkidx="${i}" ${done[i] ? 'checked' : ''}>
+            <span style="${done[i] ? 'text-decoration:line-through;color:var(--text-faint)' : ''}">${esc(c)}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  $('#chk-rows-container').onchange = e => {
+    if (e.target.dataset.chkidx !== undefined) {
+      done[e.target.dataset.chkidx] = e.target.checked;
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch(err){}
+      renderChecklistSheet();
+    }
+  };
+}
+
+/* Wire Up All User Interactions */
+function setupEventListeners() {
+  // 1. Entry Screen Submit
+  $('#entry-submit-btn').onclick = () => {
+    const code = ($('#entry-trip-input').value || '').trim().toUpperCase();
+    if (code) {
+      history.pushState(null, '', '?trip=' + encodeURIComponent(code));
+      showPortalScreen(code);
+    }
+  };
+  $('#entry-trip-input').onkeydown = e => { if (e.key === 'Enter') $('#entry-submit-btn').click(); };
+
+  // Quick Demo Buttons
+  document.querySelectorAll('.entry-quick-btn').forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.code;
+      $('#entry-trip-input').value = code;
+      $('#entry-submit-btn').click();
+    };
+  });
+
+  // Switch or Exit Trip
+  $('#btn-back-to-entry').onclick = (e) => {
+    e.preventDefault();
+    history.pushState(null, '', window.location.pathname);
+    showEntryScreen();
+  };
+  $('#portal-trip-code').onclick = () => {
+    const newCode = prompt("Enter Trip Code:", TRIP.tripRef);
+    if (newCode && newCode.trim()) {
+      const c = newCode.trim().toUpperCase();
+      history.pushState(null, '', '?trip=' + encodeURIComponent(c));
+      showPortalScreen(c);
+    }
+  };
+
+  // 2. Open Segment Sheets
+  document.querySelectorAll('.panel-card[data-sheet]').forEach(card => {
+    card.onclick = () => {
+      const sheetId = 'sheet-' + card.dataset.sheet;
+      const sheet = $('#' + sheetId);
+      if (sheet) {
+        sheet.classList.add('on');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+  });
+
+  // Close Segment Sheets (Back to Overview)
+  document.querySelectorAll('.btn-sheet-back').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.segment-sheet').forEach(s => s.classList.remove('on'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+
+  // 3. Show to Driver & Voucher Viewer Modals
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-show-driver]');
+    if (btn) {
+      const idx = +btn.dataset.showDriver;
+      const h = (TRIP.hotels || [])[idx];
+      if (h) {
+        $('#modal-local-script').textContent = h.local || h.name;
+        $('#modal-hotel-name').textContent = h.name;
+        $('#modal-hotel-addr').textContent = h.address || h.city;
+        $('#driver-modal').classList.add('on');
+      }
+      return;
+    }
+    const tourCard = e.target.closest('.tour-card-clickable[data-tour-idx]');
+    if (tourCard) {
+      const t = (TRIP.tours || [])[+tourCard.dataset.tourIdx];
+      const vData = t && (t.voucherData || (t.voucher && (t.voucher.dataUrl || t.voucher.data)));
+      const vName = (t && (t.voucherName || (t.voucher && t.voucher.name))) || 'tour_voucher.svg';
+      if (t && vData) {
+        openDocViewer(t.name || 'Tour Voucher', `${t.city || 'Tour'}${t.conf ? ' · Conf: ' + t.conf : ''}`, vData, vName);
+      }
+      return;
+    }
+    if (e.target.closest('[data-view-itin-pdf]')) {
+      const pdf = TRIP.itineraryPdf;
+      if (pdf && pdf.data) {
+        openDocViewer(pdf.name || 'Complete Trip Itinerary', `${TRIP.client || 'VIP'} · ${TRIP.tripRef || 'Aura Voyages'}`, pdf.data, pdf.name || 'itinerary.pdf');
+      }
+    }
+  });
+  $('#modal-close-btn').onclick = () => $('#driver-modal').classList.remove('on');
+  if ($('#vv-close')) $('#vv-close').onclick = () => {
+    $('#voucher-viewer-modal').classList.remove('on');
+    $('#vv-content').innerHTML = '';
+  };
+
+  // Reco Filters inside Explore Sheet
+  $('#reco-filter-chips').onclick = e => {
+    const b = e.target.closest('[data-rk]');
+    if (b) {
+      renderExploreRecos(b.dataset.rk);
+      document.querySelectorAll('#reco-filter-chips button').forEach(x => x.classList.remove('btn-gold'));
+      b.classList.add('btn-gold');
+    }
+  };
+
+  // Documents Filters inside Documents Sheet
+  const dfc = $('#docs-filter-chips');
+  if (dfc) {
+    dfc.onclick = e => {
+      const b = e.target.closest('[data-dk]');
+      if (b) {
+        renderDocumentsSheet(b.dataset.dk);
+        document.querySelectorAll('#docs-filter-chips button').forEach(x => x.classList.remove('btn-gold'));
+        b.classList.add('btn-gold');
+      }
+    };
+  }
+}
+
+/* Live Simulator Listener for Staff Dashboard */
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.hm_preview_trip) {
+    window.HM_PREVIEW_TRIP = ev.data.hm_preview_trip;
+    TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, ev.data.hm_preview_trip);
+    showPortalScreen(TRIP.tripRef || 'PREVIEW');
+    renderConciergeOverview();
+  }
+});
+
+/* Initialization on DOM Load */
+window.addEventListener('DOMContentLoaded', () => {
+  setupEventListeners();
+
+  if (window.HM_PREVIEW_TRIP) {
+    TRIP = Object.assign({}, BLANK_TRIP_TEMPLATE, window.HM_PREVIEW_TRIP);
+    showPortalScreen(TRIP.tripRef || 'PREVIEW');
+    return;
+  }
+
+  const slug = getSlugFromUrl();
+  if (slug) {
+    showPortalScreen(slug.toUpperCase());
+  } else {
+    showEntryScreen();
+  }
+});
+</script>
+
+</body>
+</html>

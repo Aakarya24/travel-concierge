@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local environment & API keys (never commit credentials)
+.env
+.env.local
+firebase-debug.log
+serviceAccountKey*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

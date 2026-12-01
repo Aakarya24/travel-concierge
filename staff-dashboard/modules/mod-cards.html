@@ -1,0 +1,417 @@
+<title>Aura Voyages Card Payments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme:light;
+  --navy:#073763; --navy-light:#105493; --yellow:#F5C542; --sky:#3CADE0;
+  --page:#F4F6F9; --line:#E2E8F0; --line-soft:#EEF2F6; --head:#F8FAFC;
+  --text:#0B2440; --muted:#4A5B6E; --faint:#6B7B8D;
+  --blue-wash:#E6F0F9; --sky-wash:#E8F5FC; --yellow-wash:#FEF6DC;
+  --ok:#1B7F4B; --ok-wash:#E4F4EA; --ok-cell:#D3EFDD; --warn:#9A5B00; --warn-wash:#FFF1D6; --bad:#B42318; --bad-wash:#FDECEA; --purple:#5B3FA8; --purple-wash:#EFEAFB;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--page);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{width:100%;max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;padding-block:11px}
+.top img{height:34px}.top h1{font-size:17px;font-weight:600;color:var(--navy);padding-left:16px;border-left:1px solid var(--line)}
+.in-shell .top{display:none}
+main{padding-block:20px 60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;font-weight:600;font-size:13.5px;padding:9px 15px;white-space:nowrap;background:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.b-pri{background:var(--navy);color:#fff}.b-pri:hover{background:var(--navy-light)}
+.b-acc{background:var(--yellow);color:var(--navy)}
+.b-sec{background:#fff;border-color:var(--line);color:var(--navy)}.b-sec:hover{border-color:#C3D1DE}
+.b-ok{background:var(--ok);color:#fff}
+.b-sm{padding:6px 11px;font-size:12.5px}
+.b-xs{padding:4px 8px;font-size:12px;border-radius:7px}
+.b-link{padding:4px 6px;color:var(--navy-light);font-size:12.5px}
+.b-danger{background:#fff;border-color:#F3C6C1;color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:22px;color:var(--navy);font-weight:700}
+.head p{color:var(--muted);font-size:13px}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;border-left:4px solid var(--c)}
+.tile small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tile b{display:block;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
+.tile span{font-size:11.5px;color:var(--faint)}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;max-width:200px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1 1 240px;min-width:200px;max-width:none}
+.search svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex-shrink:0}
+.search input{border:0;outline:0;padding:8px 0;font-size:13px;width:100%;background:transparent}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--page);color:var(--muted);white-space:nowrap}
+.s-comparing{background:var(--blue-wash);color:var(--navy-light)}.s-quoted{background:var(--purple-wash);color:var(--purple)}.s-booked{background:var(--ok-wash);color:var(--ok)}.s-lost{background:var(--page);color:var(--faint)}
+.c-warn{background:var(--warn-wash);color:var(--warn)}.c-ok{background:var(--ok-wash);color:var(--ok)}.c-bad{background:var(--bad-wash);color:var(--bad)}.c-bf{background:var(--yellow-wash);color:#7A5600}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+/* Lists */
+.tw{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;min-width:880px}
+.list th{background:var(--head);text-align:left;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:11px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px;vertical-align:top}
+.list tr.click{cursor:pointer}.list tr.click:hover td{background:#FBFCFE}
+.list td b{color:var(--navy)}.list td small{display:block;font-size:12px;color:var(--muted)}
+.list .r{text-align:right}
+.list tfoot td{font-weight:700;background:var(--head);border-top:1px solid var(--line)}
+
+/* Editor */
+.back{border:0;background:none;color:var(--navy-light);font-weight:600;font-size:13px;padding:4px 0;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eh h2{font-size:21px;color:var(--navy);font-weight:700}
+.eh .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;min-width:0}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h3{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.sec-h .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.w2{grid-column:span 2}.f.w3{grid-column:span 3}
+.f label{font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%;min-width:0}
+.f small{font-size:11.5px;color:var(--faint)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filt span{font-size:12px;color:var(--muted);font-weight:600}
+.fc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.fc.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.gridw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+.cmp th{background:var(--head);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cmp th small{display:block;font-size:10px;text-transform:none;letter-spacing:0;color:var(--faint);font-weight:500}
+.cmp td{padding:6px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:center;background:#fff}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .sticky{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 0 var(--line)}
+.cmp th.sticky{z-index:2}
+.cmp input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:13px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cmp input.txt{text-align:left}
+.cmp .hc{width:190px;min-width:190px}
+.cmp .hc input+input{margin-top:4px}
+.cmp .pc{width:88px;min-width:88px}
+.cmp .pc input+input{margin-top:4px}
+.cmp .cat{width:112px;min-width:112px}
+.cmp .cat select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 4px;font-size:12px;background:#fff}
+.cmp .cat select+select{margin-top:4px}
+.cmp .net{display:block;font-size:11px;color:var(--faint);margin-top:3px;text-align:right}
+.cmp td.low{background:var(--ok-cell)}
+.cmp td.low input{border-color:#9ED3B2;background:#F3FBF6}
+.cmp td.low .net{color:var(--ok);font-weight:600}
+.cmp .best{width:120px;min-width:120px;text-align:right}
+.cmp .best b{display:block;font-size:14px;color:var(--navy)}
+.cmp .best small{display:block;font-size:11px;color:var(--muted)}
+.cmp .best b.pn{font-size:13px;margin-top:4px}.cmp .best small.via{margin-top:4px;color:var(--navy-light);font-weight:600}
+.cmp tr.cheap td.best b{color:var(--ok)}
+.star{display:inline-block;background:var(--ok);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+.cmp .act{width:96px;min-width:96px}
+.cmp .act label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--navy);justify-content:center}
+.cmp .act input[type=checkbox]{width:16px;height:16px;accent-color:var(--navy)}
+.cmp .act .btn{margin-top:5px;width:100%}
+.cmp .act .rm{display:block;margin:4px auto 0;border:0;background:none;color:var(--faint);font-size:11.5px}
+.cmp tr.dim td{opacity:.35}
+.cmp tr.booked td.sticky{box-shadow:inset 4px 0 0 var(--ok),1px 0 0 var(--line)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) 120px 84px 130px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.qline b{display:block;font-size:13.5px}.qline small{display:block;font-size:12px;color:var(--muted)}
+.qline input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;width:100%;text-align:right}
+.qline.qhd{padding:2px 0;border-top:0;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}.qline.qhd span:last-child{text-align:right}
+.qmk{display:flex;align-items:center;gap:4px}.qmk input{text-align:right}.qmk span{font-size:12.5px;color:var(--muted)}
+.qline .cost{text-align:right;font-size:12.5px;color:var(--muted)}
+.qprev{background:var(--page);border-radius:10px;padding:14px}
+.quote{background:#fff;border-radius:10px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(7,55,99,.08);color:var(--text)}
+.quote .qh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:12px}
+.quote .qh img{height:36px}
+.quote .qh div{text-align:right;font-size:12px;color:var(--muted)}
+.quote .qh div b{display:block;font-size:15px;color:var(--navy);letter-spacing:1px}
+.quote h4{font-size:17px;color:var(--navy);margin-bottom:2px}
+.quote .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.qo{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.qo .t{flex:1;min-width:0}
+.qo .t b{display:block;font-size:14.5px;color:var(--navy)}
+.qo .t span{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.qo .t span.chip{display:inline-flex;margin:0 4px 0 0;font-size:11px}
+.qo .p{text-align:right}
+.qo .p b{display:block;font-size:17px;color:var(--navy)}
+.qo .p b.pn{font-size:14px;margin-top:6px}.qo .p small{display:block;font-size:11px;color:var(--faint)}
+.quote .qf{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px;line-height:1.55}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qsub{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:10px 0;border-top:1px solid var(--line-soft)}
+.mrow .ma{display:flex;gap:6px;align-items:center;padding-bottom:6px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mrow .mh,.mrow .mr{grid-column:1/-1}}
+.pdfbox{position:fixed;left:-10000px;top:0;width:700px;background:#fff}
+
+.bk{display:flex;flex-direction:column}
+.money{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.money b{color:var(--text)}
+.earn{color:var(--ok);font-weight:700}
+.log{list-style:none}.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.log li b{color:var(--text);font-weight:600}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 60px rgba(7,30,55,.35);margin:auto}
+dialog::backdrop{background:rgba(7,30,55,.5)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh b{font-size:16px;color:var(--navy)}.dh .btn{margin-left:auto}
+.db{padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.db .full{grid-column:1/-1}
+.db .sum{grid-column:1/-1;background:var(--ok-wash);border-radius:8px;padding:10px 12px;font-size:13px}
+.df{display:flex;gap:10px;justify-content:flex-start;padding:12px 120px 12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.check input{width:17px;height:17px;accent-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+
+@media(max-width:1200px){.qwrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.w2,.f.w3{grid-column:1/-1}}
+@media(max-width:560px){.qo{flex-direction:column;gap:6px}.qo .p{text-align:left}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.head .right{margin-left:0;width:100%}.search{max-width:none}.bar select{max-width:none;flex:1}.db{grid-template-columns:minmax(0,1fr)}.qline{grid-template-columns:minmax(0,1fr) 76px 110px}.qline .cost{display:none}.eh .right{margin-left:0}}
+
+.addf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.addf .f select,.addf .f input{width:100%}
+.ctiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ct{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;min-width:0}
+.ct.on{background:var(--blue-wash);border-color:var(--navy-light)}
+.ct small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct em{display:block;font-style:normal;font-size:11px;color:var(--faint)}
+.ct b{display:block;font-size:18px;color:var(--navy);margin-top:2px}
+.ct.tot{background:var(--navy);border-color:var(--navy)}.ct.tot small,.ct.tot em{color:#C9DCEF}.ct.tot b{color:#fff}
+.cardchip{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px}
+.cardchip i{width:26px;height:17px;border-radius:4px;background:linear-gradient(135deg,var(--c1),var(--c2));display:inline-block;flex-shrink:0}
+.list tr.editing td{background:var(--yellow-wash)}
+@media(max-width:1200px){.addf{grid-template-columns:repeat(3,minmax(0,1fr))}.ctiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.addf{grid-template-columns:minmax(0,1fr)}.ctiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tpl-f{display:flex!important;gap:10px!important;justify-content:flex-start!important;text-align:left!important;padding:14px 18px 30px!important}
+.eh{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;flex-wrap:wrap}
+.eh .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.head .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important}
+main.in{padding-bottom:32px}
+</style>
+
+<header class="top"><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+" alt="Aura Voyages"><h1>Card payments</h1></div></header>
+<main class="in" id="main"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Aura Voyages service charges (from the Members and Non-Members rate cards). Edit here only: every section reads from this. ===== */
+var HM_RATES={
+  /* Flight tickets: per passenger, one way */
+  tickets:{
+    'points|intl':{label:'International Point (Redemption) Tickets',member:{'Business':6000,'Premium Economy':4000,'Economy':2900},non:{'Business':7500,'Premium Economy':5000,'Economy':3750}},
+    'revenue|intl':{label:'International Revenue Tickets',member:{'Business':1750,'Premium Economy':1250,'Economy':1000},non:{'Business':2000,'Premium Economy':1500,'Economy':1250}},
+    'points|dom':{label:'Domestic Point (Redemption) Tickets',member:{'Business':2000,'Economy':1000},non:{'Business':2000,'Economy':1000}},
+    'revenue|dom':{label:'Domestic Revenue Tickets',member:{'Business':350,'Economy':250},non:{'Business':350,'Economy':250}}
+  },
+  /* Changes to a booking: per request */
+  changes:{'Date change':200,'Seat':200,'Meal':200,'Fast Forward':200},
+  /* Travel services */
+  hotelNight:{member:200,non:250},
+  insurancePax:{member:200,non:250},
+  trainOneWay:{member:500,non:500},
+  trainReturn:{member:1000,non:1000},
+  gyg:{member:250,non:250},
+  transfer:{member:250,non:250},
+  /* Visa and passport: per person */
+  visa:{evisa:{label:'E-Visa (incl. all documentation)',v:1000},doc:{label:'US / Schengen / Canada and all other visas requiring documentation',v:3000},passport:{label:'New passport application / renewal (excl. process fees)',v:1500}},
+  /* Membership */
+  plans:{'Family (up to 4)':24999,'Additional family member':5000,'Individual':17999},
+  terms:['Service charges are final and non-negotiable under all circumstances.','In the event of any cancellation, service charges are strictly non-refundable.','Any changes to bookings after confirmation may attract additional service fees.']
+};
+
+/* ===== Aura Voyages staff dashboard: link between this section and the shared database ===== */
+function istNow(){return Date.now()+19800000}            /* IST wall-clock, as UTC-based ms */
+function istDate(){return new Date(istNow()).toISOString().slice(0,10)}
+function hnum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)+1}
+var _nid=0;function newId(){return Date.now()*1000+(Math.floor(Math.random()*900)+(_nid=(_nid+1)%100))}
+function rid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var HMB=(function(){
+  var C={},saved={},PL={},ctx={},inShell=window.parent!==window,pend=null,H={data:function(){},ctx:function(){},nav:function(){}};
+  function sk(s){return String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').replace(/^\.+$/,'_').slice(0,180)||'_'}
+  function stab(v){if(Array.isArray(v))return '['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
+  function snap(c){var o={},d=C[c];d.get().forEach(function(r){if(r)o[sk(d.key(r))]=stab(r)});return o}
+  function post(m,tr){m.hm=1;if(inShell)parent.postMessage(m,'*',tr||[])}
+  function flush(){
+    for(var c in C){var d=C[c];if(!d.loaded||d.ro)continue;if(d.prep)d.get().forEach(function(r){if(r)d.prep(r)});
+      var now=snap(c),old=saved[c]||{},k;
+      PL[c]=PL[c]||{};
+      for(k in now)if(now[k]!==old[k]){post({t:'set',c:c,k:k,v:JSON.parse(now[k])});PL[c][k]={j:now[k],t:Date.now()}}
+      for(k in old)if(!(k in now)){post({t:'del',c:c,k:k});PL[c][k]={j:null,t:Date.now()}}
+      saved[c]=now}
+  }
+  var ft;function soon(ms){clearTimeout(ft);ft=setTimeout(flush,ms||80)}
+  ['click','change','submit'].forEach(function(e){document.addEventListener(e,function(){soon()},true)});
+  document.addEventListener('input',function(){soon(700)},true);
+  function busy(){if(document.querySelector('dialog[open]'))return true;var a=document.activeElement;
+    return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))}
+  function apply(force){
+    if(!pend||(!force&&busy()))return;flush();var p=pend,changed=false;pend=null;
+    for(var c in p){var d=C[c];if(!d)continue;var docs=p[c],pl=PL[c]||{};
+      for(var pk in pl){var e=pl[pk],inc=docs[pk]!==undefined?stab(docs[pk]):null;if(inc===e.j){delete pl[pk];continue}if(Date.now()-e.t<20000){if(e.j===null)delete docs[pk];else docs[pk]=JSON.parse(e.j)}else delete pl[pk]}
+      var keys=Object.keys(docs).sort(),cur=d.loaded?snap(c):null,
+        same=!!cur&&Object.keys(cur).length===keys.length&&keys.every(function(k){return cur[k]===stab(docs[k])});
+      var first=!d.loaded;d.loaded=true;
+      saved[c]={};keys.forEach(function(k){saved[c][k]=stab(docs[k])});
+      if(same&&!first)continue;
+      d.set(keys.map(function(k){return docs[k]}));changed=true}
+    if(changed)H.data();soon();
+  }
+  window.addEventListener('message',function(e){var m=e.data;if(!m||!m.hm||e.source!==parent)return;
+    if(m.t==='data'){pend=pend||{};for(var c in m.data)pend[c]=m.data[c];apply(m.force)}
+    if(m.t==='ctx'){ctx=m.ctx;H.ctx(ctx)}
+    if(m.t==='nav'){H.nav(m)}
+    if(m.t==='flush'){flush()}
+  });
+  setInterval(function(){apply()},1500);
+  document.addEventListener('focusout',function(){setTimeout(function(){apply()},60)});
+  document.addEventListener('close',function(){setTimeout(function(){apply()},60)},true);
+  window.addEventListener('pagehide',flush);
+  return {
+    reg:function(c,d){C[c]=d},
+    ready:function(h){for(var k in h)H[k]=h[k];post({t:'ready',colls:Object.keys(C)})},
+    ctx:function(){return ctx},post:post,flush:flush,soon:soon,inShell:inShell,busy:busy,
+    loaded:function(c){return !!(C[c]&&C[c].loaded)}
+  };
+})();
+if(HMB.inShell)document.documentElement.classList.add('in-shell');
+(function(){var st=document.createElement('style');st.textContent=':root,html{color-scheme:light}:where(input,select,textarea){background-color:#fff;color:#0B2440}';(document.head||document.documentElement).appendChild(st)})();
+
+</script>
+<script>
+/* ---------- Setup: Mr. Sterling Holdings's cards (last four digits only) ---------- */
+var HOLDER='Sterling Holdings';
+var CARDS=[
+ {k:'3400',n:'IndusInd Visa',c1:'#7A1E2B',c2:'#B23A48'},
+ {k:'3862',n:'SBI',c1:'#1B5FA8',c2:'#2E86DE'},
+ {k:'0514',n:'HDFC Infinia',c1:'#111827',c2:'#3B4252'},
+ {k:'3139',n:'Axis Burgundy',c1:'#5B1A2E',c2:'#8E2C48'},
+ {k:'9110',n:'Sterling Executive Card',c1:'#1E293B',c2:'#475569'},
+ {k:'9104',n:'Meridian Platinum Business',h:'Aura Corporate Treasury',c1:'#4A3F2A',c2:'#8C7A4B'},
+ {k:'7732',n:'Voyageur Gold Corporate',h:'Aura Corporate Treasury',c1:'#0F3D57',c2:'#1E6F8F'}
+];
+var PORTALS=['Expedia TAAP','Fora','TripJack','Ottila','iWay','GetYourGuide','Asego','MakeMyTrip myPartner','Booking.com','Airline website','Hotel direct','VFS Global','BLS International','Embassy fee','Wallet top-up'];
+var TODAY=istDate(),STAFF=[],MEMBERS=[],PAYS=[];
+function card(k){return CARDS.filter(function(c){return c.k===k})[0]||{k:k,n:'Card',c1:'#999',c2:'#bbb'}}
+function hold(c){return (c&&c.h)||HOLDER}
+function cardLabel(k){var c=card(k);return c.k+' – '+c.n+' ('+hold(c)+')'}
+
+/* ---------- Helpers ---------- */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function r2(n){return Math.round(n*100)/100}
+var CUR_MAP={INR:{s:'₹',l:'INR (₹)'},USD:{s:'$',l:'USD ($)'},EUR:{s:'€',l:'EUR (€)'},GBP:{s:'£',l:'GBP (£)'},AED:{s:'AED ',l:'AED'},THB:{s:'฿',l:'THB (฿)'},SGD:{s:'S$',l:'SGD (S$)'},CHF:{s:'CHF ',l:'CHF'},AUD:{s:'A$',l:'AUD (A$)'},CAD:{s:'C$',l:'CAD (C$)'},JPY:{s:'¥',l:'JPY (¥)'}};
+function curSym(c){return (CUR_MAP[c||'INR']||{s:(c||'INR')+' '}).s}
+function curOpts(v){return Object.keys(CUR_MAP).map(function(k){return '<option value="'+k+'"'+(k===(v||'INR')?' selected':'')+'>'+CUR_MAP[k].l+'</option>'}).join('')}
+function inr(n,c){var code=c||'INR';return curSym(code)+(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v){if(v===''||v==null)return null;var x=parseFloat(String(v).replace(/,/g,''));return isNaN(x)?null:x}
+function fdmy(d){if(!d)return '';var s=String(d).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);var dt=new Date(d);if(isNaN(+dt))return String(d);var day=('0'+dt.getUTCDate()).slice(-2),mo=('0'+(dt.getUTCMonth()+1)).slice(-2),yr=dt.getUTCFullYear();return day+'/'+mo+'/'+yr;}
+function fd(d){return fdmy(d)}
+function _old_fd(d){return d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):''}
+function staff(id){return STAFF.filter(function(s){return s.id===id})[0]}
+function sname(id){var s=staff(id);return s?s.n:''}
+function meId(){var c=HMB.ctx();return c.me?c.me.id:''}
+function admin(){var c=HMB.ctx();return HMB.inShell?!!c.admin:true}
+var tt;function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},3200)}
+function mlab(m){return new Date(m+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}
+
+/* ---------- View ---------- */
+function myName(){var c=HMB.ctx();return c.me&&c.me.id?(c.me.full||c.me.n||''):''}
+var fMonth=TODAY.slice(0,7),fCard='',q='',editing=null,draft={date:TODAY,card:'',portal:'',kind:'client',client:'',inv:'',staff:'',currency:'INR',amount:'',notes:''};
+function render(){var a=document.activeElement,id=a&&a.id;draw();if(id&&$(id)&&$(id)!==a)$(id).focus()}
+function draw(){
+  var months=[];PAYS.forEach(function(p){var m=(p.date||'').slice(0,7);if(m&&months.indexOf(m)<0)months.push(m)});if(months.indexOf(TODAY.slice(0,7))<0)months.push(TODAY.slice(0,7));months.sort().reverse();
+  var inMonth=PAYS.filter(function(p){return !fMonth||(p.date||'').slice(0,7)===fMonth});
+  var L=inMonth.filter(function(p){return (!fCard||p.card===fCard)&&(!q||[p.portal,p.client,p.notes,p.inv,p.staff,cardLabel(p.card)].join(' ').toLowerCase().indexOf(q.toLowerCase())>-1)}).sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:(b.at||0)-(a.at||0)});
+  var tot=0;inMonth.forEach(function(p){tot+=+p.amount||0});
+  var d=draft;
+  var h='<div class="head"><div><h2>Card payments</h2><p>Every payment made on Sterling Holdings’s and Aura Corporate Treasury’s credit cards: when, where, for which client, and how much.</p></div>'+(admin()?'<div class="right"><button type="button" class="btn b-sec" id="export">Export to Excel (CSV)</button></div>':'')+'</div>';
+  h+='<div class="ctiles">'+CARDS.map(function(c){var s=inMonth.filter(function(p){return p.card===c.k}).reduce(function(a,p){return a+(+p.amount||0)},0);return '<button type="button" class="ct'+(fCard===c.k?' on':'')+'" data-card="'+c.k+'" aria-pressed="'+(fCard===c.k)+'"><small><span class="cardchip" style="--c1:'+c.c1+';--c2:'+c.c2+'"><i></i>'+esc(c.n)+'</span></small><em>··'+c.k+'</em><b class="num">'+inr(s).replace('.00','')+'</b></button>'}).join('')+
+    '<div class="ct tot"><small>All cards</small><em>'+(fMonth?mlab(fMonth):'All time')+'</em><b class="num">'+inr(tot).replace('.00','')+'</b></div></div>';
+  h+='<section class="sec"><div class="sec-h"><h3>'+(editing?'Edit payment':'Add a payment')+'</h3>'+(editing?'<div class="right"><button type="button" class="btn b-sec b-sm" id="cancel">Cancel</button></div>':'')+'</div><form class="addf" id="addf" novalidate>'+
+    '<div class="f"><label for="p-date">Date of payment</label><input id="p-date" type="date" value="'+esc(d.date)+'"></div>'+
+    '<div class="f"><label for="p-card">Card</label><select id="p-card"><option value="">Choose card</option>'+CARDS.map(function(c){return '<option value="'+c.k+'"'+(d.card===c.k?' selected':'')+'>'+esc(cardLabel(c.k))+'</option>'}).join('')+'</select></div>'+
+    '<div class="f"><label for="p-portal">Purpose or portal</label><input id="p-portal" value="'+esc(d.portal)+'" placeholder="e.g. Expedia TAAP, hotel booking" autocomplete="off"></div>'+
+    '<div class="f"><label for="p-kind">Used for</label><select id="p-kind"><option value="client"'+(d.kind==='client'?' selected':'')+'>A client</option><option value="topup"'+(d.kind==='topup'?' selected':'')+'>Top-up</option></select></div>'+
+    '<div class="f"><label for="p-client">'+(d.kind==='topup'?'Top-up for':'Client')+'</label><input id="p-client" list="mlist" value="'+esc(d.client)+'" placeholder="'+(d.kind==='topup'?'e.g. TripJack wallet':'Client name')+'" autocomplete="off"><datalist id="mlist">'+MEMBERS.map(function(m){return '<option value="'+esc(m.name)+'"></option>'}).join('')+'</datalist></div>'+
+    '<div class="f"><label for="p-inv">Invoice number</label><input id="p-inv" value="'+esc(d.inv)+'" placeholder="e.g. HM/26-27/0423" autocomplete="off"></div>'+
+    '<div class="f"><label for="p-staff">Paid by (staff)</label><select id="p-staff"><option value="">Choose staff member</option>'+STAFF.filter(function(x){return !x.gone}).map(function(x){var v=x.full||x.n;return '<option'+(d.staff===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+(d.staff&&!STAFF.some(function(x){return (x.full||x.n)===d.staff})?'<option selected>'+esc(d.staff)+'</option>':'')+'</select></div>'+
+    '<div class="f"><label for="p-cur">Currency</label><select id="p-cur">'+curOpts(d.currency||'INR')+'</select></div>'+
+    '<div class="f"><label for="p-amt">Amount ('+curSym(d.currency||'INR').trim()+')</label><input id="p-amt" inputmode="decimal" value="'+esc(d.amount)+'" placeholder="0.00"></div>'+
+    '<div class="f"><label>&nbsp;</label><button type="submit" class="btn b-acc">'+(editing?'Save':'Add payment')+'</button></div>'+
+    '<div class="f" style="grid-column:1/-1"><label for="p-notes">Notes (optional)</label><input id="p-notes" value="'+esc(d.notes)+'" placeholder="e.g. Atlantis booking, conf. ATL-55821"></div>'+
+  '</form></section>';
+  h+='<div class="bar"><select id="fmonth" aria-label="Month"><option value="">All months</option>'+months.map(function(m){return '<option value="'+m+'"'+(m===fMonth?' selected':'')+'>'+mlab(m)+'</option>'}).join('')+'</select>'+
+    '<select id="fcard" aria-label="Card"><option value="">All cards</option>'+CARDS.map(function(c){return '<option value="'+c.k+'"'+(fCard===c.k?' selected':'')+'>'+esc(c.n+' ··'+c.k)+'</option>'}).join('')+'</select>'+
+    '<label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="'+esc(q)+'" placeholder="Search portal, client or notes" aria-label="Search payments"></label></div>';
+  var sum=L.reduce(function(a,p){return a+(+p.amount||0)},0);
+  h+='<div class="card">'+(L.length?'<div class="tw"><table class="list" style="min-width:1020px"><thead><tr><th>Date</th><th>Card</th><th>Purpose or portal</th><th>Client or top-up</th><th>Invoice no.</th><th class="r">Amount</th><th>Staff</th><th></th></tr></thead><tbody>'+
+    L.map(function(p){var c=card(p.card);return '<tr class="'+(editing===p.id?'editing':'')+'"><td>'+fd(p.date)+'</td><td><span class="cardchip" style="--c1:'+c.c1+';--c2:'+c.c2+'"><i></i>'+esc(c.n)+'</span><small>'+esc(hold(c))+' ··'+esc(c.k)+'</small></td><td>'+esc(p.portal||'—')+(p.notes?'<small>'+esc(p.notes)+'</small>':'')+'</td>'+
+      '<td>'+(p.kind==='topup'?'<span class="chip c-bf">Top-up</span> ':'')+esc(p.client||'—')+'</td><td>'+esc(p.inv||'—')+'</td><td class="r num"><b>'+inr(p.amount,p.currency)+'</b>'+(p.currency&&p.currency!=='INR'?'<small>'+esc(p.currency)+'</small>':'')+'</td><td>'+esc(p.staff||sname(p.by))+'</td>'+
+      '<td style="white-space:nowrap"><button type="button" class="btn b-link" data-edit="'+esc(p.id)+'">Edit</button>'+(admin()||p.by===meId()?'<button type="button" class="btn b-link" data-del="'+esc(p.id)+'">Delete</button>':'')+'</td></tr>'}).join('')+
+    '</tbody><tfoot><tr><td colspan="5">'+L.length+' payment'+(L.length===1?'':'s')+(fCard?' on '+esc(card(fCard).n):'')+(fMonth?' in '+mlab(fMonth):'')+'</td><td class="r num">'+inr(sum)+'</td><td colspan="2"></td></tr></tfoot></table></div>':
+    '<div class="empty"><b>No payments '+(PAYS.length?'match':'recorded yet')+'</b>Add each card payment above as soon as it’s made.</div>')+'</div>'+
+    '<p class="note">Only the last four digits of each card are shown. Never record full card numbers here.</p>';
+  $('main').innerHTML=h;
+}
+function readForm(){draft={date:$('p-date').value,card:$('p-card').value,portal:$('p-portal').value,kind:$('p-kind').value,client:$('p-client').value,inv:$('p-inv').value,staff:$('p-staff').value,currency:($('p-cur')?$('p-cur').value:'INR'),amount:$('p-amt').value,notes:$('p-notes').value}}
+
+/* ---------- Events ---------- */
+$('main').addEventListener('input',function(e){var t=e.target;if(t.id==='q'){q=t.value;render();return}if(t.closest('#addf'))readForm()});
+$('main').addEventListener('change',function(e){var t=e.target;
+  if(t.id==='fmonth'){fMonth=t.value;render();return}if(t.id==='fcard'){fCard=t.value;render();return}
+  if(t.closest('#addf')){readForm();if(t.id==='p-kind'){if(draft.kind==='topup'&&!draft.portal)draft.portal='Wallet top-up';render()}if(t.id==='p-cur')render()}});
+$('main').addEventListener('submit',function(e){
+  e.preventDefault();readForm();var d=draft,amt=num(d.amount);
+  if(!d.date){toast('Enter the date of payment.');$('p-date').focus();return}
+  if(!d.card){toast('Choose the card.');$('p-card').focus();return}
+  if(!d.portal.trim()){toast('Enter the purpose or portal.');$('p-portal').focus();return}
+  if(!d.client.trim()){toast(d.kind==='topup'?'Enter what the top-up was for.':'Enter the client’s name.');$('p-client').focus();return}
+  if(amt==null||amt<=0){toast('Enter the amount.');$('p-amt').focus();return}
+  if(!d.staff){toast('Choose which staff member made this payment.');$('p-staff').focus();return}
+  if(/\d{12,}/.test(d.notes.replace(/[\s-]/g,''))){toast('That looks like a card number. Please leave it out.');$('p-notes').focus();return}
+  var rec={date:d.date,card:d.card,portal:d.portal.trim(),kind:d.kind,client:d.client.trim(),inv:(d.inv||'').trim(),staff:(d.staff||'').trim(),currency:d.currency||'INR',amount:r2(amt),notes:d.notes.trim()};
+  if(editing){var p=PAYS.filter(function(x){return x.id===editing})[0];for(var k in rec)p[k]=rec[k];p.editedBy=meId();editing=null;toast('Payment updated.')}
+  else{rec.id=rid('cp');rec.by=meId();rec.at=Date.now();PAYS.push(rec);toast(inr(rec.amount,rec.currency)+' on '+card(rec.card).n+' recorded.')}
+  draft={date:d.date,card:d.card,portal:'',kind:'client',client:'',inv:'',staff:d.staff,currency:d.currency||'INR',amount:'',notes:''};render();$('p-portal').focus();
+});
+$('main').addEventListener('click',function(e){
+  var b,t=e.target;
+  if(b=t.closest('[data-card]')){fCard=fCard===b.dataset.card?'':b.dataset.card;render();return}
+  if(b=t.closest('[data-edit]')){var p=PAYS.filter(function(x){return x.id===b.dataset.edit})[0];editing=p.id;draft={date:p.date,card:p.card,portal:p.portal,kind:p.kind,client:p.client,inv:p.inv||'',staff:p.staff||((staff(p.by)||{}).full||''),currency:p.currency||'INR',amount:String(p.amount),notes:p.notes||''};render();window.scrollTo(0,0);$('p-amt').focus();return}
+  if(t.id==='cancel'){editing=null;draft={date:TODAY,card:'',portal:'',kind:'client',client:'',inv:'',staff:myName(),currency:'INR',amount:'',notes:''};render();return}
+  if(b=t.closest('[data-del]')){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to delete';return}PAYS=PAYS.filter(function(x){return x.id!==b.dataset.del});render();toast('Payment deleted.');return}
+  if(t.id==='export'){
+    function c(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+    var rows=[['Date','Card','Purpose or portal','Used for','Client or top-up','Invoice no.','Amount','Staff','Notes']].concat(PAYS.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(p){return [p.date,cardLabel(p.card),p.portal,p.kind==='topup'?'Top-up':'Client',p.client,p.inv||'',p.amount,p.staff||sname(p.by),p.notes]}));
+    var csv='﻿'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n'),fn='Card payments '+TODAY+'.csv';
+    if(HMB.inShell)HMB.post({t:'download',filename:fn,data:csv});else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=fn;a.click()}}
+});
+
+/* ---------- Shared data ---------- */
+HMB.reg('staff',{ro:true,get:function(){return STAFF},set:function(a){STAFF=a},key:function(x){return x.id}});
+HMB.reg('members',{ro:true,get:function(){return MEMBERS},set:function(a){MEMBERS=a},key:function(m){return m.id}});
+HMB.reg('cardpays',{get:function(){return PAYS},set:function(a){PAYS=a},key:function(p){return p.id}});
+HMB.ready({data:function(){render()},ctx:function(){if(!draft.staff&&!editing)draft.staff=myName();render()},nav:function(){render()}});
+render();
+setInterval(function(){var d=istDate();if(d!==TODAY){TODAY=d;if(!HMB.busy())render()}},300000);
+</script>

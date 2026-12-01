@@ -1,0 +1,1009 @@
+<title>Aura Voyages Members</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#073763; --navy-light:#105493; --yellow:#F5C542; --sky:#3CADE0;
+  --page:#F4F6F9; --card:#FFFFFF; --line:#E2E8F0; --line-soft:#EEF2F6; --head:#F8FAFC;
+  --text:#0B2440; --muted:#4A5B6E; --faint:#6B7B8D;
+  --blue-wash:#E6F0F9; --sky-wash:#E8F5FC; --yellow-wash:#FEF6DC;
+  --ok:#1B7F4B; --ok-wash:#E4F4EA; --warn:#9A5B00; --warn-wash:#FFF1D6; --bad:#B42318; --bad-wash:#FDECEA;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--page);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{width:100%;max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;padding-block:11px}
+.top img{height:34px}.top h1{font-size:17px;font-weight:600;color:var(--navy);padding-left:16px;border-left:1px solid var(--line)}
+.in-shell .top{display:none}
+main{padding-block:20px 60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;font-weight:600;font-size:13.5px;padding:9px 15px;white-space:nowrap;background:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.b-pri{background:var(--navy);color:#fff}.b-pri:hover{background:var(--navy-light)}
+.b-acc{background:var(--yellow);color:var(--navy)}
+.b-sec{background:#fff;border-color:var(--line);color:var(--navy)}.b-sec:hover{border-color:#C3D1DE}
+.b-sm{padding:6px 11px;font-size:12.5px}
+.b-link{padding:4px 6px;color:var(--navy-light);font-size:12.5px}
+.b-danger{background:#fff;border-color:#F3C6C1;color:var(--bad)}.b-danger.arm{background:var(--bad);color:#fff}
+
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:22px;color:var(--navy);font-weight:700}
+.head p{color:var(--muted);font-size:13px}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;border-left:4px solid var(--c)}
+.tile small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tile b{display:block;font-size:22px;font-weight:700;color:var(--navy);line-height:1.25}
+.tile span{font-size:11.5px;color:var(--faint)}
+button.tile:hover{border-color:#C3D1DE;border-left-color:var(--c)}
+.tile.on{background:var(--blue-wash)}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;max-width:200px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1 1 240px;min-width:200px;max-width:none}
+.search svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex-shrink:0}
+.search input{border:0;outline:0;padding:8px 0;font-size:13px;width:100%;background:transparent}
+.seg{display:inline-flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+.ledger{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.lp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px;display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow:auto}
+.lp button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:9px}
+.lp button:hover{background:var(--head)}.lp button.on{background:var(--blue-wash)}
+.lp b{font-size:13.5px;color:var(--navy)}.lp small{grid-column:1;font-size:11.5px;color:var(--muted)}.lp em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:700;font-size:13.5px;color:var(--navy)}
+.lt{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.lt-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.lt-h h3{font-size:17px;color:var(--navy)}.lt-h span{font-size:13px;color:var(--muted)}
+.lt .tw{overflow-x:auto}
+.lt table{width:100%;border-collapse:collapse;min-width:760px}
+.lt th{background:var(--head);text-align:left;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:9px 12px;border-bottom:1px solid var(--line)}
+.lt td{padding:10px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.lt tr{cursor:pointer}.lt tbody tr:hover td{background:#FBFCFE}
+.lt .r{text-align:right}
+.lp-add{display:flex;flex-direction:column;gap:6px;padding:6px 10px 10px;border-top:1px solid var(--line-soft);margin-top:6px}.lp-add input,.lp-add select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;min-width:0;background:#fff;width:100%}.lp-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lp button.none b{color:var(--faint);font-weight:500}.lp-sep{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:10px 10px 4px}
+.ledt td{padding:6px 8px}.ledt input{width:100%;min-width:110px;border:1px solid transparent;border-radius:7px;padding:7px 8px;font-size:13.5px;background:transparent}.ledt input:hover{border-color:var(--line)}.ledt input:focus{border-color:var(--navy-light);background:#fff}.ledt input.r{text-align:right;font-weight:700;color:var(--navy)}
+.lt tr{cursor:default}
+.ladd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--head)}
+.ladd input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;min-width:0;background:#fff}
+.pwc{display:flex;align-items:center;gap:2px}.pwc input{min-width:96px!important;font-family:ui-monospace,Menlo,monospace}.pwc .btn{padding:4px 6px;font-size:12px}
+.ledt td:first-child{white-space:nowrap}.ledt input[data-lf=phone]{min-width:115px}.ledt input[data-lf=login]{min-width:130px}.ledt input[data-lf=no]{min-width:90px}.ledt input[data-lf=pin]{min-width:75px}.ledt input[data-lf=bal]{min-width:80px}
+@media(max-width:560px){.ledt{min-width:0!important}.ledt thead{display:none}.ledt tbody tr{display:grid;grid-template-columns:minmax(0,1fr) 120px;padding:8px 6px;border-bottom:1px solid var(--line-soft)}.ledt tbody td{border:0;padding:2px 6px}.ledt tbody td:nth-child(2),.ledt tbody td:nth-child(3),.ledt tbody td:nth-child(4){grid-column:1/-1}.ledt tbody td:nth-child(5){grid-row:1;grid-column:2}.ledt input{min-width:0!important}.ledt tfoot tr{display:flex;justify-content:space-between}.ledt tbody td:first-child{white-space:normal;overflow-wrap:anywhere}.ledt tbody td small{white-space:normal}.ledt td:empty{display:none}}
+@media(max-width:860px){.ladd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ladd .btn{grid-column:1/-1}}.lt tfoot td{font-weight:700;background:var(--head)}
+@media(max-width:860px){.ledger{grid-template-columns:minmax(0,1fr)}.lp{max-height:none;flex-direction:row;overflow-x:auto}.lp button{min-width:200px}}
+.fchip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-wash);color:var(--navy);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;border:0}
+
+.list{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;overflow-y:hidden}
+.lh,.mrow{display:grid;width:100%;grid-template-columns:minmax(180px,2fr) minmax(130px,1.3fr) minmax(140px,1.4fr) minmax(160px,1.7fr) minmax(100px,1.1fr) minmax(90px,1fr) minmax(90px,.9fr) 60px;min-width:900px;gap:12px;align-items:center;padding:11px 16px}
+.del-m-btn:hover{background:#FEE2E2!important;border-color:#FCA5A5!important}
+.chip-pri{background:#FEF3C7!important;color:#92400E!important;border:1px solid #FCD34D!important;font-weight:700!important}
+.chip-fam{background:#E0F2FE!important;color:#0369A1!important;border:1px solid #BAE6FD!important;font-weight:600!important}
+.fam-sub-desc{display:block;font-size:11.5px;color:var(--navy);font-weight:500;margin-top:2px}
+.pass-doc-btn{display:inline-flex;align-items:center;gap:4px;color:var(--navy-light);font-size:11.5px;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+
+.lh{background:var(--head);border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+.mrow{border:0;border-bottom:1px solid var(--line-soft);background:#fff;width:100%;text-align:left}
+.mrow:last-child{border-bottom:0}.mrow:hover{background:#FBFCFE}
+.mrow b{display:block;font-size:14px;color:var(--navy)}
+.mrow small,.sub{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r{text-align:right}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--page);color:var(--muted);white-space:nowrap}
+.c-fam{background:var(--yellow-wash);color:#7A5600}.c-ind{background:var(--sky-wash);color:var(--navy-light)}.c-lap{background:var(--bad-wash);color:var(--bad)}
+.c-warn{background:var(--warn-wash);color:var(--warn)}.c-bad{background:var(--bad-wash);color:var(--bad)}.c-ok{background:var(--ok-wash);color:var(--ok)}
+.progs{display:flex;flex-wrap:wrap;gap:4px}
+.bal{font-size:15px;font-weight:700;color:var(--navy)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex-shrink:0}
+.rm-cell{display:flex;align-items:center;gap:8px;min-width:0}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--faint);margin-top:12px}
+
+/* Drawer */
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(720px,100%);max-width:100%;border:0;background:var(--page);box-shadow:-10px 0 40px rgba(7,55,99,.2)}
+dialog::backdrop{background:rgba(7,30,55,.45)}
+.dr{display:flex;flex-direction:column;height:100%}
+.dr-h{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dr-h h3{font-size:17px;color:var(--navy);font-weight:700;margin-right:4px}
+.dr-h .x{margin-left:auto}
+.dr-b{flex:1;overflow:auto;padding:16px 18px 30px}
+.dr-f{display:flex;gap:10px;align-items:center;justify-content:flex-start;padding:12px 120px 12px 18px;background:#fff;border-top:1px solid var(--line);flex-wrap:wrap}
+.grow{flex:1}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sec-h h4{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.sec-h .right{margin-left:auto}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%;min-width:0}
+.f textarea{min-height:64px;resize:vertical}
+.f input[aria-invalid=true]{border-color:var(--bad)}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text)}
+.check input{width:17px;height:17px;accent-color:var(--navy)}
+.lock{display:flex;gap:10px;align-items:flex-start;background:var(--yellow-wash);border-radius:8px;padding:10px 12px;font-size:12.5px;color:#5C4300;margin-bottom:12px;line-height:1.5}
+.lock svg{width:16px;height:16px;flex-shrink:0;stroke:#7A5600;fill:none;stroke-width:2;margin-top:1px}
+
+.acc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.acc-t{display:flex;align-items:flex-start;gap:10px}
+.acc-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:var(--blue-wash);color:var(--navy)}
+.acc-ic.h{background:var(--yellow-wash);color:#7A5600}
+.acc-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acc-t .nm{flex:1;min-width:0}
+.acc-t .nm b{display:block;font-size:14px;color:var(--navy)}
+.acc-t .nm small{font-size:12px;color:var(--muted)}
+.acc-bal{text-align:right}
+.acc-bal b{display:block;font-size:19px;font-weight:700;color:var(--navy)}
+.acc-bal small{font-size:11.5px;color:var(--faint)}
+.acc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.acc-g div{min-width:0}
+.acc-g span{display:block;font-size:11px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.acc-g em{display:block;font-style:normal;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px}
+.copy{border:0;background:none;color:var(--navy-light);font-size:11.5px;font-weight:600;padding:0 0 0 6px}
+.acc-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.upd{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px;background:var(--head);border-radius:8px;padding:10px}
+.upd .f{width:170px}
+.accform{border:1px dashed #BFD0E2;border-radius:10px;padding:12px;margin-bottom:10px;background:var(--head)}
+.accform .fg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hist{font-size:12px;color:var(--muted);margin-top:8px}
+.cards li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);list-style:none}
+.cards li:last-child{border-bottom:0}
+.cards li div{flex:1;min-width:0}.cards b{font-size:13.5px}.cards small{display:block;font-size:12px;color:var(--muted)}
+.inl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.inl input{flex:1;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.log{list-style:none}.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.log li b{color:var(--text);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+  .lh{display:none}
+  .mrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n b" "c c" "p p" "x x";row-gap:6px}
+  .mrow>:nth-child(1){grid-area:n}.mrow>:nth-child(2){grid-area:c}.mrow>:nth-child(3){grid-area:p}.mrow>:nth-child(4){grid-area:b;text-align:right}
+  .mrow>:nth-child(5),.mrow>:nth-child(6){grid-area:x;display:inline-flex}
+  .mrow>:nth-child(6){display:none}
+  .acc-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .accform .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.fg,.accform .fg{grid-template-columns:minmax(0,1fr)}.search{max-width:none}.bar select{max-width:none;flex:1}.head .right{margin-left:0;width:100%}.head .right .btn{flex:1}}
+
+.tpl-f{display:flex!important;gap:10px!important;justify-content:flex-start!important;text-align:left!important;padding:14px 18px 30px!important}
+.eh{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;flex-wrap:wrap}
+.eh .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.head .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important}
+main.in{padding-bottom:32px}
+</style>
+
+<header class="top"><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+" alt="Aura Voyages"><h1>Members</h1></div></header>
+<main class="in">
+  <div class="head">
+    <div><h2>Members</h2><p>Who our members are, their loyalty accounts and how many miles and points they hold.</p></div>
+    <div class="right"><div class="seg" role="tablist"><button type="button" data-mv="list" class="on">Members</button><button type="button" data-mv="ledger">Frequent flyer ledger</button></div>
+      <button type="button" class="btn b-sec" id="export" hidden>Export to Excel (CSV)</button>
+      <button type="button" class="btn b-acc" id="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add member</button>
+    </div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Name, phone, email or FF number" aria-label="Search members"></label>
+    <select id="f-rm" aria-label="Relationship manager"></select>
+    <select id="f-plan" aria-label="Plan"><option value="">All plans & roles</option><option value="primary">👑 Primary members</option><option value="family_members">👨‍👩‍👧 Family members</option><option value="Family (up to 4)">Family plan</option><option value="Individual">Individual</option><option value="lapsed">Renewal overdue</option><option value="none">No plan</option></select>
+    <select id="sort" aria-label="Sort"><option value="name">Name A–Z</option><option value="bal">Highest balance</option><option value="renew">Renewal soonest</option><option value="stale">Oldest balance update</option></select>
+    <span id="fnote"></span>
+  </div>
+  <div class="list" id="list"></div>
+  <p class="note">Balances are what the team last checked in each programme. Anything not updated in 30 days is flagged so it gets checked.</p>
+</main>
+<dialog class="drawer" id="drawer" aria-label="Member"><div class="dr" id="dr"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Aura Voyages service charges (from the Members and Non-Members rate cards). Edit here only: every section reads from this. ===== */
+var HM_RATES={
+  /* Flight tickets: per passenger, one way */
+  tickets:{
+    'points|intl':{label:'International Point (Redemption) Tickets',member:{'Business':6000,'Premium Economy':4000,'Economy':2900},non:{'Business':7500,'Premium Economy':5000,'Economy':3750}},
+    'revenue|intl':{label:'International Revenue Tickets',member:{'Business':1750,'Premium Economy':1250,'Economy':1000},non:{'Business':2000,'Premium Economy':1500,'Economy':1250}},
+    'points|dom':{label:'Domestic Point (Redemption) Tickets',member:{'Business':2000,'Economy':1000},non:{'Business':2000,'Economy':1000}},
+    'revenue|dom':{label:'Domestic Revenue Tickets',member:{'Business':350,'Economy':250},non:{'Business':350,'Economy':250}}
+  },
+  /* Changes to a booking: per request */
+  changes:{'Date change':200,'Seat':200,'Meal':200,'Fast Forward':200},
+  /* Travel services */
+  hotelNight:{member:200,non:250},
+  insurancePax:{member:200,non:250},
+  trainOneWay:{member:500,non:500},
+  trainReturn:{member:1000,non:1000},
+  gyg:{member:250,non:250},
+  transfer:{member:250,non:250},
+  /* Visa and passport: per person */
+  visa:{evisa:{label:'E-Visa (incl. all documentation)',v:1000},doc:{label:'US / Schengen / Canada and all other visas requiring documentation',v:3000},passport:{label:'New passport application / renewal (excl. process fees)',v:1500}},
+  /* Membership */
+  plans:{'Family (up to 4)':24999,'Additional family member':5000,'Individual':17999},
+  terms:['Service charges are final and non-negotiable under all circumstances.','In the event of any cancellation, service charges are strictly non-refundable.','Any changes to bookings after confirmation may attract additional service fees.']
+};
+
+/* ===== Aura Voyages staff dashboard: link between this section and the shared database ===== */
+function istNow(){return Date.now()+19800000}            /* IST wall-clock, as UTC-based ms */
+function istDate(){return new Date(istNow()).toISOString().slice(0,10)}
+function hnum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)+1}
+var _nid=0;function newId(){return Date.now()*1000+(Math.floor(Math.random()*900)+(_nid=(_nid+1)%100))}
+function rid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var HMB=(function(){
+  var C={},saved={},PL={},ctx={},inShell=window.parent!==window,pend=null,H={data:function(){},ctx:function(){},nav:function(){}};
+  function sk(s){return String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').replace(/^\.+$/,'_').slice(0,180)||'_'}
+  function stab(v){if(Array.isArray(v))return '['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
+  function snap(c){var o={},d=C[c];d.get().forEach(function(r){if(r)o[sk(d.key(r))]=stab(r)});return o}
+  function post(m,tr){m.hm=1;if(inShell)parent.postMessage(m,'*',tr||[])}
+  function flush(){
+    for(var c in C){var d=C[c];if(!d.loaded||d.ro)continue;if(d.prep)d.get().forEach(function(r){if(r)d.prep(r)});
+      var now=snap(c),old=saved[c]||{},k;
+      PL[c]=PL[c]||{};
+      for(k in now)if(now[k]!==old[k]){post({t:'set',c:c,k:k,v:JSON.parse(now[k])});PL[c][k]={j:now[k],t:Date.now()}}
+      for(k in old)if(!(k in now)){post({t:'del',c:c,k:k});PL[c][k]={j:null,t:Date.now()}}
+      saved[c]=now}
+  }
+  var ft;function soon(ms){clearTimeout(ft);ft=setTimeout(flush,ms||80)}
+  ['click','change','submit'].forEach(function(e){document.addEventListener(e,function(){soon()},true)});
+  document.addEventListener('input',function(){soon(700)},true);
+  function busy(){if(document.querySelector('dialog[open]'))return true;var a=document.activeElement;
+    return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))}
+  function apply(force){
+    if(!pend||(!force&&busy()))return;flush();var p=pend,changed=false;pend=null;
+    for(var c in p){var d=C[c];if(!d)continue;var docs=p[c],pl=PL[c]||{};
+      for(var pk in pl){var e=pl[pk],inc=docs[pk]!==undefined?stab(docs[pk]):null;if(inc===e.j){delete pl[pk];continue}if(Date.now()-e.t<20000){if(e.j===null)delete docs[pk];else docs[pk]=JSON.parse(e.j)}else delete pl[pk]}
+      var keys=Object.keys(docs).sort(),cur=d.loaded?snap(c):null,
+        same=!!cur&&Object.keys(cur).length===keys.length&&keys.every(function(k){return cur[k]===stab(docs[k])});
+      var first=!d.loaded;d.loaded=true;
+      saved[c]={};keys.forEach(function(k){saved[c][k]=stab(docs[k])});
+      if(same&&!first)continue;
+      d.set(keys.map(function(k){return docs[k]}));changed=true}
+    if(changed)H.data();soon();
+  }
+  window.addEventListener('message',function(e){var m=e.data;if(!m||!m.hm||e.source!==parent)return;
+    if(m.t==='data'){pend=pend||{};for(var c in m.data)pend[c]=m.data[c];apply(m.force)}
+    if(m.t==='ctx'){ctx=m.ctx;H.ctx(ctx)}
+    if(m.t==='nav'){H.nav(m)}
+    if(m.t==='flush'){flush()}
+  });
+  setInterval(function(){apply()},1500);
+  document.addEventListener('focusout',function(){setTimeout(function(){apply()},60)});
+  document.addEventListener('close',function(){setTimeout(function(){apply()},60)},true);
+  window.addEventListener('pagehide',flush);
+  return {
+    reg:function(c,d){C[c]=d},
+    ready:function(h){for(var k in h)H[k]=h[k];post({t:'ready',colls:Object.keys(C)})},
+    ctx:function(){return ctx},post:post,flush:flush,soon:soon,inShell:inShell,busy:busy,
+    loaded:function(c){return !!(C[c]&&C[c].loaded)}
+  };
+})();
+if(HMB.inShell)document.documentElement.classList.add('in-shell');
+(function(){var st=document.createElement('style');st.textContent=':root,html{color-scheme:light}:where(input,select,textarea){background-color:#fff;color:#0B2440}';(document.head||document.documentElement).appendChild(st)})();
+
+</script>
+<script>
+/* ---------- Setup ---------- */
+var TODAY=istDate(), STALE=30;
+var STAFF=[], MEMBERS=[];
+var PLANS=['Family (up to 4)','Individual'];
+var STATES=['Uttar Pradesh','Delhi','Maharashtra','Karnataka','Haryana','Rajasthan','Gujarat','West Bengal','Tamil Nadu','Punjab','Telangana','Madhya Pradesh','Other'];
+/* Programmes: [name, a=airline h=hotel, unit] */
+var BASEPROGS=[
+ ['Air India Maharaja Club','a','points'],['IndiGo BluChip','a','BluChips'],['Singapore KrisFlyer','a','miles'],['Emirates Skywards','a','miles'],
+ ['Qatar Privilege Club','a','Avios'],['Etihad Guest','a','miles'],['British Airways Club','a','Avios'],['Virgin Atlantic Flying Club','a','points'],
+ ['Air France-KLM Flying Blue','a','miles'],['Lufthansa Miles & More','a','miles'],['Turkish Miles&Smiles','a','miles'],['Air Canada Aeroplan','a','points'],
+ ['United MileagePlus','a','miles'],['American AAdvantage','a','miles'],['Cathay Asia Miles','a','miles'],['Thai Royal Orchid Plus','a','miles'],
+ ['Vietnam Lotusmiles','a','miles'],['Marriott Bonvoy','h','points'],['Hilton Honors','h','points'],['World of Hyatt','h','points'],
+ ['IHG One Rewards','h','points'],['Accor ALL','h','points'],['Taj InnerCircle','h','points'],['ITC Club ITC','h','points'],['Other airline','a','miles'],['Other hotel','h','points']
+];
+var PW={client:'Client keeps it',vault:'In our password manager',none:'Not shared with us'};
+var PROGS=BASEPROGS.slice(),SETTINGS=[];
+function customProgs(){var d=SETTINGS.filter(function(x){return x._k==='progs'})[0];return d?d.list||[]:[]}
+function rebuildProgs(){PROGS=BASEPROGS.slice(0,-2).concat(customProgs().map(function(c){return [c.n,c.t||'a',c.u||'miles',1]})).concat(BASEPROGS.slice(-2))}
+function prog(n){return PROGS.filter(function(p){return p[0]===n})[0]||['','a','points']}
+
+/* ---------- Helpers ---------- */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function n(x){return (+x||0).toLocaleString('en-IN')}
+function days(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+function fdmy(d){if(!d)return '';var s=String(d).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);var dt=new Date(d);if(isNaN(+dt))return String(d);var day=('0'+dt.getUTCDate()).slice(-2),mo=('0'+(dt.getUTCMonth()+1)).slice(-2),yr=dt.getUTCFullYear();return day+'/'+mo+'/'+yr;}
+function fd(d){return fdmy(d)}
+function _old_fd(d){return d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):''}
+function stamp(){var d=new Date(istNow()),h=('0'+d.getUTCHours()).slice(-2),m=('0'+d.getUTCMinutes()).slice(-2);return fdmy(TODAY)+', '+h+':'+m+' hrs'}
+function staff(id){return STAFF.filter(function(s){return s.id===id})[0]}
+function sname(id){var s=staff(id);return s?s.n:''}
+function me(){var c=HMB.ctx();return c.me?c.me.n:'Elena'}
+function admin(){var c=HMB.ctx();return HMB.inShell?!!c.admin:true}
+var tt;function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},3200)}
+function total(m){return (m.accounts||[]).reduce(function(s,a){return s+(+a.bal||0)},0)}
+function stale(a){return !a.upd||days(a.upd,TODAY)>STALE}
+function expSoon(a){return a.exp&&a.bal>0&&days(TODAY,a.exp)<=90&&days(TODAY,a.exp)>=-30}
+function lapsed(m){return !!m.plan&&!!m.renews&&m.renews<TODAY}
+function renewSoon(m){return !!m.plan&&!!m.renews&&m.renews>=TODAY&&days(TODAY,m.renews)<=30}
+function opts(list,val,ph){return (ph?'<option value="">'+ph+'</option>':'')+list.map(function(v){var k=Array.isArray(v)?v[0]:v,l=Array.isArray(v)?v[1]:v;return '<option value="'+esc(k)+'"'+(k===val?' selected':'')+'>'+esc(l)+'</option>'}).join('')}
+function ago(d){if(!d)return 'never';var x=days(d,TODAY);return x<=0?'today':x===1?'yesterday':x+' days ago'}
+var IC={a:'<svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-7 2-5-5-2 1 3 6-4 1-2-2-1 1z"/></svg>',h:'<svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'};
+
+/* ---------- List ---------- */
+var tileF=null;
+function tiles(){
+  var act=MEMBERS.filter(function(m){return m.plan&&!lapsed(m)}).length,pts=MEMBERS.reduce(function(s,m){return s+total(m)},0);
+  var st=MEMBERS.filter(function(m){return (m.accounts||[]).some(stale)}).length,ex=MEMBERS.filter(function(m){return (m.accounts||[]).some(expSoon)}).length,rn=MEMBERS.filter(function(m){return renewSoon(m)||lapsed(m)}).length;
+  function t(k,c,l,v,sub){return '<button type="button" class="tile'+(tileF===k?' on':'')+'" data-tile="'+k+'" style="--c:'+c+'" aria-pressed="'+(tileF===k)+'"><small>'+l+'</small><b class="num">'+v+'</b><span>'+sub+'</span></button>'}
+  $('tiles').innerHTML=t('all','#105493','Active members',act,MEMBERS.length+' on file')+t('pts','#3CADE0','Miles & points tracked',n(pts),'Across all accounts')+
+    t('stale','#9A5B00','Balances to update',st,'Not checked in '+STALE+'+ days')+t('exp','#B42318','Points expiring',ex,'Within 90 days')+t('renew','#5B3FA8','Renewals due',rn,'Next 30 days or overdue');
+}
+function filtered(){
+  var q=$('q').value.trim().toLowerCase(),rm=$('f-rm').value,pl=$('f-plan').value;
+  var L=MEMBERS.filter(function(m){
+    if(rm&&m.rm!==rm)return false;
+    if(pl==='none'&&m.plan)return false;
+    if(pl==='lapsed'&&!lapsed(m))return false;
+    if(pl==='primary'&&!isPrimaryMember(m))return false;
+    if(pl==='family_members'&&!m.primaryId)return false;
+    if(pl&&pl!=='none'&&pl!=='lapsed'&&pl!=='primary'&&pl!=='family_members'&&m.plan!==pl)return false;
+    if(tileF==='stale'&&!(m.accounts||[]).some(stale))return false;
+    if(tileF==='exp'&&!(m.accounts||[]).some(expSoon))return false;
+    if(tileF==='renew'&&!(renewSoon(m)||lapsed(m)))return false;
+    if(tileF==='all'&&!(m.plan&&!lapsed(m)))return false;
+    if(q){var passStr=m.passport?(m.passport.no||'')+' '+(m.passport.nat||''):'';var h=[m.name,m.phone,m.email,m.memno,m.city,m.family,passStr].concat((m.accounts||[]).map(function(a){return a.no+' '+a.prog+' '+(a.holder||'')})).join(' ').toLowerCase();if(h.indexOf(q)<0&&h.replace(/\s/g,'').indexOf(q.replace(/\s/g,''))<0)return false}
+    return true});
+  var so=$('sort').value;
+  L.sort(function(a,b){
+    if(so==='bal')return total(b)-total(a);
+    if(so==='renew')return (a.renews||'9999')<(b.renews||'9999')?-1:1;
+    if(so==='stale'){var x=oldest(a),y=oldest(b);return x<y?-1:x>y?1:0}
+    return (a.name||'').localeCompare(b.name||'')});
+  return L;
+}
+function oldest(m){var o='9999';(m.accounts||[]).forEach(function(a){var u=a.upd||'0000';if(u<o)o=u});return o}
+
+/* ===== Primary & Family Member helpers ===== */
+function isPrimaryMember(m){
+  if(!m) return false;
+  if(m.isPrimary === true) return true;
+  if(m.primaryId) return false;
+  if(MEMBERS.some(function(x){ return x.primaryId === m.id })) return true;
+  if(m.plan && m.plan.indexOf('Family') === 0 && !m.primaryId) return true;
+  return false;
+}
+function getPrimaryMember(m){
+  if(!m || !m.primaryId) return null;
+  return MEMBERS.filter(function(x){ return x.id === m.primaryId })[0] || null;
+}
+function getFamilyMembers(m){
+  if(!m) return [];
+  return MEMBERS.filter(function(x){ return x.primaryId === m.id });
+}
+function memberRoleBadge(m){
+  if(isPrimaryMember(m)){
+    var fams = getFamilyMembers(m);
+    return '<span class="chip chip-pri">👑 Primary Member</span>'+
+           (fams.length ? '<small class="fam-sub-desc">Family ('+fams.length+'): '+esc(fams.map(function(f){return f.name}).join(', '))+'</small>' : '');
+  }
+  var p = getPrimaryMember(m);
+  if(p){
+    return '<span class="chip chip-fam">👨‍👩‍👧 Family of '+esc(p.name)+'</span>';
+  }
+  return '';
+}
+function passCell(m){
+  var p = m.passport;
+  if(!p || !p.no) return '<div><small class="sub" style="color:var(--faint)">No passport</small></div>';
+  var expBadge = '';
+  if(p.exp){
+    var dExp = new Date(p.exp), dNow = new Date(TODAY);
+    var diff = (dExp - dNow) / (1000 * 3600 * 24);
+    if(diff < 0) expBadge = '<span class="chip c-bad" style="font-size:10.5px;padding:1px 6px">Expired</span>';
+    else if(diff < 180) expBadge = '<span class="chip c-warn" style="font-size:10.5px;padding:1px 6px">Exp '+fd(p.exp)+' (&lt;6m)</span>';
+    else expBadge = '<small class="sub">Exp '+fd(p.exp)+'</small>';
+  }
+  return '<div><b class="mono" style="font-size:13px">'+esc(p.no)+(p.fileData?' <span title="Scan attached">📎</span>':'')+'</b>'+
+         '<small class="sub">'+esc(p.nat||'Indian')+(p.dob?' · '+fd(p.dob):'')+'</small>'+
+         expBadge+'</div>';
+}
+function migrateFamilyLinks(members){
+  if(!members || !members.length) return;
+  var khushi = members.filter(function(m){ return /KHUSHI\s+ATITHI\s+PATEL/i.test(m.name) })[0] || members.filter(function(m){ return /KHUSHI.*PATEL/i.test(m.name) })[0];
+  if(khushi){
+    khushi.isPrimary = true;
+    khushi.primaryId = '';
+    if(!khushi.plan) khushi.plan = 'Family (up to 4)';
+    members.forEach(function(m){
+      if(m.id === khushi.id) return;
+      var nm = (m.name || '').toUpperCase();
+      if(nm.indexOf('NARENDRA') > -1 && nm.indexOf('PATEL') > -1){
+        m.primaryId = khushi.id; m.isPrimary = false;
+      } else if(nm.indexOf('DIPALI') > -1 && nm.indexOf('PATEL') > -1){
+        m.primaryId = khushi.id; m.isPrimary = false;
+      } else if((nm.indexOf('ANNVIE') > -1 || nm.indexOf('ANVVIE') > -1) && nm.indexOf('PATEL') > -1){
+        m.primaryId = khushi.id; m.isPrimary = false;
+      }
+    });
+  }
+}
+
+function planChip(m){if(!m.plan)return '<span class="chip">No plan</span>';if(lapsed(m))return '<span class="chip c-lap">Renewal overdue</span>';return '<span class="chip '+(m.plan.indexOf('Family')===0?'c-fam':'c-ind')+'">'+(m.plan.indexOf('Family')===0?'Family':'Individual')+'</span>'}
+var mview='list',lprog='',pwShown={},pinShown={},ffpPwShown={},mailPwShown={};
+function render(){
+  tiles();
+  [].forEach.call(document.querySelectorAll('[data-mv]'),function(b){b.classList.toggle('on',b.dataset.mv===mview)});
+  ['f-rm','f-plan','sort'].forEach(function(i){$(i).hidden=mview==='ledger'});
+  var L_=mview==='ledger';$('tiles').hidden=L_;$('add').hidden=L_;$('export').hidden=L_||!admin();document.querySelector('.head .seg').hidden=HMB.inShell;
+  document.querySelector('.head h2').textContent=L_?'Miles ledger':'Members';document.querySelector('.head p').textContent=L_?'One list per programme: which clients have an account, their login and how many miles they hold.':'Who our members are, their loyalty accounts and how many miles and points they hold.';
+  $('q').placeholder=L_?'Search clients in this programme':'Name, phone, email or FF number';
+  if(L_){$('fnote').innerHTML='';renderLedger();return}
+  var L=filtered();
+  $('fnote').innerHTML=tileF?'<button type="button" class="fchip" id="clr">Showing: '+{all:'active members',pts:'all',stale:'balances to update',exp:'points expiring',renew:'renewals due'}[tileF]+' ✕</button>':'';
+  $('list').className='list';
+  if(!MEMBERS.length){$('list').innerHTML='<div class="empty"><b>No members yet</b>Add your first member with their frequent flyer and hotel accounts.<br><br><button type="button" class="btn b-acc" data-new>Add member</button></div>';return}
+  $('list').innerHTML='<div class="lh"><span>Member</span><span>Contact</span><span>Passport</span><span>Accounts</span><span class="r">Balance</span><span>Renewal</span><span>Managed by</span><span style="text-align:right">Action</span></div>'+
+   (L.map(function(m){
+     var acc=m.accounts||[],st=acc.filter(stale).length,ex=acc.filter(expSoon).length;
+     return '<div class="mrow click" data-open="'+esc(m.id)+'" role="button" tabindex="0">'+'<div><b>'+esc(m.name)+'</b>'+memberRoleBadge(m)+'<small>'+(m.memno?esc(m.memno)+' · ':'')+planChip(m)+'</small></div>'+'<div><small>'+esc(m.phone||'No phone')+'</small><small>'+esc(m.email||'')+'</small></div>'+passCell(m)+'<div class="progs">'+(acc.length?acc.slice(0,3).map(function(a){return '<span class="chip">'+esc(a.prog.replace(/ (Club|Rewards|Honors|Guest)$/,''))+'</span>'}).join('')+(acc.length>3?'<span class="chip">+'+(acc.length-3)+'</span>':''):'<span class="chip c-warn">No accounts yet</span>')+(st?'<span class="chip c-warn">'+st+' to update</span>':'')+(ex?'<span class="chip c-bad">Expiring</span>':'')+'</div>'+
+      '<div class="r"><span class="bal num">'+n(total(m))+'</span><small>'+acc.length+' account'+(acc.length===1?'':'s')+'</small></div>'+
+      '<div><small>'+(m.renews?(lapsed(m)?'<span class="chip c-lap">Was due '+fd(m.renews)+'</span>':renewSoon(m)?'<span class="chip c-warn">'+fd(m.renews)+'</span>':fd(m.renews)):'—')+'</small></div>'+
+      '<div class="rm-cell">'+(m.rm&&staff(m.rm)?'<span class="av">'+esc(staff(m.rm).i)+'</span><small>'+esc(sname(m.rm))+'</small>':'<small>Not assigned</small>')+'</div>'+
+      '<div style="text-align:right">'+
+        '<button type="button" class="btn b-icon b-danger del-m-btn" data-del="'+esc(m.id)+'" title="Delete member '+esc(m.name)+'" aria-label="Delete member" style="padding:4px 6px;color:var(--bad);background:#fff;border:1px solid #FECACA;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center">'+
+          '<svg viewBox="0 0 24 24" width="15" height="15" style="display:block"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>'+
+        '</button>'+
+      '</div></div>';
+   }).join('')||'<div class="empty">No members match.</div>');
+}
+function fillRM(){var v=$('f-rm').value;$('f-rm').innerHTML='<option value="">Everyone</option>'+STAFF.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.n)+'</option>'}).join('');$('f-rm').value=v}
+$('tiles').addEventListener('click',function(e){var b=e.target.closest('[data-tile]');if(!b)return;var k=b.dataset.tile;tileF=tileF===k||k==='pts'?null:k;if(k==='pts')$('sort').value='bal';render()});
+['q'].forEach(function(i){$(i).addEventListener('input',render)});
+['f-rm','f-plan','sort'].forEach(function(i){$(i).addEventListener('change',render)});
+$('fnote').addEventListener('click',function(e){if(e.target.closest('#clr')){tileF=null;render()}});
+$('list').addEventListener('click',function(e){
+  var b;
+  if(b=e.target.closest('[data-del]')){
+    e.stopPropagation();
+    var mid=b.dataset.del, mem=MEMBERS.filter(function(x){return x.id===mid})[0];
+    if(!mem) return;
+    if(!b.classList.contains('arm')){
+      b.classList.add('arm');
+      b.style.background='#DC2626';b.style.color='#fff';b.style.borderColor='#DC2626';
+      b.innerHTML='<span style="font-weight:700;font-size:11px;padding:0 4px">Click again</span>';
+      setTimeout(function(){
+        if(b&&b.classList.contains('arm')){
+          b.classList.remove('arm');
+          b.style.background='#fff';b.style.color='var(--bad)';b.style.borderColor='#FECACA';
+          b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>';
+        }
+      },4000);
+      return;
+    }
+    MEMBERS=MEMBERS.filter(function(x){return x.id!==mid});
+    render();
+    HMB.flush();
+    toast(mem.name + ' deleted.');
+    return;
+  }
+  if(b=e.target.closest('[data-open]'))openMember(b.dataset.open);
+  if(e.target.closest('[data-new]'))openMember(null)
+});
+$('add').addEventListener('click',function(){openMember(null)});
+document.querySelector('.head').addEventListener('click',function(e){var b=e.target.closest('[data-mv]');if(b){mview=b.dataset.mv;render()}});
+$('list').addEventListener('click',function(e){var b=e.target.closest('[data-lp]');if(b){lprog=b.dataset.lp;render()}});
+
+
+/* ---------- Miles ledger: one simple list per programme ---------- */
+function ledgerRows(p){var R=[];MEMBERS.forEach(function(m){(m.accounts||[]).forEach(function(a){if(p==='__all__'||a.prog===p)R.push({m:m,a:a})})});return R}
+function renderLedger(){
+  var qq=$('q').value.trim().toLowerCase(),tot={},allCount=0;
+  MEMBERS.forEach(function(m){(m.accounts||[]).forEach(function(a){var t=tot[a.prog]=tot[a.prog]||{c:0,t:0};t.c++;t.t+=+a.bal||0;allCount++})});
+  var used=PROGS.filter(function(p){return tot[p[0]]}).sort(function(a,b){return tot[b[0]].t-tot[a[0]].t}),rest=PROGS.filter(function(p){return !tot[p[0]]});
+  if(!lprog)lprog='__all__';
+  var isAll=(lprog==='__all__');
+  var pr=isAll?['All Programmes','a','miles']:prog(lprog);
+  var rows=ledgerRows(lprog).filter(function(x){
+    if(!qq)return true;
+    var str=(x.m.name+' '+(x.m.formNo||'')+' '+(x.a.formNo||'')+' '+(x.a.no||'')+' '+(x.a.prog||'')+' '+(x.a.login||'')+' '+(x.a.phone||x.m.phone||'')).toLowerCase();
+    return str.indexOf(qq)>-1;
+  }).sort(function(a,b){
+    var f1=+(a.a.formNo||a.m.formNo||999999), f2=+(b.a.formNo||b.m.formNo||999999);
+    if(f1!==f2) return f1-f2;
+    return (a.m.name||'').localeCompare(b.m.name||'');
+  });
+  var sum=rows.reduce(function(s,x){return s+(+x.a.bal||0)},0);
+
+  function btn(p){var t=tot[p[0]];return '<button type="button" data-lp="'+esc(p[0])+'" class="'+(p[0]===lprog?'on':'')+(t?'':' none')+'"><b>'+esc(p[0])+'</b><small>'+(t?t.c+' client'+(t.c===1?'':'s'):'No clients yet')+'</small><em class="num">'+(t?n(t.t):'')+'</em></button>'}
+  var allBtn='<button type="button" data-lp="__all__" class="'+(isAll?'on':'')+'" style="margin-bottom:6px;border-bottom:2px solid var(--navy)"><b>⭐ All Programmes</b><small>Excel Sheet View</small><em class="num">'+allCount+'</em></button>';
+
+  $('list').className='';
+  $('list').innerHTML='<div class="ledger"><nav class="lp" aria-label="Programmes">'+allBtn+used.map(btn).join('')+(used.length?'<div class="lp-sep">Other programmes</div>':'')+rest.map(btn).join('')+'<form class="lp-add" id="padd"><div class="lp-sep" style="padding-left:0">Add a programme</div><input id="pa-name" placeholder="Programme name, e.g. Avianca LifeMiles" aria-label="Programme name" autocomplete="off"><div class="lp-row"><select id="pa-type" aria-label="Type"><option value="a">Airline</option><option value="h">Hotel</option></select><input id="pa-unit" value="miles" aria-label="Counted in" placeholder="miles"></div><button type="submit" class="btn b-sec b-sm">+ Add programme</button></form></nav>'+
+   '<div class="lt"><div class="lt-h"><h3>'+(isAll?'All Frequent Flyer Accounts (Excel View)':esc(lprog))+'</h3><span class="num">'+rows.length+' client'+(rows.length===1?'':'s')+' · '+n(sum)+' '+(isAll?'total miles/points':esc(pr[2]))+'</span>'+(admin()&&rows.length?'<button type="button" class="btn b-sec b-sm" id="lexp" style="margin-left:auto">Export CSV</button>':'')+(pr[3]&&!isAll&&!ledgerRows(lprog).length?'<button type="button" class="btn b-link" id="prm" style="margin-left:auto">Remove this programme</button>':'')+'</div>'+
+   '<div class="tw"><table class="ledt"><thead><tr>'+
+     '<th style="width:75px;text-align:center">Form No.</th>'+
+     '<th>Account holder name</th>'+
+     (isAll?'<th>Airline / Programme</th>':'')+
+     '<th>FF number</th>'+
+     '<th>FFP Password</th>'+
+     '<th>Mail ID</th>'+
+     '<th>Mail ID Password</th>'+
+     '<th>Contact no.</th>'+
+     '<th>PIN</th>'+
+     '<th class="r">'+(isAll?'Points / Miles':esc(pr[2].charAt(0).toUpperCase()+pr[2].slice(1)))+'</th>'+
+     '<th>Updated</th>'+
+     '<th></th>'+
+   '</tr></thead><tbody>'+
+   rows.map(function(x){
+     var a=x.a,id=a.id;
+     var ffpPwVal = a.ffpPass || a.pass || '';
+     var mailPwVal = a.emailPass || '';
+     var fnVal = a.formNo || x.m.formNo || '';
+     var phVal = a.phone || x.m.phone || '';
+     return '<tr>'+
+       '<td><input id="l-fn-'+id+'" data-lf="formNo" data-acc="'+esc(id)+'" placeholder="—" value="'+esc(fnVal)+'" style="width:65px;text-align:center;font-weight:700" aria-label="Form number for '+esc(x.m.name)+'"></td>'+
+       '<td><b>'+esc(x.m.name)+'</b></td>'+
+       (isAll?'<td><input id="l-pr-'+id+'" data-lf="prog" data-acc="'+esc(id)+'" value="'+esc(a.prog||'')+'" style="min-width:110px;font-size:12px" aria-label="Programme"></td>':'')+
+       '<td><input id="l-no-'+id+'" data-lf="no" data-acc="'+esc(id)+'" class="mono" placeholder="FF number" value="'+esc(a.no||'')+'" aria-label="FF number for '+esc(x.m.name)+'"></td>'+
+       '<td><div class="pwc"><input id="l-ffppw-'+id+'" type="'+(ffpPwShown[id]?'text':'password')+'" data-lf="ffpPass" data-acc="'+esc(id)+'" placeholder="FFP Password" value="'+esc(ffpPwVal)+'" aria-label="FFP Password for '+esc(x.m.name)+'" autocomplete="new-password" spellcheck="false">'+(ffpPwVal?'<button type="button" class="btn b-link" data-ffpshow="'+esc(id)+'">'+(ffpPwShown[id]?'Hide':'Show')+'</button><button type="button" class="btn b-link" data-ffpcopy="'+esc(id)+'">Copy</button>':'')+'</div></td>'+
+       '<td><input id="l-lg-'+id+'" data-lf="login" data-acc="'+esc(id)+'" placeholder="Mail ID (Login email)" value="'+esc(a.login||'')+'" aria-label="Login email for '+esc(x.m.name)+'" autocomplete="off"></td>'+
+       '<td><div class="pwc"><input id="l-mailpw-'+id+'" type="'+(mailPwShown[id]?'text':'password')+'" data-lf="emailPass" data-acc="'+esc(id)+'" placeholder="Mail ID Password" value="'+esc(mailPwVal)+'" aria-label="Mail ID Password for '+esc(x.m.name)+'" autocomplete="new-password" spellcheck="false">'+(mailPwVal?'<button type="button" class="btn b-link" data-mailshow="'+esc(id)+'">'+(mailPwShown[id]?'Hide':'Show')+'</button><button type="button" class="btn b-link" data-mailcopy="'+esc(id)+'">Copy</button>':'')+'</div></td>'+
+       '<td><input id="l-ph-'+id+'" data-lf="phone" data-acc="'+esc(id)+'" placeholder="Contact number" value="'+esc(phVal)+'" aria-label="Contact for '+esc(x.m.name)+'"></td>'+
+       '<td><div class="pwc"><input id="l-pin-'+id+'" type="'+(pinShown[id]?'text':'password')+'" data-lf="pin" data-acc="'+esc(id)+'" placeholder="PIN" value="'+esc(a.pin||'')+'" aria-label="PIN for '+esc(x.m.name)+'" autocomplete="off" spellcheck="false">'+(a.pin?'<button type="button" class="btn b-link" data-pinshow="'+esc(id)+'">'+(pinShown[id]?'Hide':'Show')+'</button><button type="button" class="btn b-link" data-pincopy="'+esc(id)+'">Copy</button>':'')+'</div></td>'+
+       '<td class="r"><input id="l-bal-'+id+'" data-lf="bal" data-acc="'+esc(id)+'" class="num r" inputmode="numeric" value="'+n(a.bal)+'" aria-label="Balance for '+esc(x.m.name)+'"></td>'+
+       '<td>'+(stale(a)?'<span class="chip c-warn">'+ago(a.upd)+'</span>':'<small class="sub">'+ago(a.upd)+(a.by?' · '+esc(a.by):'')+'</small>')+'</td>'+
+       '<td><button type="button" class="btn b-link" data-lrm="'+esc(id)+'">Remove</button></td>'+
+     '</tr>';
+   }).join('')+
+   (rows.length?'':'<tr><td colspan="'+(isAll?12:11)+'" class="sub" style="padding:14px 12px">No accounts found. Add the first one below.</td></tr>')+
+   '</tbody><tfoot><tr><td colspan="'+(isAll?9:8)+'">Total</td><td class="r num">'+n(sum)+'</td><td colspan="2"></td></tr></tfoot></table></div>'+
+    '<form class="ladd" id="ladd">'+
+      '<input id="la-formno" placeholder="Form No." aria-label="Form No" style="width:75px;text-align:center">'+
+      '<input id="la-name" list="la-names" placeholder="Client name" aria-label="Client name" autocomplete="off" style="flex:1 1 140px;min-width:120px"><datalist id="la-names">'+MEMBERS.map(function(m){return '<option value="'+esc(m.name)+'"></option>'}).join('')+'</datalist>'+
+      (isAll?'<select id="la-prog" aria-label="Programme" style="flex:1 1 160px;min-width:130px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff">'+opts(PROGS.map(function(p){return p[0]}),'Air India Maharaja Club')+'</select>':'')+
+      '<input id="la-no" class="mono" placeholder="FF number" aria-label="FF number" style="flex:1 1 120px;min-width:100px">'+
+      '<input id="la-ffppass" type="password" placeholder="FFP Password" aria-label="FFP Password" autocomplete="new-password" style="flex:1 1 110px;min-width:90px">'+
+      '<input id="la-login" placeholder="Mail ID (Email)" aria-label="Login email" autocomplete="off" style="flex:1 1 150px;min-width:130px">'+
+      '<input id="la-emailpass" type="password" placeholder="Mail ID Password" aria-label="Mail Password" autocomplete="new-password" style="flex:1 1 110px;min-width:90px">'+
+      '<input id="la-phone" placeholder="Contact no." aria-label="Contact number" style="flex:1 1 110px;min-width:100px">'+
+      '<input id="la-pin" placeholder="PIN" aria-label="PIN" style="width:70px">'+
+      '<input id="la-bal" inputmode="numeric" placeholder="Balance" aria-label="Balance" style="width:85px">'+
+      '<button type="submit" class="btn b-acc b-sm" style="flex:0 0 auto">+ Add entry</button>'+
+    '</form>'+
+   '<p class="sub" style="white-space:normal;padding:0 16px 14px">Type any name. New clients are added to Members automatically. Passwords are visible to authorized dashboard users, and each view/copy action is logged for security.</p></div></div>';
+}
+function findAcc(id){var r=null;MEMBERS.forEach(function(m){(m.accounts||[]).forEach(function(a){if(a.id===id)r={m:m,a:a}})});return r}
+function mlog(m,t){m.log=m.log||[];m.log.push({at:stamp(),by:me(),text:t})}
+$('list').addEventListener('change',function(e){
+  var t=e.target,id=t.dataset.acc;if(!id||mview!=='ledger')return;var x=findAcc(id);if(!x)return;var a=x.a,f=t.dataset.lf;
+  if(f==='bal'){var nb=Math.max(0,Math.round(+String(t.value).replace(/[^\d.]/g,'')||0)),old=+a.bal||0;if(nb===old)return;a.bal=nb;a.upd=TODAY;a.by=me();a.hist=(a.hist||[]).concat([{d:TODAY,bal:nb,by:me()}]).slice(-12);mlog(x.m,a.prog+' balance '+n(old)+' → '+n(nb));toast(x.m.name+': '+n(nb)+' saved.')}
+  else if(f==='formNo'){var fn=t.value.trim();if(fn===(a.formNo||''))return;a.formNo=fn;x.m.formNo=fn;mlog(x.m,'Updated Form No. to '+fn);toast('Form No. saved.')}
+  else if(f==='ffpPass'||f==='pass'){if(t.value===(a.ffpPass||a.pass||''))return;a.ffpPass=t.value;a.pass=t.value;mlog(x.m,'Updated '+a.prog+' FFP password');toast('FFP password saved.')}
+  else if(f==='emailPass'){if(t.value===(a.emailPass||''))return;a.emailPass=t.value;mlog(x.m,'Updated '+a.prog+' email password');toast('Email password saved.')}
+  else if(f==='pin'){if(t.value===(a.pin||''))return;a.pin=t.value;mlog(x.m,'Updated '+a.prog+' PIN');toast('PIN saved.')}
+  else if(f==='phone'){if(t.value===(a.phone||x.m.phone||''))return;a.phone=t.value;x.m.phone=t.value;mlog(x.m,'Updated contact number');toast('Contact number saved.')}
+  else if(f==='prog'){if(t.value===(a.prog||''))return;a.prog=t.value;mlog(x.m,'Updated airline/programme to '+t.value);toast('Programme updated.')}
+  else{a[f]=f==='no'?t.value.trim().toUpperCase():t.value.trim();mlog(x.m,'Updated '+a.prog+(f==='no'?' number':' login email'))}
+  keepF(render);
+});
+$('list').addEventListener('submit',function(e){
+  if(e.target.id==='padd'){e.preventDefault();var nm=$('pa-name').value.trim().replace(/\s+/g,' ');if(!nm){$('pa-name').focus();return}
+    var ex=PROGS.filter(function(p){return p[0].toLowerCase()===nm.toLowerCase()})[0];if(ex){lprog=ex[0];render();toast(ex[0]+' is already on the list.');return}
+    var d=SETTINGS.filter(function(x){return x._k==='progs'})[0];if(!d){d={_k:'progs',list:[]};SETTINGS.push(d)}
+    d.list=(d.list||[]).concat([{n:nm,t:$('pa-type').value,u:$('pa-unit').value.trim()||'miles'}]);rebuildProgs();lprog=nm;render();$('la-name').focus();toast(nm+' added. Everyone on the team can use it now.');return}
+  if(e.target.id!=='ladd')return;e.preventDefault();
+  var nm=$('la-name').value.trim().replace(/\s+/g,' ');if(!nm){$('la-name').focus();toast('Enter the client’s name.');return}
+  var m=MEMBERS.filter(function(x){return (x.name||'').trim().toLowerCase()===nm.toLowerCase()})[0];
+  var selProg = ($('la-prog') && $('la-prog').value) || (lprog === '__all__' ? 'Air India Maharaja Club' : lprog);
+  if(!m){m=blank();m.name=nm;m.log=[{at:stamp(),by:me(),text:'Added from the '+(lprog==='__all__'?'All programmes':lprog)+' ledger'}];MEMBERS.push(m)}
+  var bal=Math.max(0,Math.round(+String($('la-bal').value).replace(/[^\d.]/g,'')||0));
+  var fno = $('la-formno') ? $('la-formno').value.trim() : '';
+  if(fno) m.formNo = fno;
+  var ffpP = $('la-ffppass') ? $('la-ffppass').value : '';
+  var emP = $('la-emailpass') ? $('la-emailpass').value : '';
+  var ph = $('la-phone') ? $('la-phone').value.trim() : '';
+  var pinVal = $('la-pin') ? $('la-pin').value.trim() : '';
+  if(ph) m.phone = ph;
+  m.accounts=(m.accounts||[]).concat([{id:rid('a'),prog:selProg,formNo:fno,no:$('la-no').value.trim().toUpperCase(),holder:m.name,tier:'',bal:bal,exp:'',login:$('la-login').value.trim(),pass:ffpP,ffpPass:ffpP,emailPass:emP,phone:ph,pin:pinVal,upd:TODAY,by:me(),hist:[{d:TODAY,bal:bal,by:me()}]}]);
+  mlog(m,'Added '+selProg+' account'+(fno?' (Form #'+fno+')':''));render();$('la-name').focus();toast(nm+' added to '+selProg+'.');
+});
+$('list').addEventListener('click',function(e){
+  var b;
+  if(b=e.target.closest('[data-ffpshow]')){var id=b.dataset.ffpshow,x=findAcc(id);ffpPwShown[id]=!ffpPwShown[id];pwShown[id]=ffpPwShown[id];if(ffpPwShown[id]&&x)mlog(x.m,'Viewed '+x.a.prog+' FFP password');render();return}
+  if(b=e.target.closest('[data-ffpcopy]')){var x2=findAcc(b.dataset.ffpcopy);if(x2){copy(x2.a.ffpPass||x2.a.pass||'');mlog(x2.m,'Copied '+x2.a.prog+' FFP password');toast('FFP password copied.');}return}
+  if(b=e.target.closest('[data-mailshow]')){var id=b.dataset.mailshow,x=findAcc(id);mailPwShown[id]=!mailPwShown[id];if(mailPwShown[id]&&x)mlog(x.m,'Viewed '+x.a.prog+' email password');render();return}
+  if(b=e.target.closest('[data-mailcopy]')){var x2=findAcc(b.dataset.mailcopy);if(x2){copy(x2.a.emailPass||'');mlog(x2.m,'Copied '+x2.a.prog+' email password');toast('Email password copied.');}return}
+  if(b=e.target.closest('[data-pwshow]')){var id=b.dataset.pwshow,x=findAcc(id);pwShown[id]=!pwShown[id];ffpPwShown[id]=pwShown[id];if(pwShown[id]&&x)mlog(x.m,'Viewed '+x.a.prog+' password');render();return}
+  if(b=e.target.closest('[data-pwcopy]')){var x2=findAcc(b.dataset.pwcopy);if(x2){copy(x2.a.ffpPass||x2.a.pass||'');mlog(x2.m,'Copied '+x2.a.prog+' password');toast('Password copied.');}return}
+  if(b=e.target.closest('[data-pinshow]')){var id3=b.dataset.pinshow,x3=findAcc(id3);pinShown[id3]=!pinShown[id3];if(pinShown[id3]&&x3)mlog(x3.m,'Viewed '+x3.a.prog+' PIN');render();return}
+  if(b=e.target.closest('[data-pincopy]')){var x4=findAcc(b.dataset.pincopy);if(x4){copy(x4.a.pin||'');mlog(x4.m,'Copied '+x4.a.prog+' PIN');toast('PIN copied.');}return}
+  if(b=e.target.closest('[data-lrm]')){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again';return}var x=findAcc(b.dataset.lrm);x.m.accounts=x.m.accounts.filter(function(a){return a!==x.a});mlog(x.m,'Removed '+x.a.prog+' account');render();return}
+  if(e.target.id==='prm'){var d=SETTINGS.filter(function(x){return x._k==='progs'})[0];if(d){d.list=d.list.filter(function(c){return c.n!==lprog})}var gone=lprog;lprog='';rebuildProgs();render();toast(gone+' removed.');return}
+  if(e.target.id==='lexp'){
+    function c(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+    var isAll = lprog === '__all__';
+    var rows=[['Form No','Account holder name','Airline / Programme','Frequent flyer no','FFP Password','Mail ID','Mail ID Password','Contact number','PIN','Balance','Updated']].concat(ledgerRows(lprog).map(function(x){
+      return [x.a.formNo||x.m.formNo||'', x.m.name, x.a.prog||'', x.a.no||'', x.a.ffpPass||x.a.pass||'', x.a.login||'', x.a.emailPass||'', x.a.phone||x.m.phone||'', x.a.pin||'', x.a.bal||0, x.a.upd||''];
+    }));
+    var csv='\ufeff'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n'),fn=(isAll?'All programmes':lprog)+' ledger '+TODAY+'.csv';
+    if(HMB.inShell)HMB.post({t:'download',filename:fn,data:csv});else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=fn;a.click()}}
+});
+function keepF(fn){var a=document.activeElement,id=a&&a.id;fn();if(id){var x=$(id);if(x&&x!==a)x.focus()}}
+/* ---------- Drawer ---------- */
+var M=null,isNew=false,accEdit=null,updOpen=null,armDel=false;
+function blank(){return {id:rid('m'),name:'',phone:'',email:'',city:'',address:'',state:'Uttar Pradesh',memno:'',plan:'',since:'',renews:'',rm:(HMB.ctx().me&&staff(HMB.ctx().me.id))?HMB.ctx().me.id:'',family:'',onApp:false,notes:'',accounts:[],cards:[],log:[],created:TODAY,isPrimary:false,primaryId:'',passport:{no:'',name:'',nat:'Indian',dob:'',issue:'',exp:'',place:'',fileData:'',fileName:''}}}
+function openMember(id){isNew=!id;M=isNew?blank():MEMBERS.filter(function(m){return m.id===id})[0];if(!M)return;accEdit=null;updOpen=null;armDel=false;draw();$('drawer').showModal();if(isNew)$('m-name').focus()}
+function fld(id,k,label,type,ph,full){return '<div class="f'+(full?' full':'')+'"><label for="'+id+'">'+label+'</label><input id="'+id+'" data-m="'+k+'" type="'+(type||'text')+'" value="'+esc(M[k])+'" placeholder="'+esc(ph||'')+'"'+(type==='tel'?' inputmode="tel"':'')+'></div>'}
+function draw(){
+  var m=M,acc=m.accounts||[];
+  $('dr').innerHTML='<div class="dr-h"><h3>'+(isNew?'New member':esc(m.name))+'</h3>'+(isNew?'':(m.memno?'<span class="chip">'+esc(m.memno)+'</span>':'')+planChip(m))+'<button type="button" class="btn b-sec b-sm x" data-close>Close</button></div><div class="dr-b">'+
+   '<section class="sec"><div class="sec-h"><h4>Contact &amp; membership</h4></div><div class="fg">'+
+    fld('m-name','name','Full name','text','e.g. Arthur Pendelton',true)+fld('m-phone','phone','Phone (WhatsApp)','tel','e.g. 555 010 4421')+fld('m-email','email','Email','email','name@example.com')+
+    fld('m-addr','address','Billing address','text','Street, area, city, PIN',true)+fld('m-city','city','City','text','e.g. Lucknow')+
+    '<div class="f"><label for="m-state">State</label><select id="m-state" data-m="state">'+opts(STATES,m.state)+'</select></div>'+
+    '<div class="f"><label for="m-plan">Plan</label><select id="m-plan" data-m="plan">'+opts(PLANS,m.plan,'No plan')+'</select></div>'+fld('m-memno','memno','Member ID','text','e.g. HM000131')+
+    fld('m-since','since','Member since','date')+fld('m-renews','renews','Renews on','date')+
+    '<div class="f"><label for="m-rm">Managed by</label><select id="m-rm" data-m="rm">'+opts(STAFF.map(function(s){return [s.id,s.n+' · '+s.r]}),m.rm,'Not assigned')+'</select></div>'+
+    fld('m-family','family','Family on the plan','text','e.g. Priya (spouse), Aarav (son)')+
+    '<div class="f full"><label class="check"><input type="checkbox" id="m-app" data-m="onApp"'+(m.onApp?' checked':'')+'> Has a login for the Aura Voyages member app</label></div>'+
+    '<div class="f full"><label for="m-notes">Notes</label><textarea id="m-notes" data-m="notes" placeholder="Travel preferences, cards to pitch, family details…">'+esc(m.notes)+'</textarea></div>'+
+   '</div></section>'+
+   '<section class="sec" style="border-left:4px solid var(--yellow)"><div class="sec-h"><h4>Family &amp; Membership Role</h4>'+
+     (isPrimaryMember(m)?'<span class="chip chip-pri">👑 Primary Member</span>':m.primaryId?'<span class="chip chip-fam">👨‍👩‍👧 Family Member</span>':'<span class="chip">Individual Member</span>')+
+   '</div><div class="fg">'+
+     '<div class="f"><label for="m-role">Role in Family</label><select id="m-role">'+
+       '<option value="primary"'+(isPrimaryMember(m)?' selected':'')+'>👑 Primary Member (Family Head)</option>'+
+       '<option value="family"'+(m.primaryId?' selected':'')+'>👨‍👩‍👧 Family Member (under a Primary Member)</option>'+
+       '<option value="individual"'+(!isPrimaryMember(m)&&!m.primaryId?' selected':'')+'>Individual / Standalone</option>'+
+     '</select></div>'+
+     '<div class="f" id="wrap-primary-sel" style="'+(m.primaryId?'':'display:none')+'"><label for="m-primary-id">Linked Primary Member</label><select id="m-primary-id"><option value="">-- Choose Primary Member --</option>'+
+       MEMBERS.filter(function(x){return x.id!==m.id}).map(function(p){return '<option value="'+esc(p.id)+'"'+(m.primaryId===p.id?' selected':'')+'>'+esc(p.name)+(p.memno?' ('+esc(p.memno)+')':'')+'</option>'}).join('')+
+     '</select></div>'+
+   '</div>'+
+   (isPrimaryMember(m)?'<div style="margin-top:12px;border-top:1px solid var(--line-soft);padding-top:10px">'+
+     '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
+       '<b style="color:var(--navy);font-size:13px">Associated Family Members ('+getFamilyMembers(m).length+')</b>'+
+       '<button type="button" class="btn b-sec b-sm" id="btn-add-fam-under">+ Add new family member</button>'+
+     '</div>'+
+     (getFamilyMembers(m).length?'<div style="display:flex;flex-direction:column;gap:6px">'+
+       getFamilyMembers(m).map(function(f){
+         return '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--head);border:1px solid var(--line-soft);border-radius:8px;padding:7px 11px">'+
+           '<div><b>'+esc(f.name)+'</b><small style="display:block;color:var(--muted)">'+(f.phone?esc(f.phone)+' · ':'')+(f.passport&&f.passport.no?'Passport: '+esc(f.passport.no):'No passport recorded')+'</small></div>'+
+           '<div style="display:flex;gap:6px">'+
+             '<button type="button" class="btn b-sec b-sm" data-open-member="'+esc(f.id)+'">View profile →</button>'+
+             '<button type="button" class="btn b-link c-bad" data-unlink-fam="'+esc(f.id)+'" style="color:var(--bad)">Unlink</button>'+
+           '</div></div>';
+       }).join('')+'</div>':'<p class="sub" style="white-space:normal">No family members linked under '+esc(m.name)+' yet.</p>')+
+     '<div style="margin-top:10px;display:flex;gap:8px;align-items:center">'+
+       '<select id="sel-link-existing" style="flex:1;max-width:280px;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:6px">'+
+         '<option value="">-- Link existing member under '+esc(m.name)+' --</option>'+
+         MEMBERS.filter(function(x){return x.id!==m.id && x.primaryId!==m.id}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>'}).join('')+
+       '</select>'+
+       '<button type="button" class="btn b-sec b-sm" id="btn-link-existing">Link</button>'+
+     '</div>'+
+   '</div>':'')+
+   (m.primaryId&&getPrimaryMember(m)?'<div style="margin-top:10px;padding:8px 12px;background:var(--sky-wash);border-radius:8px;display:flex;align-items:center;justify-content:space-between">'+
+     '<span>Linked under Primary Member: <b>'+esc(getPrimaryMember(m).name)+'</b></span>'+
+     '<button type="button" class="btn b-sec b-sm" data-open-member="'+esc(m.primaryId)+'">Open Primary Profile →</button>'+
+   '</div>':'')+
+   '</section>'+
+   (function(){
+     var p=m.passport||{};
+     var expChip='<span class="chip">No passport added</span>';
+     if(p.exp){
+       var dExp=new Date(p.exp),dNow=new Date(TODAY);
+       var diff=(dExp-dNow)/(1000*3600*24);
+       if(diff<0)expChip='<span class="chip c-bad">Expired</span>';
+       else if(diff<180)expChip='<span class="chip c-warn">Expires in '+Math.round(diff)+' days (&lt;6m)</span>';
+       else expChip='<span class="chip c-ok">Valid until '+fd(p.exp)+'</span>';
+     }
+     return '<section class="sec"><div class="sec-h"><h4>Passport Details</h4>'+expChip+
+       (p.fileData?'<div class="right"><button type="button" class="btn b-sec b-sm" id="btn-view-pass-head">📄 View scan</button></div>':'')+
+     '</div><div class="fg">'+
+       '<div class="f"><label for="p-no">Passport number</label><input id="p-no" data-pass="no" class="mono" placeholder="e.g. M1234567" value="'+esc(p.no||'')+'" style="text-transform:uppercase" autocomplete="off"></div>'+
+       '<div class="f"><label for="p-name">Full name on passport</label><input id="p-name" data-pass="name" placeholder="As written in passport" value="'+esc(p.name||'')+'"></div>'+
+       '<div class="f"><label for="p-nat">Nationality</label><input id="p-nat" data-pass="nat" placeholder="e.g. Indian" value="'+esc(p.nat||'Indian')+'"></div>'+
+       '<div class="f"><label for="p-dob">Date of birth</label><input id="p-dob" data-pass="dob" type="date" value="'+esc(p.dob||'')+'"></div>'+
+       '<div class="f"><label for="p-place">Place of issue</label><input id="p-place" data-pass="place" placeholder="e.g. Lucknow / Delhi" value="'+esc(p.place||'')+'"></div>'+
+       '<div class="f"><label for="p-issue">Date of issue</label><input id="p-issue" data-pass="issue" type="date" value="'+esc(p.issue||'')+'"></div>'+
+       '<div class="f"><label for="p-exp">Expiry date</label><input id="p-exp" data-pass="exp" type="date" value="'+esc(p.exp||'')+'"></div>'+
+       '<div class="f full"><label>Passport scan / document (PDF, PNG, JPG)</label>'+
+         '<div style="background:var(--head);border:1px dashed var(--line);border-radius:8px;padding:12px;margin-top:4px">'+
+           (p.fileData?'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:22px">📄</span><div style="flex:1;min-width:180px"><b style="display:block;font-size:13.5px;color:var(--navy)">'+esc(p.fileName||'passport_scan')+'</b><small style="color:var(--muted)">Document uploaded</small></div><button type="button" class="btn b-sec b-sm" id="btn-view-pass">View / Download</button><button type="button" class="btn b-link c-bad" id="btn-rm-pass" style="color:var(--bad)">Remove</button></div>':
+             '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><input type="file" id="pass-file-input" accept=".pdf,image/*" style="display:none"><button type="button" class="btn b-sec b-sm" id="btn-upload-pass">📎 Upload passport scan (PDF / Image)</button><span class="sub" style="font-size:12px;color:var(--faint)">Max file size: 5MB. Attached to member record.</span></div>')+
+         '</div></div>'+
+     '</div></section>';
+   })()+
+'<section class="sec"><div class="sec-h"><h4>Loyalty accounts</h4><span class="chip num">'+n(total(m))+' total</span><div class="right"><button type="button" class="btn b-sec b-sm" data-accnew>+ Add account</button></div></div>'+
+    '<div class="lock">'+IC.lock+'<span>Passwords are visible to everyone with access to this dashboard. Each time one is shown or copied, it’s noted in this member’s activity.</span></div>'+
+    (accEdit==='new'?accForm({}):'')+
+    (acc.length?acc.map(accCard).join(''):(accEdit==='new'?'':'<p class="sub" style="white-space:normal">No accounts yet. Add their airline and hotel programmes.</p>'))+
+   '</section>'+
+   '<section class="sec"><div class="sec-h"><h4>Credit cards held</h4></div><ul class="cards">'+(m.cards||[]).map(function(c,i){return '<li><div><b>'+esc(c.name)+'</b>'+(c.note?'<small>'+esc(c.note)+'</small>':'')+'</div><button type="button" class="btn b-link" data-cardrm="'+i+'">Remove</button></li>'}).join('')+'</ul>'+
+    '<form class="inl" id="cardf"><input id="c-name" placeholder="Card, e.g. HDFC Infinia" aria-label="Card name"><input id="c-note" placeholder="Note, e.g. 1,20,000 reward points · fee due Mar" aria-label="Card note"><button type="submit" class="btn b-sec b-sm">Add card</button></form>'+
+    '<p class="sub" style="white-space:normal;margin-top:6px">Card names only. Never record card numbers.</p></section>'+
+   (isNew?'':'<section class="sec"><div class="sec-h"><h4>Activity</h4></div><ul class="log">'+(m.log||[]).slice().reverse().slice(0,30).map(function(l){return '<li>'+esc(l.at)+' · <b>'+esc(l.by)+'</b> · '+esc(l.text)+'</li>'}).join('')+'</ul></section>')+
+  '</div><div class="dr-f">'+(isNew?'<button type="button" class="btn b-sec" data-close>Cancel</button><span class="grow"></span><button type="button" class="btn b-acc" id="create">Save member</button>':
+    '<button type="button" class="btn b-danger'+(armDel?' arm':'')+'" id="del">'+(armDel?'Click again to delete':'Delete member')+'</button>'+'<span class="grow"></span><button type="button" class="btn b-pri" data-close>Done</button>')+'</div>';
+}
+function accCard(a){
+  var p=prog(a.prog),i=(M.accounts||[]).indexOf(a);
+  if(accEdit===a.id)return accForm(a);
+  var st=stale(a),ex=expSoon(a);
+  return '<div class="acc"><div class="acc-t"><span class="acc-ic'+(p[1]==='h'?' h':'')+'">'+IC[p[1]]+'</span><div class="nm"><b>'+esc(a.prog)+'</b><small>'+esc(a.holder||M.name)+(a.tier?' · '+esc(a.tier):'')+'</small></div>'+
+   '<div class="acc-bal"><b class="num">'+n(a.bal)+'</b><small>'+esc(p[2])+' · '+(st?'<span class="chip c-warn">Updated '+ago(a.upd)+'</span>':'updated '+ago(a.upd)+(a.by?' by '+esc(a.by):''))+'</small></div></div>'+
+   '<div class="acc-g"><div><span>Number</span><em class="mono">'+esc(a.no||'—')+(a.no?'<button type="button" class="copy" data-copy="'+esc(a.no)+'">Copy</button>':'')+'</em></div>'+
+    '<div><span>Login email</span><em>'+esc(a.login||'—')+'</em></div><div><span>FFP Password</span><em class="mono">'+((a.ffpPass||a.pass)?(pwShown[a.id]?esc(a.ffpPass||a.pass):'••••••••')+'<button type="button" class="copy" data-dpw="'+esc(a.id)+'">'+(pwShown[a.id]?'Hide':'Show')+'</button><button type="button" class="copy" data-dpwc="'+esc(a.id)+'">Copy</button>':'—')+'</em></div>'+
+    (a.emailPass?'<div><span>Email Password</span><em class="mono">'+(mailPwShown[a.id]?esc(a.emailPass):'••••••••')+'<button type="button" class="copy" data-dmailpw="'+esc(a.id)+'">'+(mailPwShown[a.id]?'Hide':'Show')+'</button><button type="button" class="copy" data-dmailpwc="'+esc(a.id)+'">Copy</button></em></div>':'')+
+    '<div><span>PIN</span><em class="mono">'+(a.pin?(pinShown[a.id]?esc(a.pin):'••••')+'<button type="button" class="copy" data-dpin="'+esc(a.id)+'">'+(pinShown[a.id]?'Hide':'Show')+'</button><button type="button" class="copy" data-dpinc="'+esc(a.id)+'">Copy</button>':'—')+'</em></div>'+
+    '<div><span>Points expire</span><em>'+(a.exp?(ex?'<span class="chip c-bad">'+fd(a.exp)+'</span>':fd(a.exp)):'—')+'</em></div></div>'+
+   (updOpen===a.id?'<form class="upd" data-updf="'+esc(a.id)+'"><div class="f"><label for="u-bal">New balance</label><input id="u-bal" type="number" min="0" step="1" inputmode="numeric" value="'+(+a.bal||0)+'"></div><div class="f"><label for="u-exp">Points expire (optional)</label><input id="u-exp" type="date" value="'+esc(a.exp||'')+'"></div><button type="submit" class="btn b-pri b-sm">Save balance</button><button type="button" class="btn b-sec b-sm" data-updx>Cancel</button></form>':
+    '<div class="acc-a"><button type="button" class="btn b-pri b-sm" data-upd="'+esc(a.id)+'">Update balance</button><button type="button" class="btn b-sec b-sm" data-accedit="'+esc(a.id)+'">Edit</button></div>')+
+   ((a.hist||[]).length>1?'<div class="hist">Earlier: '+a.hist.slice(-4,-1).reverse().map(function(h){return n(h.bal)+' on '+fd(h.d)}).join(' · ')+'</div>':'')+
+  '</div>';
+}
+function accForm(a){
+  var isN=!a.id;
+  return '<form class="accform" data-accf="'+(a.id||'new')+'"><div class="fg">'+
+   '<div class="f"><label for="a-prog">Programme</label><select id="a-prog">'+opts(PROGS.map(function(p){return p[0]}),a.prog||'Air India Maharaja Club')+'</select></div>'+
+   '<div class="f"><label for="a-no">Membership number</label><input id="a-no" class="mono" value="'+esc(a.no||'')+'" autocomplete="off" spellcheck="false"></div>'+
+   '<div class="f"><label for="a-holder">Account holder</label><input id="a-holder" value="'+esc(a.holder||'')+'" placeholder="'+esc(M.name||'Member')+'"></div>'+
+   '<div class="f"><label for="a-tier">Tier</label><input id="a-tier" value="'+esc(a.tier||'')+'" placeholder="e.g. Gold"></div>'+
+   '<div class="f"><label for="a-bal">Balance</label><input id="a-bal" type="number" min="0" step="1" inputmode="numeric" value="'+(a.bal!=null?+a.bal:'')+'"></div>'+
+   '<div class="f"><label for="a-exp">Points expire</label><input id="a-exp" type="date" value="'+esc(a.exp||'')+'"></div>'+
+   '<div class="f"><label for="a-login">Login email</label><input id="a-login" value="'+esc(a.login||'')+'" autocomplete="off"></div>'+
+   '<div class="f"><label for="a-pass">FFP Password</label><input id="a-pass" type="password" value="'+esc(a.ffpPass||a.pass||'')+'" autocomplete="new-password" spellcheck="false"></div>'+
+   '<div class="f"><label for="a-emailpass">Email Password</label><input id="a-emailpass" type="password" value="'+esc(a.emailPass||'')+'" autocomplete="new-password" spellcheck="false"></div>'+
+   '<div class="f"><label for="a-pin">PIN</label><input id="a-pin" value="'+esc(a.pin||'')+'" placeholder="e.g. 1234" autocomplete="off" spellcheck="false"></div>'+
+  '</div><div class="acc-a"><button type="submit" class="btn b-pri b-sm">'+(isN?'Add account':'Save')+'</button><button type="button" class="btn b-sec b-sm" data-accx>Cancel</button>'+(isN?'':'<span class="grow"></span><button type="button" class="btn b-link" data-accrm="'+esc(a.id)+'">Remove account</button>')+'</div></form>';
+}
+function log(t){if(isNew)return;M.log=M.log||[];var l=M.log[M.log.length-1],by=me();if(l&&l.text===t&&l.by===by&&l.at===stamp())return;M.log.push({at:stamp(),by:by,text:t})}
+function acc(id){return (M.accounts||[]).filter(function(a){return a.id===id})[0]}
+var LBL={name:'name',phone:'phone',email:'email',address:'address',city:'city',state:'state',plan:'plan',memno:'member ID',since:'member since',renews:'renewal date',rm:'manager',family:'family',onApp:'app login',notes:'notes'};
+$('dr').addEventListener('input',function(e){
+  var k=e.target.dataset.m;
+  if(k&&e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'){
+    M[k]=e.target.value;
+    if(k==='name'&&!isNew)render();
+    return;
+  }
+  var pk=e.target.dataset.pass;
+  if(pk){
+    M.passport=M.passport||{};
+    M.passport[pk]=e.target.value;
+    if(pk==='no')M.passport.no=M.passport.no.trim().toUpperCase();
+    if(!isNew)render();
+  }
+});
+$('dr').addEventListener('change',function(e){
+  if(e.target.id==='m-role'){
+    var rv=e.target.value;
+    if(rv==='primary'){ M.isPrimary=true; M.primaryId=''; log('Set as Primary Member'); draw(); if(!isNew)render(); toast(M.name||'Member'+' marked as Primary Member.'); }
+    else if(rv==='family'){ M.isPrimary=false; var wp=$('wrap-primary-sel'); if(wp){wp.style.display='block';$('m-primary-id').focus()} }
+    else{ M.isPrimary=false; M.primaryId=''; log('Set as Individual Member'); draw(); if(!isNew)render(); toast(M.name||'Member'+' marked as Individual Member.'); }
+    return;
+  }
+  if(e.target.id==='m-primary-id'){
+    var pid=e.target.value;
+    M.primaryId=pid; M.isPrimary=false;
+    var pm=getPrimaryMember(M);
+    log('Linked as family member under '+(pm?pm.name:'primary member'));
+    draw(); if(!isNew)render();
+    toast('Linked under '+(pm?pm.name:'primary member'));
+    return;
+  }
+  var pk=e.target.dataset.pass;
+  if(pk){
+    M.passport=M.passport||{};
+    M.passport[pk]=e.target.value.trim();
+    if(pk==='no')M.passport.no=M.passport.no.toUpperCase();
+    log('Updated passport '+pk);
+    if(pk==='exp')draw();
+    if(!isNew)render();
+    return;
+  }
+  var k=e.target.dataset.m;
+  if(k){M[k]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim?e.target.value.trim():e.target.value;
+    if(k==='rm')log('Managed by '+(sname(M.rm)||'nobody'));else log('Updated '+LBL[k]);
+    if(k==='plan'||k==='renews'||k==='memno'){var f=e.target.id;draw();$(f).focus()}
+    if(!isNew)render();return}
+  if(e.target.id==='a-prog'){var h=$('a-holder');if(h&&!h.value)h.placeholder=M.name||'Member'}
+});
+$('dr').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,a;
+  if(f.dataset.updf){a=acc(f.dataset.updf);var nb=Math.max(0,Math.round(+$('u-bal').value||0)),old=+a.bal||0;a.bal=nb;a.exp=$('u-exp').value;a.upd=TODAY;a.by=me();a.hist=(a.hist||[]).concat([{d:TODAY,bal:nb,by:me()}]).slice(-12);
+    log(a.prog+' balance '+n(old)+' → '+n(nb));updOpen=null;draw();if(!isNew)render();toast('Balance saved.');var b=document.querySelector('[data-upd="'+a.id+'"]');if(b)b.focus();return}
+  if(f.dataset.accf){
+    var id=f.dataset.accf,pr=$('a-prog').value,bal=$('a-bal').value===''?0:Math.max(0,Math.round(+$('a-bal').value||0));
+    var ffpP=$('a-ffppass')?$('a-ffppass').value:($('a-pass')?$('a-pass').value:'');
+    var emailP=$('a-emailpass')?$('a-emailpass').value:'';
+    var formN=$('a-formno')?$('a-formno').value.trim():'';
+    var ph=$('a-phone')?$('a-phone').value.trim():'';
+    var o={
+      prog:pr,
+      formNo:formN,
+      no:$('a-no').value.trim().toUpperCase(),
+      holder:$('a-holder').value.trim(),
+      tier:$('a-tier').value.trim(),
+      exp:$('a-exp').value,
+      login:$('a-login').value.trim(),
+      ffpPass:ffpP,
+      pass:ffpP,
+      emailPass:emailP,
+      phone:ph,
+      pin:$('a-pin')?$('a-pin').value.trim():''
+    };
+    if(formN && !M.formNo) M.formNo=formN;
+    if(ph && !M.phone) M.phone=ph;
+    if(id==='new'){
+      o.id=rid('a');o.bal=bal;o.upd=TODAY;o.by=me();o.hist=[{d:TODAY,bal:bal,by:me()}];
+      M.accounts=(M.accounts||[]).concat([o]);
+      log('Added '+pr+' account');
+    } else {
+      a=acc(id);
+      if(bal!==(+a.bal||0)){a.hist=(a.hist||[]).concat([{d:TODAY,bal:bal,by:me()}]).slice(-12);a.bal=bal;a.upd=TODAY;a.by=me();log('Updated '+pr+' balance to '+n(bal))}
+      ['prog','formNo','no','holder','tier','exp','login','ffpPass','pass','emailPass','phone','pin'].forEach(function(k){if(o[k]!=null)a[k]=o[k]});
+      log('Updated '+pr+' details');
+    }
+    accEdit=null;draw();if(!isNew)render();toast(id==='new'?'Account added.':'Account saved.');return}
+  if(f.id==='cardf'){
+    var cn=$('c-name').value.trim();if(!cn){$('c-name').focus();return}
+    if(/\d{4}[\s-]?\d{4}[\s-]?\d{4}/.test(cn+' '+$('c-note').value)){toast('That looks like a card number. Please leave it out.');return}
+    M.cards=(M.cards||[]).concat([{name:cn,note:$('c-note').value.trim()}]);log('Added card '+cn);draw();$('c-name').focus();if(!isNew)render();return}
+});
+$('dr').addEventListener('click',function(e){
+  var b;
+  if(e.target.closest('#btn-add-fam-under')){
+    var nm=blank();
+    nm.primaryId=M.id;
+    nm.isPrimary=false;
+    nm.plan=M.plan;
+    nm.address=M.address;
+    nm.city=M.city;
+    nm.state=M.state;
+    var primName=M.name;
+    M=nm; isNew=true;
+    draw(); $('m-name').focus();
+    toast('Adding family member under '+primName);
+    return;
+  }
+  if(e.target.closest('#btn-link-existing')){
+    var sel=$('sel-link-existing'),exId=sel&&sel.value;
+    if(!exId){ toast('Select a member to link.'); return; }
+    var exM=MEMBERS.filter(function(x){return x.id===exId})[0];
+    if(exM){
+      exM.primaryId=M.id; exM.isPrimary=false;
+      mlog(exM, 'Linked as family member under '+M.name);
+      draw(); render();
+      toast(exM.name+' linked under '+M.name);
+    }
+    return;
+  }
+  if(b=e.target.closest('[data-unlink-fam]')){
+    var unId=b.dataset.unlinkFam,unM=MEMBERS.filter(function(x){return x.id===unId})[0];
+    if(unM){
+      unM.primaryId='';
+      mlog(unM, 'Unlinked from family');
+      draw(); render();
+      toast(unM.name+' unlinked from family.');
+    }
+    return;
+  }
+  if(b=e.target.closest('[data-open-member]')){
+    openMember(b.dataset.openMember);
+    return;
+  }
+  if(e.target.closest('#btn-upload-pass')){
+    var inp=$('pass-file-input');
+    if(inp){
+      inp.onchange=function(){
+        var file=inp.files&&inp.files[0];
+        if(!file)return;
+        if(file.size>5*1024*1024){ toast('File is too large (max 5MB).'); return; }
+        var reader=new FileReader();
+        reader.onload=function(evt){
+          M.passport=M.passport||{};
+          M.passport.fileData=evt.target.result;
+          M.passport.fileName=file.name;
+          log('Attached passport scan: '+file.name);
+          draw(); if(!isNew)render();
+          toast('Passport scan attached.');
+        };
+        reader.readAsDataURL(file);
+      };
+      inp.click();
+    }
+    return;
+  }
+  if(e.target.closest('#btn-view-pass, #btn-view-pass-head')){
+    if(M.passport&&M.passport.fileData){
+      var w=window.open(M.passport.fileData,'_blank');
+      if(!w){
+        var a=document.createElement('a');
+        a.href=M.passport.fileData;
+        a.download=M.passport.fileName||(M.name+'_passport');
+        a.click();
+      }
+    }
+    return;
+  }
+  if(e.target.closest('#btn-rm-pass')){
+    if(M.passport){
+      delete M.passport.fileData;
+      delete M.passport.fileName;
+      log('Removed passport document');
+      draw(); if(!isNew)render();
+      toast('Passport document removed.');
+    }
+    return;
+  }
+  if(e.target.closest('[data-close]')){$('drawer').close();return}
+  if(e.target.closest('[data-accnew]')){accEdit='new';updOpen=null;draw();$('a-prog').focus();return}
+  if(e.target.closest('[data-accx]')){accEdit=null;draw();return}
+  if(b=e.target.closest('[data-accedit]')){accEdit=b.dataset.accedit;updOpen=null;draw();$('a-prog').focus();return}
+  if(b=e.target.closest('[data-accrm]')){var a=acc(b.dataset.accrm);if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to remove';return}
+    M.accounts=M.accounts.filter(function(x){return x!==a});log('Removed '+a.prog+' account');accEdit=null;draw();if(!isNew)render();return}
+  if(b=e.target.closest('[data-upd]')){updOpen=b.dataset.upd;accEdit=null;draw();var i=$('u-bal');if(i){i.focus();i.select();}return}
+  if(e.target.closest('[data-updx]')){updOpen=null;draw();return}
+  if(b=e.target.closest('[data-cardrm]')){var c=M.cards[+b.dataset.cardrm];M.cards.splice(+b.dataset.cardrm,1);log('Removed card '+c.name);draw();if(!isNew)render();return}
+  if(b=e.target.closest('[data-copy]')){copy(b.dataset.copy);return}
+  if(b=e.target.closest('[data-dffppw]')){var aa=acc(b.dataset.dffppw);ffpPwShown[aa.id]=!ffpPwShown[aa.id];pwShown[aa.id]=ffpPwShown[aa.id];if(ffpPwShown[aa.id])log('Viewed '+aa.prog+' FFP password');draw();return}
+  if(b=e.target.closest('[data-dffppwc]')){var ab=acc(b.dataset.dffppwc);copy(ab.ffpPass||ab.pass||'');log('Copied '+ab.prog+' FFP password');toast('FFP password copied.');return}
+  if(b=e.target.closest('[data-dmailpw]')){var aa=acc(b.dataset.dmailpw);mailPwShown[aa.id]=!mailPwShown[aa.id];if(mailPwShown[aa.id])log('Viewed '+aa.prog+' email password');draw();return}
+  if(b=e.target.closest('[data-dmailpwc]')){var ab=acc(b.dataset.dmailpwc);copy(ab.emailPass||'');log('Copied '+ab.prog+' email password');toast('Email password copied.');return}
+  if(b=e.target.closest('[data-dpw]')){var aa=acc(b.dataset.dpw);pwShown[aa.id]=!pwShown[aa.id];ffpPwShown[aa.id]=pwShown[aa.id];if(pwShown[aa.id])log('Viewed '+aa.prog+' password');draw();return}
+  if(b=e.target.closest('[data-dpwc]')){var ab=acc(b.dataset.dpwc);copy(ab.ffpPass||ab.pass||'');log('Copied '+ab.prog+' password');toast('Password copied.');return}
+  if(b=e.target.closest('[data-dpin]')){var aa2=acc(b.dataset.dpin);pinShown[aa2.id]=!pinShown[aa2.id];if(pinShown[aa2.id])log('Viewed '+aa2.prog+' PIN');draw();return}
+  if(b=e.target.closest('[data-dpinc]')){var ab2=acc(b.dataset.dpinc);copy(ab2.pin||'');log('Copied '+ab2.prog+' PIN');return}
+  if(e.target.closest('#create')){
+    if(!M.name.trim()){toast('Enter the member’s name.');$('m-name').setAttribute('aria-invalid','true');$('m-name').focus();return}
+    if(MEMBERS.some(function(x){return (x.name||'').trim().toLowerCase()===M.name.trim().toLowerCase()})){toast(M.name.trim()+' is already in Members.');return}
+    M.name=M.name.trim();M.log=[{at:stamp(),by:me(),text:'Member added'}];MEMBERS.push(M);isNew=false;$('drawer').close();render();toast(M.name+' added.');return}
+  if(e.target.closest('#del')){if(!armDel){armDel=true;draw();$('del').focus();return}
+    var nm=M.name;MEMBERS=MEMBERS.filter(function(x){return x!==M});$('drawer').close();render();HMB.flush();toast(nm+' deleted.')}
+});
+$('drawer').addEventListener('close',function(){if(isNew&&M&&M.name.trim()&&MEMBERS.indexOf(M)<0){/* closed without saving */}M=null;render()});
+function copy(t){
+  function done(){toast('Copied '+t)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fallback);else fallback();
+  function fallback(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(err){toast('Select the number to copy it.')}x.remove()}
+}
+
+/* ---------- Export ---------- */
+$('export').addEventListener('click',function(){
+  function c(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var rows=[['Member','Role','Family Head','Passport No','Passport Expiry','Member ID','Plan','Renews','Phone','Email','City','Managed by','Programme','Account holder','Number','Tier','Balance','Points expire','Login email','Balance updated']];
+  MEMBERS.slice().sort(function(a,b){return (a.name||'').localeCompare(b.name||'')}).forEach(function(m){
+    var pRole=isPrimaryMember(m)?'Primary Member':m.primaryId?'Family Member':'Individual';
+    var pHead=m.primaryId?(getPrimaryMember(m)||{}).name||'':'';
+    var passNo=(m.passport&&m.passport.no)||'';
+    var passExp=(m.passport&&m.passport.exp)||'';
+    var base=[m.name,pRole,pHead,passNo,passExp,m.memno,m.plan,m.renews,m.phone,m.email,m.city,sname(m.rm)];
+    if(!(m.accounts||[]).length)rows.push(base.concat(['','','','','','','','','']));
+    (m.accounts||[]).forEach(function(a){rows.push(base.concat([a.prog,a.holder||m.name,a.no,a.tier,a.bal,a.exp,a.login,a.upd]))})});
+  var csv='﻿'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n'),fn='Aura Voyages members '+TODAY+'.csv';
+  if(HMB.inShell)HMB.post({t:'download',filename:fn,data:csv});
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=fn;a.click()}
+});
+
+/* ---------- Shared data ---------- */
+HMB.reg('staff',{ro:true,get:function(){return STAFF},set:function(a){STAFF=a.filter(function(x){return !x.gone}).sort(function(a,b){return (a.order||0)-(b.order||0)||a.n.localeCompare(b.n)})},key:function(x){return x.id}});
+HMB.reg('settings',{get:function(){return SETTINGS},set:function(a){SETTINGS=a;rebuildProgs()},key:function(r){return r._k}});
+HMB.reg('members',{get:function(){return MEMBERS},set:function(a){MEMBERS=a;migrateFamilyLinks(MEMBERS)},key:function(m){return m.id}});
+HMB.ready({
+  data:function(){migrateFamilyLinks(MEMBERS);fillRM();render()},
+  ctx:function(){render()},
+  nav:function(m){if(m.view==='ledger'||m.view==='list'){mview=m.view;render()}if(m.open)openMember(m.open);if(m.filter){tileF=m.filter;render()}if(m.view==='new')openMember(null)}
+});
+$('export').hidden=!admin();
+fillRM();render();
+setInterval(function(){var d=istDate();if(d!==TODAY){TODAY=d;if(!HMB.busy())render()}},300000);
+</script>

@@ -1,0 +1,585 @@
+<title>Aura Voyages Visas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme:light;
+  --navy:#073763; --navy-light:#105493; --yellow:#F5C542; --sky:#3CADE0;
+  --page:#F4F6F9; --line:#E2E8F0; --line-soft:#EEF2F6; --head:#F8FAFC;
+  --text:#0B2440; --muted:#4A5B6E; --faint:#6B7B8D;
+  --blue-wash:#E6F0F9; --sky-wash:#E8F5FC; --yellow-wash:#FEF6DC;
+  --ok:#1B7F4B; --ok-wash:#E4F4EA; --ok-cell:#D3EFDD; --warn:#9A5B00; --warn-wash:#FFF1D6; --bad:#B42318; --bad-wash:#FDECEA; --purple:#5B3FA8; --purple-wash:#EFEAFB;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--page);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{width:100%;max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;padding-block:11px}
+.top img{height:34px}.top h1{font-size:17px;font-weight:600;color:var(--navy);padding-left:16px;border-left:1px solid var(--line)}
+.in-shell .top{display:none}
+main{padding-block:20px 60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;font-weight:600;font-size:13.5px;padding:9px 15px;white-space:nowrap;background:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.b-pri{background:var(--navy);color:#fff}.b-pri:hover{background:var(--navy-light)}
+.b-acc{background:var(--yellow);color:var(--navy)}
+.b-sec{background:#fff;border-color:var(--line);color:var(--navy)}.b-sec:hover{border-color:#C3D1DE}
+.b-ok{background:var(--ok);color:#fff}
+.b-sm{padding:6px 11px;font-size:12.5px}
+.b-xs{padding:4px 8px;font-size:12px;border-radius:7px}
+.b-link{padding:4px 6px;color:var(--navy-light);font-size:12.5px}
+.b-danger{background:#fff;border-color:#F3C6C1;color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:22px;color:var(--navy);font-weight:700}
+.head p{color:var(--muted);font-size:13px}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;border-left:4px solid var(--c)}
+.tile small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tile b{display:block;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
+.tile span{font-size:11.5px;color:var(--faint)}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;max-width:200px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1 1 240px;min-width:200px;max-width:none}
+.search svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex-shrink:0}
+.search input{border:0;outline:0;padding:8px 0;font-size:13px;width:100%;background:transparent}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--page);color:var(--muted);white-space:nowrap}
+.s-comparing{background:var(--blue-wash);color:var(--navy-light)}.s-quoted{background:var(--purple-wash);color:var(--purple)}.s-booked{background:var(--ok-wash);color:var(--ok)}.s-lost{background:var(--page);color:var(--faint)}
+.c-warn{background:var(--warn-wash);color:var(--warn)}.c-ok{background:var(--ok-wash);color:var(--ok)}.c-bad{background:var(--bad-wash);color:var(--bad)}.c-bf{background:var(--yellow-wash);color:#7A5600}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+/* Lists */
+.tw{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;min-width:880px}
+.list th{background:var(--head);text-align:left;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:11px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px;vertical-align:top}
+.list tr.click{cursor:pointer}.list tr.click:hover td{background:#FBFCFE}
+.list td b{color:var(--navy)}.list td small{display:block;font-size:12px;color:var(--muted)}
+.list .r{text-align:right}
+.list tfoot td{font-weight:700;background:var(--head);border-top:1px solid var(--line)}
+
+/* Editor */
+.back{border:0;background:none;color:var(--navy-light);font-weight:600;font-size:13px;padding:4px 0;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eh h2{font-size:21px;color:var(--navy);font-weight:700}
+.eh .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;min-width:0}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h3{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.sec-h .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.w2{grid-column:span 2}.f.w3{grid-column:span 3}
+.f label{font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%;min-width:0}
+.f small{font-size:11.5px;color:var(--faint)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filt span{font-size:12px;color:var(--muted);font-weight:600}
+.fc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.fc.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.gridw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+.cmp th{background:var(--head);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cmp th small{display:block;font-size:10px;text-transform:none;letter-spacing:0;color:var(--faint);font-weight:500}
+.cmp td{padding:6px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:center;background:#fff}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .sticky{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 0 var(--line)}
+.cmp th.sticky{z-index:2}
+.cmp input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:13px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cmp input.txt{text-align:left}
+.cmp .hc{width:190px;min-width:190px}
+.cmp .hc input+input{margin-top:4px}
+.cmp .pc{width:88px;min-width:88px}
+.cmp .pc input+input{margin-top:4px}
+.cmp .cat{width:112px;min-width:112px}
+.cmp .cat select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 4px;font-size:12px;background:#fff}
+.cmp .cat select+select{margin-top:4px}
+.cmp .net{display:block;font-size:11px;color:var(--faint);margin-top:3px;text-align:right}
+.cmp td.low{background:var(--ok-cell)}
+.cmp td.low input{border-color:#9ED3B2;background:#F3FBF6}
+.cmp td.low .net{color:var(--ok);font-weight:600}
+.cmp .best{width:120px;min-width:120px;text-align:right}
+.cmp .best b{display:block;font-size:14px;color:var(--navy)}
+.cmp .best small{display:block;font-size:11px;color:var(--muted)}
+.cmp .best b.pn{font-size:13px;margin-top:4px}.cmp .best small.via{margin-top:4px;color:var(--navy-light);font-weight:600}
+.cmp tr.cheap td.best b{color:var(--ok)}
+.star{display:inline-block;background:var(--ok);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+.cmp .act{width:96px;min-width:96px}
+.cmp .act label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--navy);justify-content:center}
+.cmp .act input[type=checkbox]{width:16px;height:16px;accent-color:var(--navy)}
+.cmp .act .btn{margin-top:5px;width:100%}
+.cmp .act .rm{display:block;margin:4px auto 0;border:0;background:none;color:var(--faint);font-size:11.5px}
+.cmp tr.dim td{opacity:.35}
+.cmp tr.booked td.sticky{box-shadow:inset 4px 0 0 var(--ok),1px 0 0 var(--line)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) 120px 84px 130px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.qline b{display:block;font-size:13.5px}.qline small{display:block;font-size:12px;color:var(--muted)}
+.qline input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;width:100%;text-align:right}
+.qline.qhd{padding:2px 0;border-top:0;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}.qline.qhd span:last-child{text-align:right}
+.qmk{display:flex;align-items:center;gap:4px}.qmk input{text-align:right}.qmk span{font-size:12.5px;color:var(--muted)}
+.qline .cost{text-align:right;font-size:12.5px;color:var(--muted)}
+.qprev{background:var(--page);border-radius:10px;padding:14px}
+.quote{background:#fff;border-radius:10px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(7,55,99,.08);color:var(--text)}
+.quote .qh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:12px}
+.quote .qh img{height:36px}
+.quote .qh div{text-align:right;font-size:12px;color:var(--muted)}
+.quote .qh div b{display:block;font-size:15px;color:var(--navy);letter-spacing:1px}
+.quote h4{font-size:17px;color:var(--navy);margin-bottom:2px}
+.quote .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.qo{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.qo .t{flex:1;min-width:0}
+.qo .t b{display:block;font-size:14.5px;color:var(--navy)}
+.qo .t span{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.qo .t span.chip{display:inline-flex;margin:0 4px 0 0;font-size:11px}
+.qo .p{text-align:right}
+.qo .p b{display:block;font-size:17px;color:var(--navy)}
+.qo .p b.pn{font-size:14px;margin-top:6px}.qo .p small{display:block;font-size:11px;color:var(--faint)}
+.quote .qf{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px;line-height:1.55}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qsub{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:10px 0;border-top:1px solid var(--line-soft)}
+.mrow .ma{display:flex;gap:6px;align-items:center;padding-bottom:6px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mrow .mh,.mrow .mr{grid-column:1/-1}}
+.pdfbox{position:fixed;left:-10000px;top:0;width:700px;background:#fff}
+
+.bk{display:flex;flex-direction:column}
+.money{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.money b{color:var(--text)}
+.earn{color:var(--ok);font-weight:700}
+.log{list-style:none}.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.log li b{color:var(--text);font-weight:600}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 60px rgba(7,30,55,.35);margin:auto}
+dialog::backdrop{background:rgba(7,30,55,.5)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh b{font-size:16px;color:var(--navy)}.dh .btn{margin-left:auto}
+.db{padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.db .full{grid-column:1/-1}
+.db .sum{grid-column:1/-1;background:var(--ok-wash);border-radius:8px;padding:10px 12px;font-size:13px}
+.df{display:flex;gap:10px;justify-content:flex-start;padding:12px 120px 12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.check input{width:17px;height:17px;accent-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+
+@media(max-width:1200px){.qwrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.w2,.f.w3{grid-column:1/-1}}
+@media(max-width:560px){.qo{flex-direction:column;gap:6px}.qo .p{text-align:left}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.head .right{margin-left:0;width:100%}.search{max-width:none}.bar select{max-width:none;flex:1}.db{grid-template-columns:minmax(0,1fr)}.qline{grid-template-columns:minmax(0,1fr) 76px 110px}.qline .cost{display:none}.eh .right{margin-left:0}}
+
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.colm{background:#EAEFF5;border-radius:12px;padding:10px;min-width:0}
+.colm h3{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--navy);margin:2px 4px 10px}
+.colm h3 .chip{margin-left:auto}
+.vc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(7,55,99,.05)}
+.vc:hover{border-color:#B9CBDD}
+.vc b{display:block;font-size:13.5px;color:var(--navy)}
+.vc small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.vc .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.vc .pbar{display:block;height:5px;border-radius:9px;background:var(--line-soft);margin-top:8px;overflow:hidden}
+.vc .pbar i{display:block;height:100%;background:var(--ok)}
+.vc.urgent{border-left:4px solid var(--bad)}
+.empty-col{font-size:12.5px;color:var(--faint);padding:8px 4px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.steps button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 8px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;display:flex;align-items:center;gap:8px}
+.steps button i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--page);font-style:normal;font-size:11px;font-weight:700;flex-shrink:0}
+.steps button.done{border-color:#BFE3CC;background:var(--ok-wash);color:var(--ok)}.steps button.done i{background:var(--ok);color:#fff}
+.steps button.on{border-color:var(--navy);background:var(--navy);color:#fff}.steps button.on i{background:var(--yellow);color:var(--navy)}
+.cl{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.cl li{display:flex;align-items:flex-start;gap:9px;padding:6px 4px;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.cl li input{width:17px;height:17px;accent-color:var(--ok);margin-top:2px;flex-shrink:0}
+.cl li label{flex:1;cursor:pointer}
+.cl li.got label{color:var(--faint);text-decoration:line-through}
+.cl li .x{border:0;background:none;color:var(--faint);font-size:12px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.prog .pbar{flex:1;height:8px;border-radius:9px;background:var(--line-soft);overflow:hidden;max-width:none}
+.prog .pbar i{display:block;height:100%;background:var(--ok)}
+.dec{display:flex;gap:8px;flex-wrap:wrap}
+.dec button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;color:var(--muted)}
+.dec button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dec button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.feeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:end}
+.f textarea{min-height:76px;resize:vertical}
+.pdfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--head);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.pdfbar .pdfic{width:38px;height:44px;border-radius:6px;background:#B42318;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.pdfbar b{display:block;font-size:13.5px;color:var(--navy)}.pdfbar small{display:block;font-size:12px;color:var(--muted)}
+.pdfbar .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1100px){.board{grid-template-columns:repeat(5,minmax(240px,1fr));overflow-x:auto;padding-bottom:6px}}
+@media(max-width:720px){.board{grid-template-columns:minmax(0,1fr);overflow:visible}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cl{grid-template-columns:minmax(0,1fr)}.feeg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tpl-f{display:flex!important;gap:10px!important;justify-content:flex-start!important;text-align:left!important;padding:14px 18px 30px!important}
+.eh{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;flex-wrap:wrap}
+.eh .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.head .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important}
+main.in{padding-bottom:32px}
+</style>
+
+<header class="top"><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+" alt="Aura Voyages"><h1>Visas</h1></div></header>
+<main class="in" id="main"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Aura Voyages service charges (from the Members and Non-Members rate cards). Edit here only: every section reads from this. ===== */
+var HM_RATES={
+  /* Flight tickets: per passenger, one way */
+  tickets:{
+    'points|intl':{label:'International Point (Redemption) Tickets',member:{'Business':6000,'Premium Economy':4000,'Economy':2900},non:{'Business':7500,'Premium Economy':5000,'Economy':3750}},
+    'revenue|intl':{label:'International Revenue Tickets',member:{'Business':1750,'Premium Economy':1250,'Economy':1000},non:{'Business':2000,'Premium Economy':1500,'Economy':1250}},
+    'points|dom':{label:'Domestic Point (Redemption) Tickets',member:{'Business':2000,'Economy':1000},non:{'Business':2000,'Economy':1000}},
+    'revenue|dom':{label:'Domestic Revenue Tickets',member:{'Business':350,'Economy':250},non:{'Business':350,'Economy':250}}
+  },
+  /* Changes to a booking: per request */
+  changes:{'Date change':200,'Seat':200,'Meal':200,'Fast Forward':200},
+  /* Travel services */
+  hotelNight:{member:200,non:250},
+  insurancePax:{member:200,non:250},
+  trainOneWay:{member:500,non:500},
+  trainReturn:{member:1000,non:1000},
+  gyg:{member:250,non:250},
+  transfer:{member:250,non:250},
+  /* Visa and passport: per person */
+  visa:{evisa:{label:'E-Visa (incl. all documentation)',v:1000},doc:{label:'US / Schengen / Canada and all other visas requiring documentation',v:3000},passport:{label:'New passport application / renewal (excl. process fees)',v:1500}},
+  /* Membership */
+  plans:{'Family (up to 4)':24999,'Additional family member':5000,'Individual':17999},
+  terms:['Service charges are final and non-negotiable under all circumstances.','In the event of any cancellation, service charges are strictly non-refundable.','Any changes to bookings after confirmation may attract additional service fees.']
+};
+
+/* ===== Aura Voyages staff dashboard: link between this section and the shared database ===== */
+function istNow(){return Date.now()+19800000}            /* IST wall-clock, as UTC-based ms */
+function istDate(){return new Date(istNow()).toISOString().slice(0,10)}
+function hnum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)+1}
+var _nid=0;function newId(){return Date.now()*1000+(Math.floor(Math.random()*900)+(_nid=(_nid+1)%100))}
+function rid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var HMB=(function(){
+  var C={},saved={},PL={},ctx={},inShell=window.parent!==window,pend=null,H={data:function(){},ctx:function(){},nav:function(){}};
+  function sk(s){return String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').replace(/^\.+$/,'_').slice(0,180)||'_'}
+  function stab(v){if(Array.isArray(v))return '['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
+  function snap(c){var o={},d=C[c];d.get().forEach(function(r){if(r)o[sk(d.key(r))]=stab(r)});return o}
+  function post(m,tr){m.hm=1;if(inShell)parent.postMessage(m,'*',tr||[])}
+  function flush(){
+    for(var c in C){var d=C[c];if(!d.loaded||d.ro)continue;if(d.prep)d.get().forEach(function(r){if(r)d.prep(r)});
+      var now=snap(c),old=saved[c]||{},k;
+      PL[c]=PL[c]||{};
+      for(k in now)if(now[k]!==old[k]){post({t:'set',c:c,k:k,v:JSON.parse(now[k])});PL[c][k]={j:now[k],t:Date.now()}}
+      for(k in old)if(!(k in now)){post({t:'del',c:c,k:k});PL[c][k]={j:null,t:Date.now()}}
+      saved[c]=now}
+  }
+  var ft;function soon(ms){clearTimeout(ft);ft=setTimeout(flush,ms||80)}
+  ['click','change','submit'].forEach(function(e){document.addEventListener(e,function(){soon()},true)});
+  document.addEventListener('input',function(){soon(700)},true);
+  function busy(){if(document.querySelector('dialog[open]'))return true;var a=document.activeElement;
+    return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))}
+  function apply(force){
+    if(!pend||(!force&&busy()))return;flush();var p=pend,changed=false;pend=null;
+    for(var c in p){var d=C[c];if(!d)continue;var docs=p[c],pl=PL[c]||{};
+      for(var pk in pl){var e=pl[pk],inc=docs[pk]!==undefined?stab(docs[pk]):null;if(inc===e.j){delete pl[pk];continue}if(Date.now()-e.t<20000){if(e.j===null)delete docs[pk];else docs[pk]=JSON.parse(e.j)}else delete pl[pk]}
+      var keys=Object.keys(docs).sort(),cur=d.loaded?snap(c):null,
+        same=!!cur&&Object.keys(cur).length===keys.length&&keys.every(function(k){return cur[k]===stab(docs[k])});
+      var first=!d.loaded;d.loaded=true;
+      saved[c]={};keys.forEach(function(k){saved[c][k]=stab(docs[k])});
+      if(same&&!first)continue;
+      d.set(keys.map(function(k){return docs[k]}));changed=true}
+    if(changed)H.data();soon();
+  }
+  window.addEventListener('message',function(e){var m=e.data;if(!m||!m.hm||e.source!==parent)return;
+    if(m.t==='data'){pend=pend||{};for(var c in m.data)pend[c]=m.data[c];apply(m.force)}
+    if(m.t==='ctx'){ctx=m.ctx;H.ctx(ctx)}
+    if(m.t==='nav'){H.nav(m)}
+    if(m.t==='flush'){flush()}
+  });
+  setInterval(function(){apply()},1500);
+  document.addEventListener('focusout',function(){setTimeout(function(){apply()},60)});
+  document.addEventListener('close',function(){setTimeout(function(){apply()},60)},true);
+  window.addEventListener('pagehide',flush);
+  return {
+    reg:function(c,d){C[c]=d},
+    ready:function(h){for(var k in h)H[k]=h[k];post({t:'ready',colls:Object.keys(C)})},
+    ctx:function(){return ctx},post:post,flush:flush,soon:soon,inShell:inShell,busy:busy,
+    loaded:function(c){return !!(C[c]&&C[c].loaded)}
+  };
+})();
+if(HMB.inShell)document.documentElement.classList.add('in-shell');
+(function(){var st=document.createElement('style');st.textContent=':root,html{color-scheme:light}:where(input,select,textarea){background-color:#fff;color:#0B2440}';(document.head||document.documentElement).appendChild(st)})();
+
+</script>
+<script>
+/* ---------- Setup ---------- */
+var TODAY=istDate();
+var STAFF=[],MEMBERS=[],APPS=[];
+var STAGES=[['docs','Collecting documents'],['appt','Appointment booked'],['submitted','Submitted'],['decision','Decision received'],['done','Passport returned']];
+var SL={};STAGES.forEach(function(s){SL[s[0]]=s[1]});SL.cancelled='Cancelled';
+var TYPES=['Tourist','Business','Visiting family','Transit','Student','Other'];
+var CENTRES=['VFS Global','BLS International','TLScontact','Embassy or consulate','US Visa Application Centre','Online (e-visa)','Other'];
+/* Document checklists. A starting point only: always check the embassy or VFS site for the current list. */
+var BASE=['Passport (valid 6+ months, 2 blank pages)','Old passports','Photographs to the country’s size','PAN card','Aadhaar card','Bank statements, last 6 months (stamped)','Income tax returns, last 3 years','Salary slips, last 3 months, or business proof (GST certificate)','Leave letter or NOC from employer','Cover letter','Flight reservation','Hotel bookings for every night','Day-by-day itinerary'];
+var COUNTRY={
+ 'United Kingdom':['Online application on GOV.UK','VFS appointment confirmation','Sponsor or invitation letter (if visiting someone)'],
+ 'United States':['DS-160 confirmation page','Visa fee (MRV) receipt','Interview and biometrics appointment confirmation','Photo 5 × 5 cm'],
+ 'Schengen':['Signed visa application form','Travel insurance, at least €30,000 cover','Photo 35 × 45 mm','Appointment confirmation'],
+ 'Canada':['Online application on IRCC','Biometrics instruction letter','Family information form'],
+ 'Australia':['Online application on ImmiAccount','Health declarations (if asked)'],
+ 'Japan':['Visa application form','Photo 45 × 45 mm'],
+ 'Singapore':['Form 14A','Photo to ICA specification'],
+ 'United Arab Emirates':['Passport front and back pages','Return ticket'],
+ 'Thailand':['e-visa application (if required)','Proof of funds'],
+ 'Vietnam':['e-visa application','Passport scan and photo'],
+ 'New Zealand':['Online application','Proof of funds'],
+ 'Cambodia':['e-visa application','Passport scan and photo'],
+ 'Indian passport (new / renewal)':['Online application on Passport Seva','Passport Seva Kendra appointment','Old passport (for renewal)','Aadhaar card','Proof of address','Birth certificate or Class 10 certificate (new passport)','Annexures, if needed','Process fee receipt'],
+ 'South Korea':['Visa application form','Photo 35 × 45 mm'],
+ 'Switzerland':['Signed visa application form','Travel insurance, at least €30,000 cover','Photo 35 × 45 mm','Appointment confirmation'],
+ 'Other':[]
+};
+var DROP={'Cambodia':['Old passports','Income tax returns, last 3 years','Leave letter or NOC from employer','Cover letter','PAN card','Aadhaar card'],'United Arab Emirates':['Old passports','Income tax returns, last 3 years','Leave letter or NOC from employer','Cover letter','Day-by-day itinerary'],'Vietnam':['Old passports','Income tax returns, last 3 years','Leave letter or NOC from employer','Cover letter','PAN card','Aadhaar card'],'Thailand':['Old passports','Income tax returns, last 3 years','Leave letter or NOC from employer','PAN card','Aadhaar card']};
+/* Visa fees from the Aura Voyages price list (per applicant). Aura Voyages fee: ₹3,000 per applicant. */
+var PASSPORT='Indian passport (new / renewal)';
+/* Aura Voyages checklist PDFs, published alongside the dashboard */
+var PDFS={'Australia':'Australia','Cambodia':'Cambodia','Canada':'Canada','Japan':'Japan','New Zealand':'New-Zealand','Schengen':'Schengen','Singapore':'Singapore','South Korea':'South-Korea','Switzerland':'Switzerland','United Kingdom':'United-Kingdom','United States':'United-States','Vietnam':'Vietnam'};
+function pdfUrl(c){if(!PDFS[c])return null;var base=(HMB.ctx()||{}).base||document.baseURI;try{return new URL('checklists/'+PDFS[c]+'.pdf',base).href}catch(e){return 'checklists/'+PDFS[c]+'.pdf'}}
+function pdfName(c){return 'Aura Voyages visa checklist - '+c+'.pdf'}
+function getPdf(c){return fetch(pdfUrl(c)).then(function(r){if(!r.ok)throw 0;return r.blob()})}
+var EVISA=['Vietnam','Cambodia','United Arab Emirates','Thailand'];
+function hmKind(a){var k=(a.fees||{}).kind;if(k&&HM_RATES.visa[k])return k;return a.country===PASSPORT?'passport':EVISA.indexOf(a.country)>-1?'evisa':'doc'}
+function hmRate(a){return HM_RATES.visa[hmKind(a)].v}
+DROP[PASSPORT]=BASE.slice();
+var FEES={
+ 'Australia':{cur:'INR',adult:12000},
+ 'Cambodia':{cur:'USD',adult:30,byType:{Tourist:30,Business:35}},
+ 'Canada':{cur:'INR',adult:6200},
+ 'Japan':{cur:'INR',adult:500},
+ 'New Zealand':{cur:'NZD',adult:246},
+ 'Schengen':{cur:'EUR',adult:90,child:45},
+ 'Singapore':{cur:'INR',adult:3600,range:'₹3,400 to ₹3,600'},
+ 'South Korea':{cur:'INR',adult:3400,multi:7650,centre:1380,courier:550},
+ 'Switzerland':{cur:'EUR',adult:90,child:45},
+ 'United Kingdom':{cur:'INR',adult:18000},
+ 'United States':{cur:'INR',adult:16500,range:'₹16,000 to ₹16,500'},
+ 'Vietnam':{cur:'USD',adult:25,multi:50}
+};
+var SYM={INR:'₹',USD:'USD ',EUR:'EUR ',NZD:'NZD '};function mf(x){return (+x).toLocaleString('en-IN')}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function feeCalc(a){
+  var P=FEES[a.country];if(!P)return null;var F=a.fees||{},n=people(a).length||1,parts=[],amt=0;
+  if(P.child!=null){var ad=F.adults==null?n:+F.adults,ch=+F.kids||0,inf=+F.infants||0;amt=ad*P.adult+ch*P.child;
+    parts.push(SYM[P.cur]+mf(P.adult)+' × '+ad+' adult'+(ad===1?'':'s'));if(ch)parts.push(SYM[P.cur]+P.child+' × '+ch+' child'+(ch===1?'':'ren')+' (6–12)');if(inf)parts.push(inf+' under 6 free');n=ad+ch+inf}
+  else{var per=P.byType&&P.byType[a.vtype]!=null?P.byType[a.vtype]:(P.multi&&F.entry==='multiple'?P.multi:P.adult);amt=per*n;parts.push(SYM[P.cur]+mf(per)+' × '+n+' applicant'+(n===1?'':'s'))}
+  var rate=P.cur==='INR'?1:num(F.rate),inr0=rate?r2(amt*rate):null;
+  var cen=P.centre!=null?P.centre*n+(F.courier&&P.courier?P.courier*n:0):null;
+  if(P.centre!=null)parts.push('VFS ₹'+mf(P.centre)+' × '+n+(F.courier&&P.courier?' + courier ₹'+mf(P.courier)+' × '+n:''));
+  return {P:P,amt:amt,cen:cen,inr:inr0,text:parts.join(' + ')+(P.cur!=='INR'?' = '+SYM[P.cur]+amt+(rate?' at ₹'+rate+' per '+P.cur:''):''),hm:P.noHM?null:hmRate(a)*n,pax:n};
+}
+function autoFees(a){var c=feeCalc(a);a.fees=a.fees||{};if(!c){if(a.country&&a.fees.svcAuto!==false)a.fees.service=hmRate(a)*(people(a).length||1);return}if(a.fees.auto!==false&&c.inr!=null)a.fees.visa=c.inr;if(a.fees.svcAuto!==false)a.fees.service=c.hm==null?'':c.hm;if(c.cen!=null&&a.fees.cenAuto!==false)a.fees.centre=c.cen}
+function checklistFor(c){var drop=DROP[c]||[];return BASE.filter(function(d){return drop.indexOf(d)<0}).concat(COUNTRY[c]||[])}
+
+/* ---------- Helpers ---------- */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function r2(n){return Math.round(n*100)/100}
+var CUR_MAP={INR:{s:'₹',l:'INR (₹)'},USD:{s:'$',l:'USD ($)'},EUR:{s:'€',l:'EUR (€)'},GBP:{s:'£',l:'GBP (£)'},AED:{s:'AED ',l:'AED'},THB:{s:'฿',l:'THB (฿)'},SGD:{s:'S$',l:'SGD (S$)'},CHF:{s:'CHF ',l:'CHF'},AUD:{s:'A$',l:'AUD (A$)'},CAD:{s:'C$',l:'CAD (C$)'},JPY:{s:'¥',l:'JPY (¥)'}};
+function curSym(c){return (CUR_MAP[c||'INR']||{s:(c||'INR')+' '}).s}
+function curOpts(v){return Object.keys(CUR_MAP).map(function(k){return '<option value="'+k+'"'+(k===(v||'INR')?' selected':'')+'>'+CUR_MAP[k].l+'</option>'}).join('')}
+function inr(n,c){var code=c||(cur&&cur.fees&&cur.fees.currency)||'INR';return curSym(code)+(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v){if(v===''||v==null)return null;var x=parseFloat(String(v).replace(/,/g,''));return isNaN(x)?null:x}
+function days(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+function fdmy(d){if(!d)return '';var s=String(d).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);var dt=new Date(d);if(isNaN(+dt))return String(d);var day=('0'+dt.getUTCDate()).slice(-2),mo=('0'+(dt.getUTCMonth()+1)).slice(-2),yr=dt.getUTCFullYear();return day+'/'+mo+'/'+yr;}
+function fd(d){return fdmy(d)}
+function _old_fd(d){return d?new Date(d.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):''}
+function fds(d){return fdmy(d)}
+function ftime(dt){if(!dt||dt.length<16)return '';return dt.slice(11,16)+' hrs'}
+function stamp(){var d=new Date(istNow()),h=('0'+d.getUTCHours()).slice(-2),m=('0'+d.getUTCMinutes()).slice(-2);return fdmy(TODAY)+', '+h+':'+m+' hrs'}
+function staff(id){return STAFF.filter(function(s){return s.id===id})[0]}
+function sname(id){var s=staff(id);return s?s.n:''}
+function canInv(){var c=HMB.ctx();return HMB.inShell?c.invEdit===true:true} /* only the accounts team creates invoices */
+function meId(){var c=HMB.ctx();return c.me?c.me.id:''}
+function meName(){var c=HMB.ctx();return c.me?c.me.n:'Elena'}
+var tt;function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},3200)}
+function member(n){n=(n||'').trim().toLowerCase();return MEMBERS.filter(function(m){return (m.name||'').trim().toLowerCase()===n})[0]}
+function log(a,t){a.log=a.log||[];a.log.push({at:stamp(),by:meName(),text:t})}
+function keepFocus(fn){var a=document.activeElement,id=a&&a.id,st=a&&a.selectionStart,en=a&&a.selectionEnd;fn();if(id){var n=$(id);if(n&&n!==a){n.focus();try{if(st!=null)n.setSelectionRange(st,en)}catch(e){}}}}
+function people(a){return (a.applicants||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function docList(a){return (a.list||checklistFor(a.country)).concat(a.extra||[])}
+function docsDone(a){var L=docList(a);return L.filter(function(d){return (a.got||{})[d]}).length}
+function stageIdx(a){return STAGES.map(function(s){return s[0]}).indexOf(a.stage)}
+function urgent(a){return a.stage!=='done'&&a.stage!=='cancelled'&&a.decision!=='approved'&&a.travel&&days(TODAY,a.travel)<=14&&days(TODAY,a.travel)>=0}
+function apptSoon(a){return a.stage==='appt'&&a.appt&&days(TODAY,a.appt.slice(0,10))>=0&&days(TODAY,a.appt.slice(0,10))<=7}
+
+/* ---------- List ---------- */
+var cur=null,q='',fWho='',showClosed=false;
+function render(){keepFocus(function(){if(cur)drawEditor();else drawBoard()})}
+function drawBoard(){
+  var L=APPS.filter(function(a){if(fWho&&a.by!==fWho)return false;if(q){var h=[a.client,a.country,a.applicants,a.ref].join(' ').toLowerCase();if(h.indexOf(q.toLowerCase())<0)return false}return true});
+  var act=APPS.filter(function(a){return a.stage!=='done'&&a.stage!=='cancelled'});
+  function t(c,l,v,s){return '<div class="tile" style="--c:'+c+'"><small>'+l+'</small><b class="num">'+v+'</b><span>'+s+'</span></div>'}
+  var wait=act.filter(function(a){return a.stage==='submitted'}),oldest=wait.reduce(function(m,a){return Math.max(m,a.submitted?days(a.submitted,TODAY):0)},0),
+      m=TODAY.slice(0,7),appr=APPS.filter(function(a){return a.decision==='approved'&&(a.decisionOn||'').slice(0,7)===m}).length;
+  var h='<div class="head"><div><h2>Visas</h2><p>Every application from document collection to passport return, with each country’s checklist.</p></div><div class="right"><button type="button" class="btn b-acc" data-new><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New application</button></div></div>'+
+   '<div class="tiles">'+t('#105493','In progress',act.length,'Open applications')+t('#5B3FA8','Appointments this week',act.filter(apptSoon).length,'Next 7 days')+t('#9A5B00','Waiting for decision',wait.length,wait.length?'Oldest '+oldest+' days':'Nothing submitted')+
+   t('#B42318','Travelling soon',act.filter(urgent).length,'Within 14 days, no visa yet')+t('#1B7F4B','Approved this month',appr,new Date(TODAY+'T00:00:00Z').toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'}))+'</div>'+
+   '<div class="bar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="'+esc(q)+'" placeholder="Client, applicant, country or reference" aria-label="Search applications"></label>'+
+   '<select id="fwho" aria-label="Staff member"><option value="">Everyone</option>'+STAFF.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===fWho?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'+
+   '<label class="check" style="font-size:13px"><input type="checkbox" id="closed"'+(showClosed?' checked':'')+'> Show finished</label></div>';
+  if(!APPS.length){$('main').innerHTML=h+'<div class="card"><div class="empty"><b>No visa applications yet</b>Start one when a client needs a visa. You’ll get the document checklist for that country straight away.<br><br><button type="button" class="btn b-acc" data-new>New application</button></div></div>';return}
+  h+='<div class="board">'+STAGES.map(function(st){var col=L.filter(function(a){return a.stage===st[0]&&(st[0]!=='done'||showClosed)}).sort(function(a,b){return (a.travel||'9999')<(b.travel||'9999')?-1:1});
+    return '<section class="colm"><h3>'+st[1]+'<span class="chip">'+L.filter(function(a){return a.stage===st[0]}).length+'</span></h3>'+(st[0]==='done'&&!showClosed?'<div class="empty-col">Tick “Show finished” to see these.</div>':'')+
+     col.map(card).join('')+(col.length||st[0]==='done'?'':'<div class="empty-col">None</div>')+'</section>'}).join('')+'</div>';
+  if(showClosed){var cn=L.filter(function(a){return a.stage==='cancelled'});if(cn.length)h+='<p class="note">Cancelled: '+cn.map(function(a){return '<button type="button" class="btn b-link" data-open="'+esc(a.id)+'">'+esc(a.client+' · '+a.country)+'</button>'}).join(' ')+'</p>'}
+  $('main').innerHTML=h;
+}
+function card(a){
+  var n=people(a).length,L=docList(a),d=docsDone(a),chips=[];
+  if(a.stage==='appt'&&a.appt)chips.push('<span class="chip '+(apptSoon(a)?'c-warn':'')+'">'+(a.centre?esc(a.centre.split(' ')[0])+' ':'')+fds(a.appt)+(ftime(a.appt)?' '+ftime(a.appt):'')+'</span>');
+  if(a.stage==='submitted'&&a.submitted)chips.push('<span class="chip">Submitted '+days(a.submitted,TODAY)+'d ago</span>');
+  if(a.decision==='approved')chips.push('<span class="chip c-ok">Approved</span>');if(a.decision==='refused')chips.push('<span class="chip c-bad">Refused</span>');
+  if(a.travel)chips.push('<span class="chip '+(urgent(a)?'c-bad':'')+'">Travels '+fds(a.travel)+'</span>');
+  return '<button type="button" class="vc'+(urgent(a)?' urgent':'')+'" data-open="'+esc(a.id)+'"><b>'+esc(a.client||'No client')+'</b><small>'+esc(a.country||'Country not set')+' · '+esc(a.vtype||'')+' · '+n+' applicant'+(n===1?'':'s')+'</small><small>'+esc(sname(a.by))+'</small><div class="chips">'+chips.join('')+'</div>'+
+   (a.stage==='docs'?'<span class="pbar" title="'+d+' of '+L.length+' documents"><i style="width:'+(L.length?Math.round(d/L.length*100):0)+'%"></i></span><small>'+d+' of '+L.length+' documents</small>':'')+'</button>';
+}
+
+/* ---------- Editor ---------- */
+function newApp(){var me=meId();return {id:rid('v'),client:'',country:'',vtype:'Tourist',travel:'',applicants:'',by:staff(me)?me:'',stage:'docs',centre:'',appt:'',ref:'',submitted:'',expected:'',decision:'',decisionOn:'',got:{},extra:[],fees:{visa:'',centre:'',service:''},notes:'',log:[],created:TODAY}}
+function saved(a){return APPS.indexOf(a)>-1}
+function touch(a){a.updated=TODAY+' '+new Date(istNow()).toISOString().slice(11,19);if(!saved(a)&&(a.client.trim()||a.country)){log(a,'Application started');APPS.push(a)}}
+function sel(id,k,lab,list,v,ph){return '<div class="f"><label for="'+id+'">'+lab+'</label><select id="'+id+'" data-a="'+k+'">'+(ph?'<option value="">'+ph+'</option>':'')+list.map(function(x){var val=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return '<option value="'+esc(val)+'"'+(val===v?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></div>'}
+function inp(id,k,lab,v,type,ph,cls){return '<div class="f'+(cls?' '+cls:'')+'"><label for="'+id+'">'+lab+'</label><input id="'+id+'" data-a="'+k+'"'+(type?' type="'+type+'"':'')+' value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'"></div>'}
+function drawEditor(){
+  var a=cur,si=stageIdx(a),L=docList(a),d=docsDone(a),n=people(a).length,F=a.fees||{};
+  var h='<button type="button" class="back" data-back>← All applications</button><div class="eh" id="ehw">'+ehHTML(a)+'</div>';
+  h+='<div class="steps" role="group" aria-label="Stage">'+STAGES.map(function(s,i){return '<button type="button" data-stage="'+s[0]+'" class="'+(i<si?'done':i===si?'on':'')+'"'+(i===si?' aria-current="step"':'')+'><i>'+(i<si?'✓':i+1)+'</i>'+s[1]+'</button>'}).join('')+'</div>';
+  h+='<section class="sec"><div class="sec-h"><h3>Application</h3></div><div class="fg">'+
+   '<div class="f w2"><label for="v-client">Client</label><input id="v-client" data-a="client" list="mlist" autocomplete="off" value="'+esc(a.client)+'" placeholder="Type a name"><datalist id="mlist">'+MEMBERS.map(function(m){return '<option value="'+esc(m.name)+'"></option>'}).join('')+'</datalist></div>'+
+   sel('v-country','country','Country',Object.keys(COUNTRY).filter(function(c){return c!=='Other'}).sort().concat(['Other']),a.country,'Choose country')+sel('v-type','vtype','Visa type',TYPES,a.vtype)+
+   inp('v-travel','travel','Travel date',a.travel,'date')+sel('v-by','by','Handled by',STAFF.map(function(s){return [s.id,s.n]}),a.by,'Choose staff member')+
+   '<div class="f w3"><label for="v-app">Applicants (one name per line, as on passport)</label><textarea id="v-app" data-a="applicants" placeholder="RAKESH MEHTA&#10;PRIYA MEHTA">'+esc(a.applicants)+'</textarea><small>'+n+' applicant'+(n===1?'':'s')+'</small></div>'+
+   '<div class="f w3"><label for="v-notes">Notes</label><textarea id="v-notes" data-a="notes" placeholder="e.g. Refused UK visa in 2019, explain in cover letter">'+esc(a.notes)+'</textarea></div>'+
+  '</div></section>';
+  /* Documents */
+  h+='<section class="sec"><div class="sec-h"><h3>Documents</h3><div class="right"><button type="button" class="btn b-pri b-sm" id="v-copy">Copy pending list for WhatsApp</button></div></div>'+
+   (PDFS[a.country]?'<div class="pdfbar"><span class="pdfic">PDF</span><div><b>Aura Voyages checklist · '+esc(a.country)+'</b><small>Send this to the client so they know exactly what to arrange.</small></div><div class="right"><button type="button" class="btn b-sec b-sm" id="pdf-view">View</button><button type="button" class="btn b-sec b-sm" id="pdf-dl">Download</button><button type="button" class="btn b-ok b-sm" id="pdf-share">Send on WhatsApp</button></div></div>':(a.country&&a.country!==PASSPORT?'<p class="note" style="margin:0 0 10px">No Aura Voyages checklist PDF for '+esc(a.country)+' yet.</p>':''))+
+   (a.country?'<div class="prog"><span class="pbar"><i style="width:'+(L.length?Math.round(d/L.length*100):0)+'%"></i></span><b>'+d+' of '+L.length+'</b> received</div><ul class="cl">'+L.map(function(doc,i){var got=!!(a.got||{})[doc],ex=(a.extra||[]).indexOf(doc)>-1;return '<li class="'+(got?'got':'')+'"><input type="checkbox" id="dc'+i+'" data-doc="'+esc(doc)+'"'+(got?' checked':'')+'><label for="dc'+i+'">'+esc(doc)+'</label>'+(ex?'<button type="button" class="x" data-dx="'+esc(doc)+'" aria-label="Remove '+esc(doc)+'">Remove</button>':'')+'</li>'}).join('')+'</ul>'+
+    '<form class="addrow" id="v-addoc"><input id="v-doc" placeholder="Add another document" aria-label="Add another document" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px"><button type="submit" class="btn b-sec b-sm">Add</button></form>'+
+    '<p class="note">This list is a starting point. Always check the embassy or VFS website for the latest requirements before submitting.</p>':'<p class="note" style="margin:0">Choose the country to see its document checklist.</p>')+'</section>';
+  /* Appointment and submission */
+  h+='<section class="sec"><div class="sec-h"><h3>Appointment &amp; submission</h3></div><div class="fg">'+
+   sel('v-centre','centre','Where',CENTRES,a.centre,'Choose')+inp('v-appt','appt','Appointment date and time',a.appt,'datetime-local','','w2')+inp('v-ref','ref','Reference number',a.ref,'','e.g. GWF012345678')+
+   inp('v-sub','submitted','Submitted on',a.submitted,'date')+inp('v-exp','expected','Decision expected by',a.expected,'date')+
+  '</div></section>';
+  /* Decision */
+  h+='<section class="sec"><div class="sec-h"><h3>Decision</h3></div><div class="dec"><button type="button" data-dec="approved" class="'+(a.decision==='approved'?'ok':'')+'">Approved</button><button type="button" data-dec="refused" class="'+(a.decision==='refused'?'bad':'')+'">Refused</button>'+(a.decision?'<button type="button" data-dec="">Clear</button>':'')+'</div>'+
+   (a.decision?'<div class="fg" style="margin-top:12px">'+inp('v-don','decisionOn','Decision date',a.decisionOn,'date')+'<div class="f w2" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="v-back" data-a="passportBack"'+(a.passportBack?' checked':'')+'> Passports returned to the client</label></div></div>':'')+'</section>';
+  /* Fees */
+  var fc=feeCalc(a),cost=r2((num(F.visa)||0)+(num(F.centre)||0)),total=r2(cost+(num(F.service)||0));
+  h+='<section class="sec"><div class="sec-h"><h3>Fees</h3><div class="right">'+(total>0&&canInv()?'<button type="button" class="btn b-pri b-sm" id="v-inv">'+(a.invoiced?'Invoice again':'Create invoice')+'</button>':'')+'</div></div>'+
+    '<div class="feeg" style="margin-bottom:12px"><div class="f w2" style="grid-column:span 2"><label for="f-kind">Aura Voyages fee type (per person)</label><select id="f-kind" data-fx="kind">'+Object.keys(HM_RATES.visa).map(function(k){return '<option value="'+k+'"'+(k===hmKind(a)?' selected':'')+'>'+esc(({evisa:'E-Visa',doc:'Visa with documentation',passport:'Passport application / renewal'})[k])+' · ₹'+mf(HM_RATES.visa[k].v)+'</option>'}).join('')+'</select></div></div>'+
+    (fc?'<div class="feeg" style="margin-bottom:12px">'+
+     (fc.P.child!=null?'<div class="f"><label for="f-ad">Adults</label><input id="f-ad" data-fx="adults" type="number" min="0" value="'+(F.adults==null?people(a).length||1:F.adults)+'"></div><div class="f"><label for="f-kid">Children 6–12</label><input id="f-kid" data-fx="kids" type="number" min="0" value="'+(+F.kids||0)+'"></div><div class="f"><label for="f-inf">Under 6 (free)</label><input id="f-inf" data-fx="infants" type="number" min="0" value="'+(+F.infants||0)+'"></div>':'')+
+     (fc.P.courier?'<div class="f" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="f-courier" data-fx="courier"'+(F.courier?' checked':'')+'> Courier (₹'+mf(fc.P.courier)+' per applicant)</label></div>':'')+(fc.P.multi?'<div class="f"><label for="f-entry">Entry</label><select id="f-entry" data-fx="entry"><option value="single">Single entry</option><option value="multiple"'+(F.entry==='multiple'?' selected':'')+'>Multiple entry</option></select></div>':'')+
+     (fc.P.cur!=='INR'?'<div class="f"><label for="f-rate">Exchange rate (₹ per '+fc.P.cur+')</label><input id="f-rate" data-fx="rate" inputmode="decimal" value="'+esc(F.rate==null?'':F.rate)+'" placeholder="Today’s rate"></div>':'')+
+     '</div><p class="note" id="f-calc" style="margin:-4px 0 12px">Price list: '+esc(fc.text)+(fc.inr==null?' · <b>enter today’s exchange rate</b>':'')+(fc.P.range?' · range '+esc(fc.P.range)+', check the exact fee':'')+(fc.P.noHM?' · Aura Voyages fee not set for this country':' · Aura Voyages fee ₹'+mf(hmRate(a))+' × '+fc.pax)+((F.auto===false||F.svcAuto===false||F.cenAuto===false)?' · <button type="button" class="btn b-link" id="f-reset">Use price list again</button>':'')+'</p>':'')+'<div class="feeg">'+
+   '<div class="f"><label for="f-currency">Currency</label><select id="f-currency" data-fx="currency">'+curOpts(F.currency||'INR')+'</select></div>'+
+   '<div class="f"><label for="f-visa">Visa fee (embassy or VFS), all applicants ('+curSym(F.currency||'INR').trim()+')</label><input id="f-visa" data-fee="visa" inputmode="decimal" value="'+esc(F.visa)+'"></div>'+
+   '<div class="f"><label for="f-centre">Centre or courier fee ('+curSym(F.currency||'INR').trim()+')</label><input id="f-centre" data-fee="centre" inputmode="decimal" value="'+esc(F.centre)+'"></div>'+
+   '<div class="f"><label for="f-svc">Aura Voyages fee ('+curSym(F.currency||'INR').trim()+')</label><input id="f-svc" data-fee="service" inputmode="decimal" value="'+esc(F.service)+'"></div>'+
+   '<div class="f"><label>Client pays</label><div style="font-size:18px;font-weight:700;color:var(--navy);padding:6px 0" id="f-total">'+inr(total,F.currency)+'</div></div></div>'+
+   '<p class="note">Visa and centre fees are costs at actuals. GST applies to the Aura Voyages fee only, and the invoice works it out.</p></section>';
+  h+='<section class="sec"><div class="sec-h"><h3>Activity</h3></div><ul class="log">'+((a.log||[]).slice().reverse().slice(0,20).map(function(l){return '<li>'+esc(l.at)+' · <b>'+esc(l.by)+'</b> · '+esc(l.text)+'</li>'}).join('')||'<li>Nothing yet.</li>')+'</ul></section>';
+  $('main').innerHTML=h;
+}
+function ehHTML(a){return '<h2>'+esc(a.client||'New visa application')+(a.country?' · '+esc(a.country):'')+'</h2><span class="chip s-'+(a.stage==='done'?'booked':a.stage==='cancelled'?'lost':'comparing')+'">'+SL[a.stage]+'</span>'+(urgent(a)?'<span class="chip c-bad">Travels in '+days(TODAY,a.travel)+' days</span>':'')+
+  '<div class="right">'+(a.stage==='cancelled'?'<button type="button" class="btn b-sec b-sm" data-cancel="0">Reopen</button>':'<button type="button" class="btn b-sec b-sm" data-cancel="1">Cancel application</button>')+'</div>'}
+function pendingText(a){var L=docList(a).filter(function(d){return !(a.got||{})[d]});return 'Hi '+(a.client||'')+', for your '+(a.country||'')+' '+(a.vtype||'').toLowerCase()+' visa we still need:\n'+L.map(function(d){return '• '+d}).join('\n')+'\n\nPlease send these at the earliest. Thank you!\nAura Voyages'}
+function copyText(t){
+  function done(){toast('Copied. Paste it into WhatsApp.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
+  function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){toast('Select the text to copy it.')}x.remove()}
+}
+
+/* ---------- Events ---------- */
+var AUTO={appt:'appt',submitted:'submitted'};
+$('main').addEventListener('click',function(e){
+  var b,t=e.target;
+  if(t.closest('[data-new]')){cur=newApp();render();$('v-client').focus();return}
+  if(b=t.closest('[data-open]')){cur=APPS.filter(function(x){return x.id===b.dataset.open})[0];render();window.scrollTo(0,0);return}
+  if(!cur)return;var a=cur;
+  if(t.closest('[data-back]')){cur=null;render();return}
+  if(b=t.closest('[data-stage]')){a.stage=b.dataset.stage;if(a.stage==='submitted'&&!a.submitted)a.submitted=TODAY;if(a.stage==='done')a.passportBack=true;log(a,'Moved to '+SL[a.stage]);touch(a);render();return}
+  if(b=t.closest('[data-cancel]')){a.stage=b.dataset.cancel==='1'?'cancelled':'docs';log(a,b.dataset.cancel==='1'?'Cancelled':'Reopened');touch(a);render();return}
+  if(b=t.closest('[data-dec]')){a.decision=b.dataset.dec;a.decisionOn=a.decision?(a.decisionOn||TODAY):'';if(a.decision&&stageIdx(a)<3)a.stage='decision';log(a,a.decision?'Visa '+a.decision:'Decision cleared');touch(a);render();toast(a.decision==='approved'?'Marked approved. Return the passports and tick it off.':a.decision==='refused'?'Marked refused.':'Cleared.');return}
+  if(b=t.closest('[data-dx]')){a.extra=(a.extra||[]).filter(function(x){return x!==b.dataset.dx});touch(a);render();return}
+  if(t.id==='f-reset'){a.fees.auto=true;a.fees.svcAuto=true;a.fees.cenAuto=true;autoFees(a);touch(a);render();toast('Fees reset to the price list.');return}
+  if(t.id==='pdf-view'){window.open(pdfUrl(a.country),'_blank','noopener');return}
+  if(t.id==='pdf-dl'){t.disabled=true;getPdf(a.country).then(function(b){if(HMB.inShell)HMB.post({t:'download',filename:pdfName(a.country),data:b});else{var l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=pdfName(a.country);l.click()}log(a,'Checklist PDF downloaded');touch(a)}).catch(function(){window.open(pdfUrl(a.country),'_blank','noopener')}).then(function(){t.disabled=false});return}
+  if(t.id==='pdf-share'){var c0=a.country,msg='Hello'+(a.client?' '+a.client.split(' ')[0]:'')+', please find the Aura Voyages visa checklist for '+c0+' attached. Kindly arrange the documents in the order mentioned. – Aura Voyages';
+    getPdf(c0).then(function(b){var file=new File([b],pdfName(c0),{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],text:msg}).then(function(){log(a,'Checklist PDF shared');touch(a)});
+      throw 'noshare'}).catch(function(e){if(e&&e.name==='AbortError')return;
+      var m=member(a.client),ph=m&&m.phone?String(m.phone).replace(/\D/g,''):'';if(ph.length===10)ph='91'+ph;
+      getPdf(c0).then(function(b){if(HMB.inShell)HMB.post({t:'download',filename:pdfName(c0),data:b})}).catch(function(){});
+      window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank','noopener');toast('Checklist downloaded. Attach it in the WhatsApp chat that just opened.');log(a,'Checklist sent on WhatsApp');touch(a)});return}
+  if(t.id==='v-copy'){if(!a.country){toast('Choose the country first.');return}copyText(pendingText(a));return}
+  if(t.id==='v-inv'){var F=a.fees||{},n=people(a).length;a.invoiced=true;touch(a);HMB.flush();
+    HMB.post({t:'goto',page:'invoices',extra:{view:'new',prefill:{client:a.client,lines:[{type:'Visas',desc:a.country+' '+(a.vtype||'').toLowerCase()+' visa, '+n+' applicant'+(n===1?'':'s'),cost:r2((num(F.visa)||0)+(num(F.centre)||0)),charge:num(F.service)||0}]}}});
+    if(!HMB.inShell)toast('Open Invoices to finish this invoice.');return}
+});
+$('main').addEventListener('input',function(e){
+  var t=e.target,k;
+  if(t.id==='q'){q=t.value;render();return}
+  if(!cur)return;var a=cur;
+  if((k=t.dataset.a)&&t.tagName!=='SELECT'&&t.type!=='checkbox'){a[k]=t.value;touch(a);if(k==='client'){var h=document.querySelector('.eh h2');if(h)h.textContent=(a.client||'New visa application')+(a.country?' · '+a.country:'')}if(k==='applicants'){var sm=t.parentNode.querySelector('small'),n=people(a).length;if(sm)sm.textContent=n+' applicant'+(n===1?'':'s')}return}
+  if((k=t.dataset.fx)&&t.type!=='checkbox'&&t.tagName!=='SELECT'){a.fees=a.fees||{};a.fees[k]=k==='rate'?num(t.value):(+t.value||0);if(k==='rate'&&num(t.value)&&FEES[a.country])lsSet('hm-fx-'+FEES[a.country].cur,t.value);autoFees(a);touch(a);$('f-visa').value=a.fees.visa==null?'':a.fees.visa;$('f-svc').value=a.fees.service==null?'':a.fees.service;$('f-centre').value=a.fees.centre==null?'':a.fees.centre;var fc=feeCalc(a),F2=a.fees;$('f-calc').innerHTML='Price list: '+esc(fc.text)+(fc.inr==null?' · <b>enter today’s exchange rate</b>':'');$('f-total').textContent=inr(r2((num(F2.visa)||0)+(num(F2.centre)||0)+(num(F2.service)||0)));return}
+  if(k=t.dataset.fee){a.fees=a.fees||{};if(k==='visa')a.fees.auto=false;if(k==='service')a.fees.svcAuto=false;if(k==='centre')a.fees.cenAuto=false;a.fees[k]=num(t.value)==null?'':num(t.value);touch(a);var F=a.fees;$('f-total').textContent=inr(r2((num(F.visa)||0)+(num(F.centre)||0)+(num(F.service)||0)));return}
+});
+$('main').addEventListener('change',function(e){
+  var t=e.target,k;
+  if(t.id==='fwho'){fWho=t.value;render();return}if(t.id==='closed'){showClosed=t.checked;render();return}
+  if(!cur)return;var a=cur;
+  if(t.dataset.fx==='currency'){a.fees=a.fees||{};a.fees.currency=t.value||'INR';touch(a);render();return}
+  if(t.dataset.fx==='kind'){a.fees=a.fees||{};a.fees.kind=t.value;a.fees.svcAuto=true;autoFees(a);log(a,'Aura Voyages fee type: '+t.options[t.selectedIndex].text);touch(a);render();return}
+  if(t.dataset.fx==='entry'){a.fees=a.fees||{};a.fees.entry=t.value;autoFees(a);touch(a);render();return}
+  if(t.dataset.fx==='courier'){a.fees=a.fees||{};a.fees.courier=t.checked;autoFees(a);touch(a);render();return}
+  if(k=t.dataset.doc){a.got=a.got||{};if(t.checked)a.got[k]=TODAY;else delete a.got[k];touch(a);var li=t.closest('li');li.classList.toggle('got',t.checked);var L=docList(a),d=docsDone(a);document.querySelector('.prog').innerHTML='<span class="pbar"><i style="width:'+Math.round(d/L.length*100)+'%"></i></span><b>'+d+' of '+L.length+'</b> received';if(d===L.length&&a.stage==='docs')toast('All documents received. Book the appointment next.');return}
+  if(k=t.dataset.a){
+    if(t.type==='checkbox'){a[k]=t.checked;if(k==='passportBack'&&t.checked&&a.stage!=='done'){a.stage='done';log(a,'Passports returned')}touch(a);render();return}
+    if(t.tagName==='SELECT'){var old=a[k];a[k]=t.value;if(k==='country'&&t.value!==old){a.list=checklistFor(t.value);a.got={};log(a,'Country set to '+t.value);a.fees=a.fees||{};a.fees.auto=true;a.fees.svcAuto=true;a.fees.cenAuto=true;a.fees.centre='';delete a.fees.kind;var P0=FEES[t.value];if(P0&&P0.cur!=='INR'&&a.fees.rate==null){var lr=lsGet('hm-fx-'+P0.cur);if(lr)a.fees.rate=num(lr)}}if(k==='country'||k==='vtype')autoFees(a);touch(a);if(k==='country'||k==='by'||k==='vtype')render();else $('ehw').innerHTML=ehHTML(a);return}
+    if(k==='appt'&&a.appt&&stageIdx(a)<1){a.stage='appt';log(a,'Appointment booked for '+fd(a.appt)+' '+ftime(a.appt));touch(a);render();return}
+    if(k==='submitted'&&a.submitted&&stageIdx(a)<2){a.stage='submitted';log(a,'Submitted on '+fd(a.submitted));touch(a);render();return}
+    if(k==='applicants'){autoFees(a);touch(a);render();return}
+    if(k==='client'||k==='travel'){$('ehw').innerHTML=ehHTML(a);return}
+  }
+});
+$('main').addEventListener('submit',function(e){
+  if(e.target.id!=='v-addoc')return;e.preventDefault();var v=$('v-doc').value.trim();if(!v){$('v-doc').focus();return}
+  if(docList(cur).indexOf(v)>-1){toast('Already on the list.');return}cur.extra=(cur.extra||[]).concat([v]);touch(cur);render();$('v-doc').focus();
+});
+
+/* ---------- Shared data ---------- */
+HMB.reg('staff',{ro:true,get:function(){return STAFF},set:function(a){STAFF=a.filter(function(x){return !x.gone}).sort(function(a,b){return (a.n||'').localeCompare(b.n||'')})},key:function(x){return x.id}});
+HMB.reg('members',{ro:true,get:function(){return MEMBERS},set:function(a){MEMBERS=a},key:function(m){return m.id}});
+HMB.reg('visas',{get:function(){return APPS},set:function(a){APPS=a},key:function(x){return x.id}});
+HMB.ready({
+  data:function(){if(cur&&APPS.some(function(x){return x.id===cur.id}))cur=APPS.filter(function(x){return x.id===cur.id})[0];render()},
+  ctx:function(){render()},
+  nav:function(m){if(m.open){cur=APPS.filter(function(x){return x.id===m.open})[0]||null}if(m.newSheet){cur=newApp()}render()}
+});
+render();
+setInterval(function(){var d=istDate();if(d!==TODAY){TODAY=d;if(!HMB.busy())render()}},300000);
+</script>

@@ -1,0 +1,8 @@
+{
+  "name": "Aura Voyages VIP Concierge",
+  "short_name": "Aura VIP",
+  "start_url": "./index.html?trip=HM-DEMO-2026",
+  "display": "standalone",
+  "background_color": "#00183C",
+  "theme_color": "#00183C"
+}

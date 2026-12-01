@@ -1,0 +1,773 @@
+<title>Aura Voyages Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme:light;
+  --navy:#073763; --navy-light:#105493; --yellow:#F5C542; --sky:#3CADE0;
+  --page:#F4F6F9; --line:#E2E8F0; --line-soft:#EEF2F6; --head:#F8FAFC;
+  --text:#0B2440; --muted:#4A5B6E; --faint:#6B7B8D;
+  --blue-wash:#E6F0F9; --sky-wash:#E8F5FC; --yellow-wash:#FEF6DC;
+  --ok:#1B7F4B; --ok-wash:#E4F4EA; --ok-cell:#D3EFDD; --warn:#9A5B00; --warn-wash:#FFF1D6; --bad:#B42318; --bad-wash:#FDECEA; --purple:#5B3FA8; --purple-wash:#EFEAFB;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--page);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{width:100%;max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;padding-block:11px}
+.top img{height:34px}.top h1{font-size:17px;font-weight:600;color:var(--navy);padding-left:16px;border-left:1px solid var(--line)}
+.in-shell .top{display:none}
+main{padding-block:20px 60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;font-weight:600;font-size:13.5px;padding:9px 15px;white-space:nowrap;background:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.b-pri{background:var(--navy);color:#fff}.b-pri:hover{background:var(--navy-light)}
+.b-acc{background:var(--yellow);color:var(--navy)}
+.b-sec{background:#fff;border-color:var(--line);color:var(--navy)}.b-sec:hover{border-color:#C3D1DE}
+.b-ok{background:var(--ok);color:#fff}
+.b-sm{padding:6px 11px;font-size:12.5px}
+.b-xs{padding:4px 8px;font-size:12px;border-radius:7px}
+.b-link{padding:4px 6px;color:var(--navy-light);font-size:12.5px}
+.b-danger{background:#fff;border-color:#F3C6C1;color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:22px;color:var(--navy);font-weight:700}
+.head p{color:var(--muted);font-size:13px}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;border-left:4px solid var(--c)}
+.tile small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tile b{display:block;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
+.tile span{font-size:11.5px;color:var(--faint)}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;max-width:200px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1 1 240px;min-width:200px;max-width:none}
+.search svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex-shrink:0}
+.search input{border:0;outline:0;padding:8px 0;font-size:13px;width:100%;background:transparent}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--page);color:var(--muted);white-space:nowrap}
+.s-comparing{background:var(--blue-wash);color:var(--navy-light)}.s-quoted{background:var(--purple-wash);color:var(--purple)}.s-booked{background:var(--ok-wash);color:var(--ok)}.s-lost{background:var(--page);color:var(--faint)}
+.c-warn{background:var(--warn-wash);color:var(--warn)}.c-ok{background:var(--ok-wash);color:var(--ok)}.c-bad{background:var(--bad-wash);color:var(--bad)}.c-bf{background:var(--yellow-wash);color:#7A5600}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+/* Lists */
+.tw{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;min-width:880px}
+.list th{background:var(--head);text-align:left;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:11px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px;vertical-align:top}
+.list tr.click{cursor:pointer}.list tr.click:hover td{background:#FBFCFE}
+.list td b{color:var(--navy)}.list td small{display:block;font-size:12px;color:var(--muted)}
+.list .r{text-align:right}
+.list tfoot td{font-weight:700;background:var(--head);border-top:1px solid var(--line)}
+
+/* Editor */
+.back{border:0;background:none;color:var(--navy-light);font-weight:600;font-size:13px;padding:4px 0;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eh h2{font-size:21px;color:var(--navy);font-weight:700}
+.eh .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;min-width:0}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h3{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.sec-h .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.w2{grid-column:span 2}.f.w3{grid-column:span 3}
+.f label{font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%;min-width:0}
+.f small{font-size:11.5px;color:var(--faint)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filt span{font-size:12px;color:var(--muted);font-weight:600}
+.fc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.fc.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.gridw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+.cmp th{background:var(--head);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cmp th small{display:block;font-size:10px;text-transform:none;letter-spacing:0;color:var(--faint);font-weight:500}
+.cmp td{padding:6px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:center;background:#fff}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .sticky{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 0 var(--line)}
+.cmp th.sticky{z-index:2}
+.cmp input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:13px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cmp input.txt{text-align:left}
+.cmp .hc{width:190px;min-width:190px}
+.cmp .hc input+input{margin-top:4px}
+.cmp .pc{width:88px;min-width:88px}
+.cmp .pc input+input{margin-top:4px}
+.cmp .cat{width:112px;min-width:112px}
+.cmp .cat select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 4px;font-size:12px;background:#fff}
+.cmp .cat select+select{margin-top:4px}
+.cmp .net{display:block;font-size:11px;color:var(--faint);margin-top:3px;text-align:right}
+.cmp td.low{background:var(--ok-cell)}
+.cmp td.low input{border-color:#9ED3B2;background:#F3FBF6}
+.cmp td.low .net{color:var(--ok);font-weight:600}
+.cmp .best{width:120px;min-width:120px;text-align:right}
+.cmp .best b{display:block;font-size:14px;color:var(--navy)}
+.cmp .best small{display:block;font-size:11px;color:var(--muted)}
+.cmp .best b.pn{font-size:13px;margin-top:4px}.cmp .best small.via{margin-top:4px;color:var(--navy-light);font-weight:600}
+.cmp tr.cheap td.best b{color:var(--ok)}
+.star{display:inline-block;background:var(--ok);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+.cmp .act{width:96px;min-width:96px}
+.cmp .act label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--navy);justify-content:center}
+.cmp .act input[type=checkbox]{width:16px;height:16px;accent-color:var(--navy)}
+.cmp .act .btn{margin-top:5px;width:100%}
+.cmp .act .rm{display:block;margin:4px auto 0;border:0;background:none;color:var(--faint);font-size:11.5px}
+.cmp tr.dim td{opacity:.35}
+.cmp tr.booked td.sticky{box-shadow:inset 4px 0 0 var(--ok),1px 0 0 var(--line)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 115px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.qcomm{font-variant-numeric:tabular-nums}
+.qline b{display:block;font-size:13.5px}.qline small{display:block;font-size:12px;color:var(--muted)}
+.qline input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;width:100%;text-align:right}
+.qline.qhd{padding:2px 0;border-top:0;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}.qline.qhd span:last-child{text-align:right}
+.qmk{display:flex;align-items:center;gap:4px}.qmk input{text-align:right}.qmk span{font-size:12.5px;color:var(--muted)}
+.qline .cost{text-align:right;font-size:12.5px;color:var(--muted)}
+.qprev{background:var(--page);border-radius:10px;padding:14px}
+.quote{background:#fff;border-radius:10px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(7,55,99,.08);color:var(--text)}
+.quote .qh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:12px}
+.quote .qh img{height:36px}
+.quote .qh div{text-align:right;font-size:12px;color:var(--muted)}
+.quote .qh div b{display:block;font-size:15px;color:var(--navy);letter-spacing:1px}
+.quote h4{font-size:17px;color:var(--navy);margin-bottom:2px}
+.quote .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.qo{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.qo .t{flex:1;min-width:0}
+.qo .t b{display:block;font-size:14.5px;color:var(--navy)}
+.qo .t span{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.qo .t span.chip{display:inline-flex;margin:0 4px 0 0;font-size:11px}
+.qo .p{text-align:right}
+.qo .p b{display:block;font-size:17px;color:var(--navy)}
+.qo .p b.pn{font-size:14px;margin-top:6px}.qo .p small{display:block;font-size:11px;color:var(--faint)}
+.q-coverage{margin-top:16px;border-top:2px solid var(--navy);padding-top:14px;background:#FAFCFF;border-radius:8px;padding:14px 16px;border:1px solid #D6E4F0}
+.q-cov-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--navy)}
+.q-cov-head b{font-size:13.5px;text-transform:uppercase;letter-spacing:.5px}
+.q-cov-head span{font-size:11.5px;color:var(--muted);margin-left:auto}
+.q-cov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 14px;margin-bottom:12px}
+.q-cov-item{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11.5px;line-height:1.45}
+.q-cov-item b{display:block;color:var(--navy);font-size:12px;margin-bottom:2px}
+.q-cov-item p{margin:0;color:var(--muted)}
+.q-cov-claims{background:#EFF5FA;border:1px solid #BDD5EA;border-radius:6px;padding:10px 12px;font-size:11.5px;color:var(--text);margin-top:4px}
+.q-claims-title{font-size:12px;color:var(--navy);margin-bottom:4px}
+.q-claims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 12px;margin-bottom:4px}
+.q-claims-grid span{color:var(--muted);font-weight:600}
+.q-claims-grid a{color:var(--navy);text-decoration:none;font-weight:600}
+.q-claims-wish{font-style:italic;color:var(--navy);font-weight:600;margin-top:4px}
+.quote .qf{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px;line-height:1.55}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qsub{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:10px 0;border-top:1px solid var(--line-soft)}
+.mrow .ma{display:flex;gap:6px;align-items:center;padding-bottom:6px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mrow .mh,.mrow .mr{grid-column:1/-1}}
+.pdfbox{position:fixed;left:-10000px;top:0;width:700px;background:#fff}
+
+.bk{display:flex;flex-direction:column}
+.money{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.money b{color:var(--text)}
+.earn{color:var(--ok);font-weight:700}
+.log{list-style:none}.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.log li b{color:var(--text);font-weight:600}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 60px rgba(7,30,55,.35);margin:auto}
+dialog::backdrop{background:rgba(7,30,55,.5)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh b{font-size:16px;color:var(--navy)}.dh .btn{margin-left:auto}
+.db{padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.db .full{grid-column:1/-1}
+.db .sum{grid-column:1/-1;background:var(--ok-wash);border-radius:8px;padding:10px 12px;font-size:13px}
+.df{display:flex;gap:10px;justify-content:flex-start;padding:12px 120px 12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.check input{width:17px;height:17px;accent-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+
+@media(max-width:1200px){.qwrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.w2,.f.w3{grid-column:1/-1}}
+@media(max-width:560px){.qo{flex-direction:column;gap:6px}.qo .p{text-align:left}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.head .right{margin-left:0;width:100%}.search{max-width:none}.bar select{max-width:none;flex:1}.db{grid-template-columns:minmax(0,1fr)}.qline{grid-template-columns:minmax(0,1fr) 76px 110px}.qline .cost{display:none}.eh .right{margin-left:0}}
+
+.cmp .hc input[type=date]{text-align:left}
+.cmp .hc .two{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px;margin-top:4px}
+.cmp .hc .two input,.cmp .hc .two select{margin-top:0}
+.cmp .hc .two.tm{grid-template-columns:1fr 1fr}.cmp .tml{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10.5px;color:var(--faint);padding:2px 2px 0}
+.cmp .hc select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 4px;font-size:12px;background:#fff}
+
+.tpl-f{display:flex!important;gap:10px!important;justify-content:flex-start!important;text-align:left!important;padding:14px 18px 30px!important}
+.eh{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;flex-wrap:wrap}
+.eh .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.head .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important}
+main.in{padding-bottom:32px}
+</style>
+
+<header class="top"><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+" alt="Aura Voyages"><h1>Insurance</h1></div></header>
+<main class="in" id="main"></main>
+<dialog id="bookdlg" aria-label="Record booking"><form id="bookf" novalidate></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Aura Voyages service charges (from the Members and Non-Members rate cards). Edit here only: every section reads from this. ===== */
+var HM_RATES={
+  /* Flight tickets: per passenger, one way */
+  tickets:{
+    'points|intl':{label:'International Point (Redemption) Tickets',member:{'Business':6000,'Premium Economy':4000,'Economy':2900},non:{'Business':7500,'Premium Economy':5000,'Economy':3750}},
+    'revenue|intl':{label:'International Revenue Tickets',member:{'Business':1750,'Premium Economy':1250,'Economy':1000},non:{'Business':2000,'Premium Economy':1500,'Economy':1250}},
+    'points|dom':{label:'Domestic Point (Redemption) Tickets',member:{'Business':2000,'Economy':1000},non:{'Business':2000,'Economy':1000}},
+    'revenue|dom':{label:'Domestic Revenue Tickets',member:{'Business':350,'Economy':250},non:{'Business':350,'Economy':250}}
+  },
+  /* Changes to a booking: per request */
+  changes:{'Date change':200,'Seat':200,'Meal':200,'Fast Forward':200},
+  /* Travel services */
+  hotelNight:{member:200,non:250},
+  insurancePax:{member:200,non:250},
+  trainOneWay:{member:500,non:500},
+  trainReturn:{member:1000,non:1000},
+  gyg:{member:250,non:250},
+  transfer:{member:250,non:250},
+  /* Visa and passport: per person */
+  visa:{evisa:{label:'E-Visa (incl. all documentation)',v:1000},doc:{label:'US / Schengen / Canada and all other visas requiring documentation',v:3000},passport:{label:'New passport application / renewal (excl. process fees)',v:1500}},
+  /* Membership */
+  plans:{'Family (up to 4)':24999,'Additional family member':5000,'Individual':17999},
+  terms:['Service charges are final and non-negotiable under all circumstances.','In the event of any cancellation, service charges are strictly non-refundable.','Any changes to bookings after confirmation may attract additional service fees.']
+};
+
+/* ===== Aura Voyages staff dashboard: link between this section and the shared database ===== */
+function istNow(){return Date.now()+19800000}            /* IST wall-clock, as UTC-based ms */
+function istDate(){return new Date(istNow()).toISOString().slice(0,10)}
+function hnum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)+1}
+var _nid=0;function newId(){return Date.now()*1000+(Math.floor(Math.random()*900)+(_nid=(_nid+1)%100))}
+function rid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var HMB=(function(){
+  var C={},saved={},PL={},ctx={},inShell=window.parent!==window,pend=null,H={data:function(){},ctx:function(){},nav:function(){}};
+  function sk(s){return String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').replace(/^\.+$/,'_').slice(0,180)||'_'}
+  function stab(v){if(Array.isArray(v))return '['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
+  function snap(c){var o={},d=C[c];d.get().forEach(function(r){if(r)o[sk(d.key(r))]=stab(r)});return o}
+  function post(m,tr){m.hm=1;if(inShell)parent.postMessage(m,'*',tr||[])}
+  function flush(){
+    for(var c in C){var d=C[c];if(!d.loaded||d.ro)continue;if(d.prep)d.get().forEach(function(r){if(r)d.prep(r)});
+      var now=snap(c),old=saved[c]||{},k;
+      PL[c]=PL[c]||{};
+      for(k in now)if(now[k]!==old[k]){post({t:'set',c:c,k:k,v:JSON.parse(now[k])});PL[c][k]={j:now[k],t:Date.now()}}
+      for(k in old)if(!(k in now)){post({t:'del',c:c,k:k});PL[c][k]={j:null,t:Date.now()}}
+      saved[c]=now}
+  }
+  var ft;function soon(ms){clearTimeout(ft);ft=setTimeout(flush,ms||80)}
+  ['click','change','submit'].forEach(function(e){document.addEventListener(e,function(){soon()},true)});
+  document.addEventListener('input',function(){soon(700)},true);
+  function busy(){if(document.querySelector('dialog[open]'))return true;var a=document.activeElement;
+    return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))}
+  function apply(force){
+    if(!pend||(!force&&busy()))return;flush();var p=pend,changed=false;pend=null;
+    for(var c in p){var d=C[c];if(!d)continue;var docs=p[c],pl=PL[c]||{};
+      for(var pk in pl){var e=pl[pk],inc=docs[pk]!==undefined?stab(docs[pk]):null;if(inc===e.j){delete pl[pk];continue}if(Date.now()-e.t<20000){if(e.j===null)delete docs[pk];else docs[pk]=JSON.parse(e.j)}else delete pl[pk]}
+      var keys=Object.keys(docs).sort(),cur=d.loaded?snap(c):null,
+        same=!!cur&&Object.keys(cur).length===keys.length&&keys.every(function(k){return cur[k]===stab(docs[k])});
+      var first=!d.loaded;d.loaded=true;
+      saved[c]={};keys.forEach(function(k){saved[c][k]=stab(docs[k])});
+      if(same&&!first)continue;
+      d.set(keys.map(function(k){return docs[k]}));changed=true}
+    if(changed)H.data();soon();
+  }
+  window.addEventListener('message',function(e){var m=e.data;if(!m||!m.hm||e.source!==parent)return;
+    if(m.t==='data'){pend=pend||{};for(var c in m.data)pend[c]=m.data[c];apply(m.force)}
+    if(m.t==='ctx'){ctx=m.ctx;H.ctx(ctx)}
+    if(m.t==='nav'){H.nav(m)}
+    if(m.t==='flush'){flush()}
+  });
+  setInterval(function(){apply()},1500);
+  document.addEventListener('focusout',function(){setTimeout(function(){apply()},60)});
+  document.addEventListener('close',function(){setTimeout(function(){apply()},60)},true);
+  window.addEventListener('pagehide',flush);
+  return {
+    reg:function(c,d){C[c]=d},
+    ready:function(h){for(var k in h)H[k]=h[k];post({t:'ready',colls:Object.keys(C)})},
+    ctx:function(){return ctx},post:post,flush:flush,soon:soon,inShell:inShell,busy:busy,
+    loaded:function(c){return !!(C[c]&&C[c].loaded)}
+  };
+})();
+if(HMB.inShell)document.documentElement.classList.add('in-shell');
+(function(){var st=document.createElement('style');st.textContent=':root,html{color-scheme:light}:where(input,select,textarea){background-color:#fff;color:#0B2440}';(document.head||document.documentElement).appendChild(st)})();
+
+</script>
+<script>
+/* ---------- Setup: this page serves one department, set by CFG ---------- */
+var CFG={"key": "insurance", "coll": "insurance", "title": "Insurance", "noun": "insurance", "rowNoun": "plan", "doc": "TRAVEL INSURANCE QUOTE", "invType": "Insurance", "intro": "Asego travel insurance: add the plans, send the client a quote, and track every policy.", "emptyHint": "Start one when a client needs travel insurance. Add the Asego plans with their premium and commission.", "cityLabel": "Destination", "itemLabel": "Plan", "head": [{"k": "city", "l": "Destination", "ph": "e.g. Schengen, USA"}, {"k": "from", "l": "Trip starts", "t": "date"}, {"k": "to", "l": "Trip ends", "t": "date"}, {"k": "pax", "l": "Travellers", "t": "number"}, {"k": "extra", "l": "Ages", "ph": "e.g. 45, 42, 12", "w": 2}], "row": [{"ph": "Asego plan, e.g. USD 50,000 · Schengen", "empty": "Plan"}, {"ph": "Plan notes, e.g. covers adventure sports"}], "rowDate": false, "kind": {"opts": [["single", "Single trip"], ["annual", "Annual multi-trip"]], "def": "single"}, "single": true, "sources": [{"k": "asego", "n": "Asego", "c": 1}], "basis": [["total", "Total premium"], ["pp", "Per person"]], "addOn": {"mode": "flat", "value": 250, "rc": "insurancePax", "perPax": true}, "refLabel": "Policy number", "note": "Premiums are as quoted by Asego today and are confirmed when the policy is issued.", "notesPh": "e.g. Parents have pre-existing conditions to declare", "defPax": 2};
+var LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+';
+var TODAY=istDate();
+var STAFF=[],MEMBERS=[],SHEETS=[];
+var SRC=CFG.sources;
+var SN={};SRC.forEach(function(s){SN[s.k]=s.n});SN.other='Other';
+var STATUS={comparing:'Comparing',quoted:'Quote sent',booked:'Booked',lost:'Not going ahead'};
+var KIND={};CFG.kind.opts.forEach(function(o){KIND[o[0]]=o[1]});
+
+/* ---------- Helpers ---------- */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function r2(n){return Math.round(n*100)/100}
+var CUR_MAP={INR:{s:'₹',l:'INR (₹)'},USD:{s:'$',l:'USD ($)'},EUR:{s:'€',l:'EUR (€)'},GBP:{s:'£',l:'GBP (£)'},AED:{s:'AED ',l:'AED'},THB:{s:'฿',l:'THB (฿)'},SGD:{s:'S$',l:'SGD (S$)'},CHF:{s:'CHF ',l:'CHF'},AUD:{s:'A$',l:'AUD (A$)'},CAD:{s:'C$',l:'CAD (C$)'},JPY:{s:'¥',l:'JPY (¥)'}};
+function curSym(c){return (CUR_MAP[c||'INR']||{s:(c||'INR')+' '}).s}
+function curOpts(v){return Object.keys(CUR_MAP).map(function(k){return '<option value="'+k+'"'+(k===(v||'INR')?' selected':'')+'>'+CUR_MAP[k].l+'</option>'}).join('')}
+function inr(n,c){var code=c||(typeof cur!=='undefined'&&cur&&cur.currency)||'INR';return curSym(code)+(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function inr0(n,c){var code=c||(typeof cur!=='undefined'&&cur&&cur.currency)||'INR';return curSym(code)+Math.round(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US')}
+function num(v){if(v===''||v==null)return null;var x=parseFloat(String(v).replace(/,/g,''));return isNaN(x)?null:x}
+function days(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+function fdmy(d){if(!d)return '';var s=String(d).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);var dt=new Date(d);if(isNaN(+dt))return String(d);var day=('0'+dt.getUTCDate()).slice(-2),mo=('0'+(dt.getUTCMonth()+1)).slice(-2),yr=dt.getUTCFullYear();return day+'/'+mo+'/'+yr}
+function fd(d){return fdmy(d)}
+function fds(d){return fdmy(d)}
+function stamp(){var d=new Date(istNow()),h=('0'+d.getUTCHours()).slice(-2),m=('0'+d.getUTCMinutes()).slice(-2);return fds(TODAY)+', '+h+':'+m+' hrs'}
+function staff(id){return STAFF.filter(function(s){return s.id===id})[0]}
+function sname(id){var s=staff(id);return s?s.n:''}
+function meId(){var c=HMB.ctx();return c.me?c.me.id:''}
+function meName(){var c=HMB.ctx();return c.me?c.me.n:'Elena'}
+function canInv(){var c=HMB.ctx();return HMB.inShell?c.invEdit===true:true} /* only the accounts team creates invoices */
+function admin(){var c=HMB.ctx();return HMB.inShell?!!c.admin:true}
+var tt;function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},3200)}
+function member(n){n=(n||'').trim().toLowerCase();return MEMBERS.filter(function(m){return (m.name||'').trim().toLowerCase()===n})[0]}
+function log(s,t){s.log=s.log||[];s.log.push({at:stamp(),by:meName(),text:t})}
+function keepFocus(fn){var a=document.activeElement,id=a&&a.id,st=a&&a.selectionStart,en=a&&a.selectionEnd;fn();if(id){var n=$(id);if(n&&n!==a){n.focus();try{if(st!=null)n.setSelectionRange(st,en)}catch(e){}}}}
+function pax(s){return Math.max(1,+s.pax||1)}
+function tripDays(s){return s.from&&s.to?Math.max(1,days(s.from,s.to)+1):0}
+
+/* ---------- Prices ---------- */
+function newOpt(o){var x={id:rid('o'),name:'',detail:'',date:'',kind:CFG.kind.def,region:'excl',r:{},q:false};for(var k in o)x[k]=o[k];return x}
+function srcNet(o,k){var r=(o.r||{})[k];if(!r)return null;var p=num(r.p);if(p==null)return null;return r2(p-(num(r.c)||0))}
+function best(o){var b=null;SRC.forEach(function(s){var n=srcNet(o,s.k);if(n!=null&&n>0&&(!b||n<b.net))b={k:s.k,net:n}});return b}
+function mult(s){return !CFG.noPP&&s.basis==='pp'?pax(s):1}
+function showPP(s){return !CFG.noPP&&pax(s)>1}
+function totalCost(s,o){var b=best(o);return b?r2(b.net*mult(s)):null}
+function perPerson(s,total){return total==null?null:r2(total/pax(s))}
+var HASTO=CFG.head.some(function(h){return h.k==='to'});
+function rcAddOn(s){var A=CFG.addOn,r=A.rc&&HM_RATES[A.rc];if(!r)return A.value;var m=member(s.client),v=m&&m.plan?r.member:r.non;return A.perPax?v*pax(s):v}
+function addOn(s){var q=s.quote||{};return {mode:q.mode||CFG.addOn.mode,v:q.v==null?rcAddOn(s):+q.v}}
+function grossCost(s,o){var r=(o.r||{})[SRC[0].k]||{},p=num(r.p);return p==null?null:r2(p*mult(s))}
+function baseCost(s,o){return CFG.single?grossCost(s,o):totalCost(s,o)}
+function qcommHTML(s,o){
+  var p=sellOf(s,o),c=baseCost(s,o);
+  if(p==null||c==null)return '<span class="faint">—</span>';
+  var diff=r2(p-c);
+  return (diff>=0?'+':'')+inr(diff);
+}
+function sellOf(s,o){var q=s.quote||{},ov=(q.sell||{})[o.id];if(ov!=null&&ov!=='')return r2(+ov);var c=baseCost(s,o);if(c==null)return null;var a=addOn(s);return a.mode==='pct'?r2(c*(1+a.v/100)):r2(c+a.v)}
+function staffOpts(v){return '<option value="">Choose staff member</option>'+STAFF.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===v?' selected':'')+'>'+esc(x.full||x.n)+'</option>'}).join('')}
+function ourC(b){return CFG.commSplit&&b.ours!=null&&b.ours!==''?+b.ours:+b.comm||0}
+function earned(b){return r2((+b.sold||0)-(+b.purchase||0))}
+function bsig(b){return JSON.stringify([+b.purchase||0,+b.sold||0,b.conf||'',b.on||''])}
+function allBookings(){var L=[];SHEETS.forEach(function(s){(s.bookings||[]).forEach(function(b){var o=(s.options||[]).filter(function(x){return x.id===b.opt})[0]||{};L.push({s:s,b:b,o:o})})});return L}
+function puDo(o){var pu=o.pu,dr=o.dr;if(pu==null&&dr==null&&o.name){var p=String(o.name).split(/\s*(?:→|->|–| to )\s*/);pu=p[0]||'';dr=p.slice(1).join(' → ')}
+  return '<input class="txt" id="pu-'+o.id+'" data-o="pu" value="'+esc(pu||'')+'" placeholder="Pickup location, e.g. DXB Airport T3" aria-label="Pickup location"><input class="txt" id="dr-'+o.id+'" data-o="dr" value="'+esc(dr||'')+'" placeholder="Drop location, e.g. Atlantis The Palm" aria-label="Drop location">'}
+function optTitle(o){return o.name||CFG.row[0].empty}
+function ft12(t){if(!t)return '';var p=String(t).trim().split(':'),h=('0'+(parseInt(p[0],10)||0)).slice(-2),m=('0'+(parseInt(p[1],10)||0)).slice(-2);return h+':'+m+' hrs'}
+function timesTxt(o){return [o.time?'Starts '+ft12(o.time):'',o.pick?'Pickup '+ft12(o.pick):'',o.drop?'Drop-off '+ft12(o.drop):''].filter(Boolean).join(' · ')}
+function optSub(o){return [o.detail,KIND[o.kind],o.date?fds(o.date):'',timesTxt(o)].filter(Boolean).join(' · ')}
+
+/* ---------- Views ---------- */
+var view='sheets',cur=null,fKind='',q='',fStatus='open',fWho='',bMonth='',bWho='',bComm='';
+function render(){keepFocus(function(){if(cur)drawEditor();else if(view==='book')drawRegister();else drawSheets()})}
+function tiles(){
+  var open=SHEETS.filter(function(s){return s.status==='comparing'}).length,qd=SHEETS.filter(function(s){return s.status==='quoted'}).length,m=TODAY.slice(0,7),
+      B=allBookings(),bm=B.filter(function(x){return (x.b.on||'').slice(0,7)===m}),pend=B.filter(function(x){return ourC(x.b)>0&&!x.b.commRecd});
+  function t(c,l,v,s){return '<div class="tile" style="--c:'+c+'"><small>'+l+'</small><b class="num">'+v+'</b><span>'+s+'</span></div>'}
+  return '<div class="tiles">'+t('#105493','Comparing',open,'Quotes being prepared')+t('#5B3FA8','Quotes sent',qd,'Waiting on the client')+
+   t('#1B7F4B','Booked this month',bm.length,admin()?inr0(bm.reduce(function(a,x){return a+(+x.b.sold||0)},0))+' sold':'Bookings made')+(admin()?
+   t('#3CADE0','Earned this month',inr0(bm.reduce(function(a,x){return a+earned(x.b)},0)),'Service charge plus commission')+
+   t('#9A5B00',CFG.commSplit?'Your commission to collect':'Commission to collect',inr0(pend.reduce(function(a,x){return a+ourC(x.b)},0)),pend.length+' booking'+(pend.length===1?'':'s')):'')+'</div>';
+}
+function header(){return '<div class="head"><div><h2>'+esc(CFG.title)+'</h2><p>'+esc(CFG.intro)+'</p></div><div class="right"><div class="seg" role="tablist"><button type="button" data-view="sheets" class="'+(view==='sheets'?'on':'')+'">Quotes</button><button type="button" data-view="book" class="'+(view==='book'?'on':'')+'">Bookings</button></div><button type="button" class="btn b-acc" data-new><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New '+esc(CFG.noun)+' quote</button></div></div>'}
+function whoSel(id,v){return '<select id="'+id+'" aria-label="Staff member"><option value="">Everyone</option>'+STAFF.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===v?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'}
+function drawSheets(){
+  var L=SHEETS.filter(function(s){
+    if(fStatus==='open'&&(s.status==='booked'||s.status==='lost'))return false;if(fStatus&&fStatus!=='open'&&s.status!==fStatus)return false;
+    if(fWho&&s.by!==fWho)return false;
+    if(q){var h=[s.client,s.city].concat((s.options||[]).map(function(o){return o.name})).join(' ').toLowerCase();if(h.indexOf(q.toLowerCase())<0)return false}
+    return true}).sort(function(a,b){return (b.updated||b.created||'')<(a.updated||a.created||'')?-1:1});
+  $('main').innerHTML=header()+tiles()+
+   '<div class="bar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="'+esc(q)+'" placeholder="Client, destination or '+esc(CFG.noun)+'" aria-label="Search"></label>'+
+   '<select id="fstatus" aria-label="Status"><option value="open"'+(fStatus==='open'?' selected':'')+'>Open (comparing or quoted)</option><option value=""'+(fStatus===''?' selected':'')+'>All</option>'+Object.keys(STATUS).map(function(k){return '<option value="'+k+'"'+(fStatus===k?' selected':'')+'>'+STATUS[k]+'</option>'}).join('')+'</select>'+whoSel('fwho',fWho)+'</div>'+
+   '<div class="card">'+(SHEETS.length?'<div class="tw"><table class="list"><thead><tr><th>Client</th><th>'+esc(CFG.cityLabel)+'</th><th>'+(CFG.single?'Plans':'Options compared')+'</th><th class="r">'+(CFG.single?'Net cost':'Lowest cost')+'</th><th>Status</th><th>By</th><th style="text-align:right">Action</th></tr></thead><tbody>'+
+    (L.map(function(s){var opts=s.options||[],bs=opts.map(function(o){return totalCost(s,o)}).filter(function(x){return x!=null}),lo=bs.length?Math.min.apply(null,bs):null,ns=[];opts.forEach(function(o){if(o.name&&ns.indexOf(o.name)<0)ns.push(o.name)});
+      return '<tr class="click" data-open="'+esc(s.id)+'"><td><b>'+esc(s.client||'No client yet')+'</b><small>'+(member(s.client)?'Member':'Non-member')+'</small></td><td>'+esc(s.city||'—')+'<small>'+(s.from?fds(s.from)+(HASTO&&s.to&&s.to!==s.from?' – '+fds(s.to):''):'Date not set')+' · '+pax(s)+' '+(pax(s)===1?'traveller':'travellers')+'</small></td>'+
+       '<td>'+esc(ns.slice(0,2).join(', ')||'—')+(ns.length>2?' +'+(ns.length-2):'')+'<small>'+opts.length+' option'+(opts.length===1?'':'s')+'</small></td><td class="r num">'+(lo!=null?inr0(lo):'—')+'</td><td><span class="chip s-'+s.status+'">'+STATUS[s.status]+'</span></td><td>'+esc(sname(s.by))+'</td><td style="text-align:right;white-space:nowrap"><button type="button" class="btn b-icon b-danger b-sm del-sheet-btn" data-sdel="'+esc(s.id)+'" title="Delete rate sheet" style="color:var(--bad);padding:4px 8px;border-radius:5px;border:1px solid #FECACA;background:#fff;display:inline-flex;align-items:center;gap:4px" aria-label="Delete rate sheet"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span style="font-weight:600">Delete</span></button></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">Nothing matches.</td></tr>')+'</tbody></table></div>':
+    '<div class="empty"><b>No '+esc(CFG.noun)+' quotes yet</b>'+esc(CFG.emptyHint)+'<br><br><button type="button" class="btn b-acc" data-new>New '+esc(CFG.noun)+' quote</button></div>')+'</div>';
+}
+function drawRegister(){
+  var B=allBookings(),months=[];B.forEach(function(x){var m=(x.b.on||'').slice(0,7);if(m&&months.indexOf(m)<0)months.push(m)});months.sort().reverse();
+  var L=B.filter(function(x){return (!bMonth||(x.b.on||'').slice(0,7)===bMonth)&&(!bWho||x.b.by===bWho)&&(!bComm||(bComm==='pending'?+x.b.comm>0&&!x.b.commRecd:x.b.commRecd))}).sort(function(a,b){return (b.b.on||'')<(a.b.on||'')?-1:1});
+  var A=admin();var T={p:0,s:0,c:0,o:0,e:0};L.forEach(function(x){T.p+=+x.b.purchase||0;T.s+=+x.b.sold||0;T.c+=+x.b.comm||0;T.o+=ourC(x.b);T.e+=earned(x.b)});
+  if(CFG.commSplit)return drawSplitRegister(B,L,T,months,mlab);
+  function mlab(m){return new Date(m+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}
+  $('main').innerHTML=header()+tiles()+
+   '<div class="bar"><select id="bmonth" aria-label="Month"><option value="">All months</option>'+months.map(function(m){return '<option value="'+m+'"'+(m===bMonth?' selected':'')+'>'+mlab(m)+'</option>'}).join('')+'</select>'+whoSel('bwho',bWho)+
+   (A?'<select id="bcomm" aria-label="Commission"><option value="">Any commission</option><option value="pending"'+(bComm==='pending'?' selected':'')+'>Commission to collect</option><option value="recd"'+(bComm==='recd'?' selected':'')+'>Commission received</option></select>':'')+
+   (A?'<button type="button" class="btn b-sec" id="export" style="margin-left:auto">Export to Excel (CSV)</button>':'')+'</div>'+
+   '<div class="card">'+(L.length?'<div class="tw"><table class="list" style="min-width:1100px"><thead><tr><th>Booked</th><th>Client</th><th>'+esc(CFG.itemLabel)+'</th><th>Date</th><th>Booked with</th><th class="r">Purchase Price</th><th class="r">Sold Price</th><th class="r">Commission</th><th class="r">Earned</th><th style="text-align:right">Actions</th></tr></thead><tbody>'+
+    L.map(function(x){var b=x.b,s=x.s,o=x.o;return '<tr class="click" data-open="'+esc(s.id)+'"><td>'+fds(b.on)+'<small>by '+esc(sname(b.by)||'—')+'</small></td><td><b>'+esc(s.client)+'</b><small>'+pax(s)+' '+esc((CFG.paxWord||'traveller')+(pax(s)===1?'':'s'))+'</small></td><td>'+esc(optTitle(o))+'<small>'+esc(optSub(o))+'</small></td>'+
+      '<td>'+(o.date?fds(o.date):s.from?fds(s.from):'—')+'<small>'+esc(s.city||'')+'</small></td><td>'+esc(SN[b.via]||b.via)+'<small>'+(b.conf?esc(b.conf):'No '+esc(CFG.refLabel.toLowerCase()))+(CFG.bookPin&&b.pin?' · PIN '+esc(b.pin):'')+'</small></td>'+
+      '<td class="r num">'+inr0(b.purchase,b.currency||s.currency)+'</td><td class="r num">'+inr0(b.sold,b.currency||s.currency)+'</td><td class="r num">'+(+b.comm>0?inr0(b.comm,b.currency||s.currency)+'<small>'+(b.commRecd?'<span class="chip c-ok">Received</span>':'<span class="chip c-warn">To collect</span>')+'</small>':'<span class="faint">—</span>')+'</td>'+
+      '<td class="r num earn">'+inr0(earned(b),b.currency||s.currency)+'</td>'+
+      '<td style="text-align:right;white-space:nowrap">'+(+b.comm>0&&!b.commRecd?'<button type="button" class="btn b-sec b-xs" data-recd="'+esc(s.id)+'|'+esc(b.id)+'" style="margin-right:6px">Mark received</button>':'')+'<button type="button" class="btn b-link b-sm" data-bedit="'+esc(s.id)+'|'+esc(b.id)+'" style="margin-right:6px">Edit</button><button type="button" class="btn b-icon b-danger b-sm del-book-btn" data-bdel="'+esc(s.id)+'|'+esc(b.id)+'" title="Delete booking" style="color:var(--bad);padding:3px 6px;border-radius:5px;border:1px solid #FECACA;background:#fff;display:inline-flex;align-items:center" aria-label="Delete booking"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button></td></tr>'}).join('')+
+    '</tbody><tfoot><tr><td colspan="5">'+L.length+' booking'+(L.length===1?'':'s')+'</td><td class="r num">'+inr0(T.p)+'</td><td class="r num">'+inr0(T.s)+'</td><td class="r num">'+inr0(T.c)+'</td><td class="r num earn">'+inr0(T.e)+'</td><td></td></tr></tfoot></table></div>':
+    '<div class="empty"><b>No bookings '+(B.length?'match':'yet')+'</b>When you book an option from a quote, it shows up here with the purchase price, sold price and commission.</div>')+'</div>'+
+   '';
+}
+
+
+function drawSplitRegister(B,L,T,months,mlab){var A=admin();
+  $('main').innerHTML=header()+tiles()+
+   '<div class="bar"><select id="bmonth" aria-label="Month"><option value="">All months</option>'+months.map(function(m){return '<option value="'+m+'"'+(m===bMonth?' selected':'')+'>'+mlab(m)+'</option>'}).join('')+'</select>'+whoSel('bwho',bWho)+
+   (A?'<select id="bcomm" aria-label="Commission"><option value="">Any commission</option><option value="pending"'+(bComm==='pending'?' selected':'')+'>To collect</option><option value="recd"'+(bComm==='recd'?' selected':'')+'>Received</option></select>':'')+
+   (admin()?'<button type="button" class="btn b-sec" id="export" style="margin-left:auto">Export to Excel (CSV)</button>':'')+'</div>'+
+   '<div class="card">'+(L.length?'<div class="tw"><table class="list" style="min-width:1000px"><thead><tr><th>Booked</th><th>Client</th><th>'+esc(CFG.itemLabel)+'</th><th>Date</th><th>Reference</th><th class="r">Booking amount</th><th class="r">Your commission</th><th style="text-align:right">Actions</th></tr></thead><tbody>'+
+    L.map(function(x){var b=x.b,s=x.s,o=x.o,oc=ourC(b);return '<tr class="click" data-open="'+esc(s.id)+'"><td>'+fds(b.on)+'<small>by '+esc(sname(b.by)||'—')+'</small></td><td><b>'+esc(s.client)+'</b><small>'+pax(s)+' '+esc((CFG.paxWord||'traveller')+(pax(s)===1?'':'s'))+'</small></td><td>'+esc(optTitle(o))+'<small>'+esc(s.city||'')+'</small></td>'+
+      '<td>'+(o.date?fds(o.date):'—')+'<small>'+(o.time?ft12(o.time):'')+'</small></td><td>'+esc(b.conf||'—')+'<small>'+(b.pin?'PIN '+esc(b.pin):'')+'</small></td>'+
+      '<td class="r num">'+inr(b.purchase,b.currency||s.currency)+'</td><td class="r num earn">'+inr(oc,b.currency||s.currency)+'<small>'+(oc>0?(b.commRecd?'<span class="chip c-ok">Received</span>':'<span class="chip c-warn">To collect</span>'):'')+'</small></td>'+
+      '<td style="text-align:right;white-space:nowrap">'+(oc>0&&!b.commRecd?'<button type="button" class="btn b-sec b-xs" data-recd="'+esc(s.id)+'|'+esc(b.id)+'" style="margin-right:6px">Mark received</button>':'')+'<button type="button" class="btn b-link b-sm" data-bedit="'+esc(s.id)+'|'+esc(b.id)+'" style="margin-right:6px">Edit</button><button type="button" class="btn b-icon b-danger b-sm del-book-btn" data-bdel="'+esc(s.id)+'|'+esc(b.id)+'" title="Delete booking" style="color:var(--bad);padding:3px 6px;border-radius:5px;border:1px solid #FECACA;background:#fff;display:inline-flex;align-items:center" aria-label="Delete booking"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button></td></tr>'}).join('')+
+    '</tbody><tfoot><tr><td colspan="5">'+L.length+' booking'+(L.length===1?'':'s')+'</td><td class="r num">'+inr(T.p)+'</td><td class="r num earn">'+inr(T.o)+'</td><td></td></tr></tfoot></table></div>':
+    '<div class="empty"><b>No bookings '+(B.length?'match':'yet')+'</b>When you book a tour, it shows up here with the booking amount, total commission and our commission.</div>')+'</div>'+
+   (A?'<p class="note">Your commission is what Aura Voyages receives on each GetYourGuide booking.</p>':'');
+}
+/* ---------- Editor ---------- */
+function newSheet(){var me=meId(),s={id:rid('q'),client:'',city:'',from:'',to:'',pax:CFG.defPax||2,extra:'',basis:CFG.basis[0][0],by:staff(me)?me:'',status:'comparing',notes:'',options:[newOpt()],quote:{note:CFG.note,sell:{}},bookings:[],log:[],created:TODAY};return s}
+function saved(s){return SHEETS.indexOf(s)>-1}
+function touch(s){s.updated=TODAY+' '+new Date(istNow()).toISOString().slice(11,19);if(!saved(s)&&(s.client.trim()||(s.options||[]).some(function(o){return o.name.trim()}))){log(s,'Quote started');SHEETS.push(s)}}
+function shown(o){return !fKind||o.kind===fKind}
+function ehHTML(s){return '<h2>'+esc(s.client||'New '+CFG.noun+' quote')+'</h2><span class="chip s-'+s.status+'">'+STATUS[s.status]+'</span>'+(member(s.client)?'<span class="chip c-bf">Member</span>':'')+'<div class="right">'+(s.status==='lost'?'<button type="button" class="btn b-sec b-sm" data-status="comparing">Reopen</button>':s.status!=='booked'?'<button type="button" class="btn b-sec b-sm" data-status="lost">Mark as not going ahead</button>':'')+'<button type="button" class="btn b-danger b-sm del-sheet-btn" data-sdel="'+esc(s.id)+'" style="margin-left:8px;color:var(--bad);border:1px solid #FECACA;background:#fff">Delete rate sheet</button></div>'}
+function cellNote(s,o,k){var r=(o.r||{})[k]||{},p=num(r.p);if(p==null)return '';var hasC=num(r.c),v=srcNet(o,k),tot=r2(v*mult(s)),pp=perPerson(s,tot),out=[];
+  if(hasC)out.push('Net '+inr0(tot));else if(s.basis==='pp'&&showPP(s))out.push(inr0(tot)+' total');
+  if(showPP(s)&&(hasC||s.basis!=='pp'))out.push(inr0(pp)+' pp');return out.join('<br>')}
+function bestCell(s,o,isLo){var b=best(o),c=totalCost(s,o);return b?'<b class="num">'+inr0(c)+'</b><small>'+(CFG.noPP?'per vehicle':'total')+'</small>'+(showPP(s)?'<b class="num pn">'+inr0(perPerson(s,c))+'</b><small>per person</small>':'')+'<small class="via">'+esc(SN[b.k])+'</small>'+(isLo?'<span class="star">Cheapest</span>':''):'<small>Add prices</small>'}
+function costHTML(s,o){var c=baseCost(s,o),b=best(o);return (CFG.single?'Premium ':'Cost ')+(c!=null?inr(c):'—')+(c!=null&&showPP(s)?'<br>'+inr(perPerson(s,c))+' pp':'')+'<br>'+(b?esc(SN[b.k]):'')}
+function headField(f,s){
+  var v=s[f.k]==null?(f.k==='currency'?'INR':''):s[f.k],id='e-'+f.k;
+  if(f.t==='select')return '<div class="f'+(f.w?' w'+f.w:'')+'"><label for="'+id+'">'+esc(f.l)+'</label><select id="'+id+'" data-s="'+f.k+'">'+f.opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>';
+  return '<div class="f'+(f.w?' w'+f.w:'')+'"><label for="'+id+'">'+esc(f.l)+'</label><input id="'+id+'" data-s="'+f.k+'"'+(f.t?' type="'+f.t+'"':'')+(f.t==='number'?' min="'+(f.min==null?1:f.min)+'"':'')+(f.k==='client'?' list="mlist" autocomplete="off"':'')+' value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'">'+(f.k==='to'?'<small id="tripdays">'+(tripDays(s)?tripDays(s)+' day'+(tripDays(s)===1?'':'s'):'')+'</small>':'')+(f.k==='client'?'<datalist id="mlist">'+MEMBERS.map(function(m){return '<option value="'+esc(m.name)+'"></option>'}).join('')+'</datalist>':'')+'</div>';
+}
+function drawEditor(){
+  var s=cur,opts=s.options||[],lo=null;
+  opts.filter(shown).forEach(function(o){var c=totalCost(s,o);if(c!=null&&(lo==null||c<lo))lo=c});
+  var bookedIds=(s.bookings||[]).map(function(b){return b.opt});
+  var fields=[{k:'client',l:'Client',ph:'Type a name',w:2}].concat(CFG.head).concat([
+  ].concat(CFG.basis.length>1?[{k:'basis',l:'Prices are entered',t:'select',opts:CFG.basis,w:2}]:[]).concat([
+    {k:'currency',l:'Currency',t:'select',opts:[['INR','INR (₹)'],['USD','USD ($)'],['EUR','EUR (€)'],['GBP','GBP (£)'],['AED','AED'],['THB','THB (฿)'],['SGD','SGD (S$)'],['CHF','CHF'],['AUD','AUD (A$)'],['CAD','CAD (C$)'],['JPY','JPY (¥)']]},
+    {k:'by',l:'Handled by',t:'select',opts:[['','Choose staff member']].concat(STAFF.map(function(x){return [x.id,x.n]}))},
+    {k:'notes',l:'Notes',ph:CFG.notesPh,w:3}]));
+  var h='<button type="button" class="back" data-back>← All '+esc(CFG.noun)+' quotes</button><div class="eh" id="ehw">'+ehHTML(s)+'</div>';
+  h+='<section class="sec"><div class="sec-h"><h3>Trip</h3></div><div class="fg">'+fields.map(function(f){return headField(f,s)}).join('')+'</div></section>';
+  h+='<section class="sec"><div class="sec-h"><h3>'+(CFG.single?'Plans':'Price comparison')+'</h3><div class="right filt"><span>Show</span>'+
+    [['','All']].concat(CFG.kind.opts).map(function(x){return '<button type="button" class="fc'+(fKind===x[0]?' on':'')+'" data-kind="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+'</div></div>'+
+   '<div class="gridw"><table class="cmp"><thead><tr><th class="sticky hc" style="text-align:left">'+esc(CFG.itemLabel)+'</th>'+
+    SRC.map(function(x){return '<th class="pc">'+esc(x.n)+(x.c?'<small>Price · '+esc(CFG.commLabel||'commission')+'</small>':'<small>Price</small>')+'</th>'}).join('')+
+    '<th class="best">'+(CFG.single?'Net cost':'Lowest net')+'<small>'+(CFG.noPP?'Per vehicle':'Total · per person')+'</small></th><th class="act">Quote / book</th></tr></thead><tbody>'+
+   opts.map(function(o){var b=best(o),c=totalCost(s,o),isLo=c!=null&&c===lo&&shown(o),bk=bookedIds.indexOf(o.id)>-1;
+     return '<tr class="'+(shown(o)?'':'dim')+(isLo?' cheap':'')+(bk?' booked':'')+'" data-row="'+esc(o.id)+'">'+
+      '<td class="sticky hc">'+(CFG.pickDrop?puDo(o):'<input class="txt" id="n-'+o.id+'" data-o="name" value="'+esc(o.name)+'" placeholder="'+esc(CFG.row[0].ph)+'" aria-label="'+esc(CFG.row[0].ph)+'">')+'<input class="txt" id="d-'+o.id+'" data-o="detail" value="'+esc(o.detail)+'" placeholder="'+esc(CFG.row[1].ph)+'" aria-label="'+esc(CFG.row[1].ph)+'">'+
+       '<div class="two">'+(CFG.key==='insurance'?'<select id="reg-'+o.id+'" data-o="region" aria-label="Region coverage" style="font-weight:600;font-size:11px;background:#F0F4F8;border:1px solid #C7D7E8;border-radius:4px;padding:3px 6px;"><option value="excl"'+(o.region==='excl'?' selected':'')+'>Excl. USA & Canada</option><option value="incl"'+(o.region==='incl'?' selected':'')+'>Incl. USA & Canada</option></select>':(CFG.rowDate?'<input class="txt" type="date" id="dt-'+o.id+'" data-o="date" value="'+esc(o.date)+'" aria-label="Date">':'<span></span>'))+'<select id="k-'+o.id+'" data-o="kind" aria-label="Type">'+CFG.kind.opts.map(function(k){return '<option value="'+k[0]+'"'+(o.kind===k[0]?' selected':'')+'>'+esc(k[1])+'</option>'}).join('')+'</select></div>'+(CFG.rowTime?'<div class="two tm"><input class="txt" type="time" id="tt-'+o.id+'" data-o="time" value="'+esc(o.time||'')+'" aria-label="Tour time" title="Tour time"><span></span></div><div class="tml"><span>Tour time</span></div>':'')+(CFG.rowTimes?'<div class="two tm"><input class="txt" type="time" id="pu-'+o.id+'" data-o="pick" value="'+esc(o.pick||'')+'" aria-label="Pickup time" title="Pickup time"><input class="txt" type="time" id="do-'+o.id+'" data-o="drop" value="'+esc(o.drop||'')+'" aria-label="Drop-off time" title="Drop-off time"></div><div class="tml"><span>Pickup</span><span>Drop-off</span></div>':'')+'</td>'+
+      SRC.map(function(x){var r=(o.r||{})[x.k]||{};return '<td class="pc'+(b&&b.k===x.k&&!CFG.single?' low':'')+'" data-cell="'+x.k+'"><input id="p-'+o.id+'-'+x.k+'" data-p="'+x.k+'" inputmode="decimal" value="'+esc(r.p==null?'':r.p)+'" placeholder="—" aria-label="'+esc(x.n)+' price">'+
+        (x.c?'<input id="c-'+o.id+'-'+x.k+'" data-c="'+x.k+'" inputmode="decimal" value="'+esc(r.c==null?'':r.c)+'" placeholder="Comm." aria-label="'+esc(x.n)+' commission">':'')+'<span class="net" data-net="'+x.k+'">'+cellNote(s,o,x.k)+'</span></td>'}).join('')+
+      '<td class="best" data-best>'+bestCell(s,o,isLo&&!CFG.single)+'</td>'+
+      '<td class="act"><label><input type="checkbox" id="qk-'+o.id+'" data-quote="'+esc(o.id)+'"'+(o.q?' checked':'')+'> Quote</label>'+(bk?'<span class="chip c-ok" style="margin-top:6px">Booked</span>':'<button type="button" class="btn b-ok b-xs" data-book="'+esc(o.id)+'"'+(b?'':' disabled')+'>Book</button>')+
+        '<button type="button" class="rm" data-dup="'+esc(o.id)+'">Duplicate</button>'+'<button type="button" class="btn b-danger b-xs" data-rmo="'+esc(o.id)+'" style="color:var(--bad);margin-left:4px;border:1px solid #FECACA;background:#fff;border-radius:4px;padding:2px 6px" title="Delete this option">Delete</button>'+'</td></tr>'}).join('')+
+   '</tbody></table></div><div class="addrow"><button type="button" class="btn b-sec b-sm" data-addopt>+ Add '+esc(CFG.rowNoun)+'</button>'+
+      '<button type="button" class="btn b-sec b-sm" data-add-region="excl" style="background:#FEF6DC;color:#9A5B00;font-weight:600">+ Add Excl. USA/Canada Plan</button>'+
+      '<button type="button" class="btn b-sec b-sm" data-add-region="incl" style="background:#E6F0F9;color:var(--navy);font-weight:600">+ Add Incl. USA/Canada Plan</button><span class="note" style="margin:0;align-self:center">'+(CFG.single?'Add each plan the client could choose. Net = premium minus commission.':'The lowest net price in each row is shaded green, and the cheapest row is marked. Net = price minus commission.')+'</span></div></section>';
+  var sel=opts.filter(function(o){return o.q}),a=addOn(s);
+  h+='<section class="sec"><div class="sec-h"><h3>Customer quote</h3>'+(s.quote&&s.quote.sentAt?'<span class="chip s-quoted">Sent '+esc(s.quote.sentAt)+'</span>':'')+'</div>'+
+   (sel.length?'<div class="qwrap"><div><div class="fg" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="f"><label for="q-mode">Add on top of cost</label><select id="q-mode"><option value="flat"'+(a.mode==='flat'?' selected':'')+'>Service charge ('+curSym(s.currency).trim()+' per option)</option><option value="pct"'+(a.mode==='pct'?' selected':'')+'>Markup (%)</option></select></div><div class="f"><label for="q-v">'+(a.mode==='pct'?'Markup (%)':'Service charge ('+curSym(s.currency).trim()+')')+'</label><input id="q-v" type="number" step="0.5" min="0" value="'+esc(a.v)+'"></div><div class="f"><label for="q-note">Note on the quote</label><input id="q-note" value="'+esc((s.quote||{}).note==null?CFG.note:s.quote.note)+'"></div></div>'+
+     '<div style="margin-top:10px"><div class="qline qhd" style="font-weight:700;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:3px 0;border-top:0"><span>Option</span><span class="cost" style="text-align:right">Purchase Price (Cost)</span><span style="text-align:right">Sold Price ('+curSym(s.currency).trim()+')</span><span style="text-align:right;color:var(--navy);font-weight:700">Commission ('+curSym(s.currency).trim()+')</span></div>'+sel.map(function(o){var ov=((s.quote||{}).sell||{})[o.id];
+       return '<div class="qline"><div><b>'+esc(optTitle(o))+'</b><small>'+esc(optSub(o))+'</small></div><div class="cost" data-costof="'+esc(o.id)+'">'+costHTML(s,o)+'</div><input id="sell-'+o.id+'" data-sell="'+esc(o.id)+'" inputmode="decimal" value="'+(ov!=null&&ov!==''?esc(ov):'')+'" placeholder="'+(sellOf(s,o)!=null?sellOf(s,o).toFixed(2):'')+'" aria-label="Quote price for '+esc(o.name)+'"><div class="qcomm" id="qcomm-'+o.id+'" style="font-weight:700;color:var(--ok);text-align:right;align-self:center;font-variant-numeric:tabular-nums;font-size:13px">'+qcommHTML(s,o)+'</div></div>'}).join('')+
+     '<p class="note">'+(CFG.single?'Quote price = '+esc(SRC[0].n)+' price plus your service charge, to the paisa. Your commission is extra.':'Quote price = cost plus your service charge or markup, to the paisa.')+' Type a different amount to override it.</p></div>'+
+     '<div class="qacts"><button type="button" class="btn b-pri b-sm" id="q-copy">Copy for WhatsApp</button><button type="button" class="btn b-sec b-sm" id="q-wa">Open WhatsApp</button><button type="button" class="btn b-sec b-sm" id="q-pdf">Download PDF</button>'+(s.status==='comparing'?'<button type="button" class="btn b-acc b-sm" id="q-sent">Mark quote as sent</button>':'')+'</div></div>'+
+     '<div class="qprev" id="qprev">'+quoteHTML(s)+'</div></div>':'<p class="note" style="margin:0">Tick <b>Quote</b> on the rows you want to offer the client. The quote shows what’s included and your price, never the supplier or your cost.</p>')+'</section>';
+  var B=s.bookings||[];
+  if(B.length)h+='<section class="sec"><div class="sec-h"><h3>Booked</h3></div>'+B.map(function(b){var o=opts.filter(function(x){return x.id===b.opt})[0]||{};
+    return '<div class="sec" style="margin-bottom:10px;background:var(--head)"><div class="sec-h" style="margin-bottom:6px"><b>'+esc(optTitle(o))+'</b><span class="chip">'+esc(optSub(o))+'</span><div class="right">'+(canInv()?'<button type="button" class="btn b-pri b-sm" data-inv="'+esc(b.id)+'">'+(b.invoiced?'Invoice again':'Create invoice')+'</button>':'')+(b.invoiced&&b.invSig&&b.invSig!==bsig(b)?'<span class="chip c-warn" title="Update the invoice: Invoices → More → Edit invoice">Changed since invoiced</span>':'')+'<button type="button" class="btn b-sec b-sm" data-bedit="'+esc(b.id)+'">Edit</button><button type="button" class="btn b-danger b-sm" data-bdel="'+esc(s.id)+'|'+esc(b.id)+'" style="margin-left:6px">Delete</button></div></div>'+
+     '<div class="money"><span>With <b>'+esc(SN[b.via]||b.via)+'</b></span><span>'+esc(CFG.refLabel)+' <b>'+esc(b.conf||'—')+'</b></span>'+(CFG.bookPin?'<span>PIN <b>'+esc(b.pin||'—')+'</b></span>':'')+'<span>'+(CFG.commSplit?'Booking amount':'Purchase')+' <b>'+inr(b.purchase)+'</b></span><span>Sold <b>'+inr(b.sold)+'</b></span>'+(CFG.commSplit?'<span>Your commission <b>'+inr(ourC(b))+'</b>'+(ourC(b)>0?(b.commRecd?' (received)':' (to collect)'):'')+'</span>':'<span>Commission <b>'+inr(b.comm)+'</b>'+(+b.comm>0?(b.commRecd?' (received)':' (to collect)'):'')+'</span>')+(admin()?'':'')+'<span>Booked '+fds(b.on)+' by '+esc(sname(b.by))+'</span></div></div>'}).join('')+'</section>';
+  h+='<section class="sec"><div class="sec-h"><h3>Activity</h3></div><ul class="log">'+((s.log||[]).slice().reverse().slice(0,20).map(function(l){return '<li>'+esc(l.at)+' · <b>'+esc(l.by)+'</b> · '+esc(l.text)+'</li>'}).join('')||'<li>Nothing yet.</li>')+'</ul></section>';
+  $('main').innerHTML=h;
+}
+function refreshRow(o){
+  var tr=document.querySelector('[data-row="'+o.id+'"]');if(!tr)return;var b=best(o);
+  SRC.forEach(function(x){var td=tr.querySelector('[data-cell="'+x.k+'"]');td.classList.toggle('low',!!b&&b.k===x.k&&!CFG.single);var n=td.querySelector('[data-net]');if(n)n.innerHTML=cellNote(cur,o,x.k)});
+  var lo=null;cur.options.filter(shown).forEach(function(x){var c=totalCost(cur,x);if(c!=null&&(lo==null||c<lo))lo=c});
+  [].forEach.call(document.querySelectorAll('[data-row]'),function(r){var oo=cur.options.filter(function(x){return x.id===r.dataset.row})[0];if(!oo)return;var c=totalCost(cur,oo),isLo=c!=null&&c===lo&&shown(oo);r.classList.toggle('cheap',isLo);r.querySelector('[data-best]').innerHTML=bestCell(cur,oo,isLo&&!CFG.single);var bb=r.querySelector('[data-book]');if(bb)bb.disabled=!best(oo);
+    [].forEach.call(r.querySelectorAll('[data-net]'),function(n){n.innerHTML=cellNote(cur,oo,n.dataset.net)})});
+  refreshQuote();
+}
+function refreshQuote(){
+  var qp=$('qprev');if(qp)qp.innerHTML=quoteHTML(cur);
+  [].forEach.call(document.querySelectorAll('[data-sell]'),function(x){var oo=cur.options.filter(function(y){return y.id===x.dataset.sell})[0];if(!oo)return;var sv=null,c=baseCost(cur,oo);if(c!=null){var a=addOn(cur);sv=a.mode==='pct'?r2(c*(1+a.v/100)):r2(c+a.v)}x.placeholder=sv==null?'':sv.toFixed(2);var cc=document.querySelector('[data-costof="'+oo.id+'"]');if(cc)cc.innerHTML=costHTML(cur,oo);var qc=$('qcomm-'+oo.id);if(qc)qc.innerHTML=qcommHTML(cur,oo)});
+}
+function refreshCalc(){var td=$('tripdays');if(td)td.textContent=tripDays(cur)?tripDays(cur)+' day'+(tripDays(cur)===1?'':'s'):'';if(cur.options.length)refreshRow(cur.options[0]);else refreshQuote()}
+
+/* ---------- Quote ---------- */
+function quoteLines(s){return (s.options||[]).filter(function(o){return o.q&&sellOf(s,o)!=null})}
+function tripLine(s){var p=pax(s);return [s.city,s.from?fd(s.from)+(HASTO&&s.to&&s.to!==s.from?' to '+fd(s.to):''):'',p+' '+(CFG.paxWord||'traveller')+(p===1?'':'s'),s.extra].filter(Boolean).join(' · ')}
+function quoteHTML(s){
+  var L=quoteLines(s),p=pax(s);
+  return '<article class="quote"><div class="qh"><img src="'+LOGO+'" alt="Aura Voyages"><div><b>'+esc(CFG.doc)+'</b>'+fd(TODAY)+'</div></div>'+
+   '<h4>'+esc(s.client||'Client')+'</h4><div class="meta">'+esc(tripLine(s))+'</div>'+
+   (L.map(function(o,i){var pr=sellOf(s,o);var regBadge=(o.region==='incl'?'<span class="chip" style="background:#E6F0F9;color:var(--navy);font-weight:700">🛡️ Incl. USA & Canada</span> ':'<span class="chip" style="background:#FEF6DC;color:#9A5B00;font-weight:700">🛡️ Excl. USA & Canada</span> ');
+return '<div class="qo"><div class="t"><b>'+(L.length>1?'Option '+(i+1)+': ':'')+esc(optTitle(o))+'</b>'+regBadge+'<span>'+esc(o.detail||'')+'</span>'+(KIND[o.kind]?'<span class="chip c-bf">'+esc(KIND[o.kind])+'</span> ':'')+(o.date?'<span class="chip c-ok">'+fd(o.date)+'</span> ':'')+(o.pick?'<span class="chip">Pickup '+ft12(o.pick)+'</span> ':'')+(o.drop?'<span class="chip">Drop-off '+ft12(o.drop)+'</span>':'')+'</div><div class="p"><b class="num">'+inr(pr)+'</b><small>'+(CFG.noPP?'Per vehicle':'Total'+(p>1?' for '+p+' '+(CFG.paxWord||'traveller')+'s':''))+'</small>'+(p>1&&!CFG.noPP?'<b class="num pn">'+inr(r2(pr/p))+'</b><small>Per person</small>':'')+'</div></div>'}).join('')||'<p class="note">Add prices to the ticked rows to see them here.</p>')+
+   '<div class="q-coverage">'+
+   '<div class="q-cov-head"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>Policy Coverage Summary</b><span>Comprehensive Travel Protection</span></div>'+
+   '<div class="q-cov-grid">'+
+     '<div class="q-cov-item"><b>Emergency Medical Expenses</b><p>Costs incurred due to sudden illness or accidental injury abroad.</p></div>'+
+     '<div class="q-cov-item"><b>Hospitalization</b><p>Inpatient treatment covered up to medical sum insured (min. 24h hospitalization for cashless treatment).</p></div>'+
+     '<div class="q-cov-item"><b>Outpatient Treatment Abroad</b><p>Covers outpatient treatment charges and medical services without hospital admission.</p></div>'+
+     '<div class="q-cov-item"><b>Medical Evacuation</b><p>Emergency transportation—often by air ambulance—to the nearest capable hospital if local facilities are inadequate.</p></div>'+
+     '<div class="q-cov-item"><b>Repatriation of Mortal Remains</b><p>Transportation of mortal remains back to Republic of India or local burial/cremation cost in destination country.</p></div>'+
+     '<div class="q-cov-item"><b>Non-Deductible Cover (Zero Deductible)</b><p>Zero deductible policy—you do not have to pay any out-of-pocket amounts before insurance kicks in.</p></div>'+
+     '<div class="q-cov-item"><b>Personal Accident Benefits</b><p>Compensation for accidental death or permanent disability.</p></div>'+
+     '<div class="q-cov-item"><b>Pre-Existing Illness (Life-Threatening Only)</b><p>Covered up to 15% of the medical sum insured or maximum $20,000, whichever is less.</p></div>'+
+     '<div class="q-cov-item"><b>Trip Cancellation / Interruption</b><p>Covers cancellation/interruption due to hospitalization/death of insured/family, inclement weather, or natural disasters (earthquakes, cyclones, storms, etc.).</p></div>'+
+     '<div class="q-cov-item"><b>Delay of Checked-in Baggage</b><p>Covered during travel from home to abroad (source to destination only).</p></div>'+
+     '<div class="q-cov-item"><b>Adventure Sports</b><p>Covered up to a maximum of $20,000.</p></div>'+
+   '</div>'+
+   '<div class="q-cov-claims">'+
+     '<div class="q-claims-title"><b>ASEGO Claims Assistance</b> — 24x7 Support</div>'+
+     '<div class="q-claims-grid">'+
+       '<div><span>Email:</span> <a href="mailto:claims@asego.in">claims@asego.in</a> / <a href="mailto:shavez.abbasi@asego.in">shavez.abbasi@asego.in</a></div>'+
+       '<div><span>WhatsApp (Cashless):</span> <b>+91 8097445902</b> (Hemant Kashelkar)</div>'+
+       '<div><span>WhatsApp (Reimbursement):</span> <b>+91 9580706535</b> (Shavez Abbasi)</div>'+
+     '</div>'+
+     '<div class="q-claims-wish">Wishing you a safe and pleasant journey ahead!</div>'+
+   '</div>'+
+ '</div>'+
+   '<div class="qf">'+esc((s.quote||{}).note==null?CFG.note:s.quote.note)+'<br>Aura Voyages · Suite 400, Meridian Tower, Demo City · concierge@auravoyages.example</div></article>';
+}
+function quoteText(s){
+  var L=quoteLines(s),p=pax(s);
+  return CFG.title+' options for '+(s.client||'you')+'\n'+tripLine(s)+'\n\n'+
+    L.map(function(o,i){var pr=sellOf(s,o);var reg=(o.region==='incl'?' [Worldwide Incl. USA & Canada]':' [Worldwide Excl. USA & Canada]');return (L.length>1?'Option '+(i+1)+': ':'')+optTitle(o)+reg+'\n'+[o.detail,KIND[o.kind],o.date?fd(o.date):'',timesTxt(o)].filter(Boolean).join(' · ')+'\n'+inr(pr)+(CFG.noPP?' per vehicle':' total'+(p>1?' ('+inr(r2(pr/p))+' per person)':''))}).join('\n\n')+
+    '\n\n📋 POLICY COVERAGE HIGHLIGHTS:\n'+
+    '• Emergency Medical & Outpatient Expenses: Covered\n'+
+    '• Hospitalization (Cashless with min. 24h): Covered up to sum insured\n'+
+    '• Medical Evacuation & Repatriation: Covered\n'+
+    '• Zero Deductible: No out-of-pocket deductible\n'+
+    '• Personal Accident Benefits: Covered\n'+
+    '• Pre-Existing Life-Threatening Illness: Covered up to 15% / max $20,000\n'+
+    '• Trip Cancellation / Interruption & Baggage Delay: Covered\n'+
+    '• Adventure Sports: Covered up to $20,000\n\n'+
+    'ASEGO Claims Assistance (24x7):\n'+
+    '• Email: claims@asego.in / shavez.abbasi@asego.in\n'+
+    '• WhatsApp (Cashless): +91 8097445902 (Hemant Kashelkar)\n'+
+    '• WhatsApp (Reimbursement): +91 9580706535 (Shavez Abbasi)\n'+
+    'Wishing you a safe and pleasant journey ahead!\n\n'+
+    ((s.quote||{}).note==null?CFG.note:s.quote.note)+'\nAura Voyages';
+}
+function copyText(t){
+  function done(){toast('Quote copied. Paste it into WhatsApp.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
+  function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){toast('Select the quote text to copy it.')}x.remove()}
+}
+var H2P=['https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'];
+function loadOne(u){return new Promise(function(res,rej){var x=document.createElement('script');x.src=u;x.onload=res;x.onerror=function(){x.remove();rej()};document.head.appendChild(x)})}
+function loadH2P(){return window.html2pdf?Promise.resolve():loadOne(H2P[0]).catch(function(){return loadOne(H2P[1])})}
+function quotePDF(s,btn){
+  btn.disabled=true;btn.textContent='Preparing…';
+  loadH2P().then(function(){var SY=window.scrollY;window.scrollTo(0,0);var box=document.createElement('div');box.className='pdfbox';box.innerHTML=quoteHTML(s);document.body.appendChild(box);
+    return html2pdf().set({margin:[24,24,24,24],image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'pt',format:'a4',orientation:'portrait'}}).from(box.firstChild).outputPdf('blob').then(function(blob){window.scrollTo(0,SY);
+      box.remove();var fn=(CFG.title+' quote '+(s.client||'')+' '+(s.city||'')).trim().replace(/[\/\\:*?"<>|]+/g,'-')+'.pdf';
+      if(HMB.inShell)HMB.post({t:'download',filename:fn,data:blob});else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}})})
+  .catch(function(){toast('Couldn’t make the PDF here. Copy the quote for WhatsApp instead.')}).then(function(){btn.disabled=false;btn.textContent='Download PDF'});
+}
+
+/* ---------- Booking dialog ---------- */
+var bkCtx=null;
+function openBook(o,b){
+  var s=cur,bb=best(o),via=b?b.via:(bb?bb.k:SRC[0].k),r=(o.r||{})[via]||{},m=mult(s);
+  var purchase=b?b.purchase:(num(r.p)!=null?r2(num(r.p)*m):''),comm=b?b.comm:(num(r.c)!=null?r2(num(r.c)*m):0),sold=b?b.sold:(sellOf(s,o)!=null?sellOf(s,o):'');
+  bkCtx={o:o,b:b};
+  $('bookf').innerHTML='<div class="dh"><b>'+(b?'Edit booking':'Record booking')+'</b><button type="button" class="btn b-sec b-sm" data-bclose>Close</button></div><div class="db">'+
+   '<div class="full"><b>'+esc(optTitle(o))+'</b> · '+esc(optSub(o))+'<br><small class="note">'+esc(s.client)+' · '+esc(tripLine(s))+'</small></div>'+
+   (CFG.single?'<input type="hidden" id="b-via" value="'+SRC[0].k+'">':'<div class="f"><label for="b-via">Booked with</label><select id="b-via">'+SRC.concat([{k:'other',n:'Other'}]).map(function(x){return '<option value="'+x.k+'"'+(x.k===via?' selected':'')+'>'+esc(x.n)+'</option>'}).join('')+'</select></div>')+
+   '<div class="f"><label for="b-conf">'+esc(CFG.refLabel)+'</label><input id="b-conf" value="'+esc(b?b.conf:'')+'" autocomplete="off"></div>'+
+   (CFG.bookPin?'<div class="f"><label for="b-pin">Booking PIN</label><input id="b-pin" value="'+esc(b?b.pin||'':'')+'" autocomplete="off"></div>':'')+'<div class="f"><label for="b-pur">'+esc(CFG.purLabel||'Purchase price ('+curSym(s.currency).trim()+', total)')+'</label><input id="b-pur" inputmode="decimal" value="'+esc(purchase)+'"></div>'+
+   '<div class="f"><label for="b-sold">Sold to client ('+curSym(s.currency).trim()+')</label><input id="b-sold" inputmode="decimal" value="'+esc(sold)+'"></div>'+
+   (CFG.commSplit?'<input type="hidden" id="b-comm" value="'+esc(comm)+'"><div class="f"><label for="b-ours">Your commission ('+curSym(s.currency).trim()+')</label><input id="b-ours" inputmode="decimal" value="'+esc(b?ourC(b):comm)+'" placeholder="0.00"></div>':'<div class="f"><label for="b-comm">'+esc(CFG.commLabel||'Commission from supplier')+' ('+curSym(s.currency).trim()+')</label><input id="b-comm" inputmode="decimal" value="'+esc(comm)+'"></div>')+
+   '<div class="f"><label for="b-by">Booked by</label><select id="b-by">'+staffOpts(b?b.by:(staff(meId())?meId():s.by))+'</select></div>'+
+   '<div class="f"><label for="b-on">Booked on</label><input id="b-on" type="date" value="'+esc(b?b.on:TODAY)+'"></div>'+
+   (admin()?'<div class="f full"><label class="check"><input type="checkbox" id="b-recd"'+(b&&b.commRecd?' checked':'')+'> Commission already received</label></div>':'')+
+   '<div class="sum" id="b-sum"></div></div><div class="df">'+(b?'<button type="button" class="btn b-danger b-sm" id="b-del" style="margin-right:auto">Delete booking</button>':'')+'<button type="button" class="btn b-sec" data-bclose>Cancel</button><button type="submit" class="btn b-ok">'+(b?'Save':'Save booking')+'</button></div>';
+  bsum();$('bookdlg').showModal();$('b-conf').focus();
+}
+function bsum(){var p=num($('b-pur').value)||0,s=num($('b-sold').value)||0,c=num($('b-comm').value)||0;if(CFG.commSplit&&$('b-ours')&&num($('b-ours').value)!=null)c=num($('b-ours').value);if($('b-sum'))$('b-sum').innerHTML=''}
+$('bookf').addEventListener('input',function(){bsum()});
+$('bookf').addEventListener('change',function(e){
+  if(e.target.id==='b-via'&&!bkCtx.b){var o=bkCtx.o,r=(o.r||{})[e.target.value]||{},m=mult(cur);if(num(r.p)!=null)$('b-pur').value=r2(num(r.p)*m);$('b-comm').value=num(r.c)!=null?r2(num(r.c)*m):0;bsum()}
+});
+$('bookf').addEventListener('click',function(e){
+  if(e.target.closest('[data-bclose]'))$('bookdlg').close();
+  if(e.target.id==='b-del'||e.target.closest('#b-del')){
+    if(!bkCtx||!bkCtx.b)return;
+    var bdel=e.target.id==='b-del'?e.target:e.target.closest('#b-del');
+    if(!bdel.classList.contains('arm')){
+      bdel.classList.add('arm');
+      bdel.textContent='Click again to delete';
+      return;
+    }
+    var sObj=cur||(bkCtx.b?SHEETS.filter(function(x){return (x.bookings||[]).some(function(k){return k.id===bkCtx.b.id})})[0]:null);
+    if(!sObj)return;
+    var bObj=bkCtx.b;
+    sObj.bookings=(sObj.bookings||[]).filter(function(x){return x.id!==bObj.id});
+    if(sObj.bookings.length===0&&sObj.status==='booked')sObj.status='comparing';
+    log(sObj,'Deleted booking '+(bObj.conf||''));
+    touch(sObj);$('bookdlg').close();render();HMB.flush();toast('Booking deleted.');
+    return;
+  }
+});
+$('bookf').addEventListener('submit',function(e){
+  e.preventDefault();var p=num($('b-pur').value),sd=num($('b-sold').value);
+  if(p==null){toast('Enter the purchase price.');$('b-pur').focus();return}
+  if(sd==null){toast('Enter what the client is paying.');$('b-sold').focus();return}
+  if(!$('b-by').value){toast('Choose who made this booking.');$('b-by').focus();return}
+  var o=bkCtx.o,b=bkCtx.b||{id:rid('b'),opt:o.id,by:meId()};
+  b.via=$('b-via').value;b.currency=cur.currency||'INR';b.conf=$('b-conf').value.trim();if(CFG.bookPin)b.pin=$('b-pin').value.trim();b.purchase=r2(p);b.sold=r2(sd);b.comm=r2(num($('b-comm').value)||0);if(CFG.commSplit){b.ours=num($('b-ours').value)==null?0:r2(num($('b-ours').value));b.comm=b.ours}b.on=$('b-on').value||TODAY;b.by=$('b-by').value;if($('b-recd'))b.commRecd=$('b-recd').checked;
+  if(!bkCtx.b){cur.bookings=(cur.bookings||[]).concat([b]);cur.status='booked';log(cur,'Booked '+optTitle(o)+' with '+SN[b.via]+(b.conf?' ('+b.conf+')':''))}else log(cur,'Edited booking for '+optTitle(o));
+  touch(cur);$('bookdlg').close();render();toast(bkCtx.b?'Booking saved.':'Booking saved. Create the invoice when you’re ready.');
+});
+
+/* ---------- Events ---------- */
+$('main').addEventListener('click',function(e){
+  var b,t=e.target;
+  if(b=t.closest('[data-sdel]')){
+    e.stopPropagation();
+    var sid=b.dataset.sdel,s=SHEETS.filter(function(x){return x.id===sid})[0];
+    if(!s)return;
+    if(!b.classList.contains('arm')){
+      b.classList.add('arm');
+      b.style.background='#DC2626';b.style.color='#fff';b.style.borderColor='#DC2626';
+      b.innerHTML='<span style="font-weight:700">Click again to delete</span>';
+      setTimeout(function(){
+        if(b&&b.classList.contains('arm')){
+          b.classList.remove('arm');
+          b.style.background='#fff';b.style.color='var(--bad)';b.style.borderColor='#FECACA';
+          b.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span style="font-weight:600">Delete</span>';
+        }
+      },4000);
+      return;
+    }
+    SHEETS=SHEETS.filter(function(x){return x.id!==sid});
+    cur=null;view='sheets';render();HMB.flush();toast('Rate sheet deleted.');
+    return;
+  }
+  if(b=t.closest('[data-bdel]')){
+    e.stopPropagation();
+    var val=b.dataset.bdel,sid,bid;
+    if(val.indexOf('|')>-1){var p=val.split('|');sid=p[0];bid=p[1]}else{sid=cur?cur.id:null;bid=val}
+    var sObj=SHEETS.filter(function(x){return x.id===sid})[0]||cur;
+    if(!sObj)return;
+    var bk=(sObj.bookings||[]).filter(function(x){return x.id===bid})[0];
+    if(!bk)return;
+    if(!b.classList.contains('arm')){
+      b.classList.add('arm');
+      b.style.background='#DC2626';b.style.color='#fff';b.style.borderColor='#DC2626';
+      b.innerHTML='<span style="font-weight:700">Click again to delete</span>';
+      setTimeout(function(){
+        if(b&&b.classList.contains('arm')){
+          b.classList.remove('arm');
+          b.style.background='#fff';b.style.color='var(--bad)';b.style.borderColor='#FECACA';
+          b.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span style="font-weight:600">Delete</span>';
+        }
+      },4000);
+      return;
+    }
+    sObj.bookings=(sObj.bookings||[]).filter(function(x){return x.id!==bid});
+    if(sObj.bookings.length===0&&sObj.status==='booked')sObj.status='comparing';
+    log(sObj,'Deleted booking '+(bk.conf||''));
+    touch(sObj);render();HMB.flush();toast('Booking deleted.');
+    return;
+  }
+  if(b=t.closest('[data-bedit]')){
+    var val=b.dataset.bedit,sid,bid;
+    if(val.indexOf('|')>-1){var p=val.split('|');sid=p[0];bid=p[1]}else{sid=cur?cur.id:null;bid=val}
+    var sObj=SHEETS.filter(function(x){return x.id===sid})[0]||cur;
+    if(!sObj)return;
+    cur=sObj;
+    var bk2=(sObj.bookings||[]).filter(function(x){return x.id===bid})[0];
+    if(!bk2)return;
+    openBook(allOpts(sObj).filter(function(x){return x.id===bk2.opt})[0]||{},bk2);
+    return;
+  }
+  if(b=t.closest('[data-view]')){view=b.dataset.view;cur=null;render();return}
+  if(t.closest('[data-new]')){cur=newSheet();render();$('e-client').focus();return}
+  if(b=t.closest('[data-recd]')){var p=b.dataset.recd.split('|'),s0=SHEETS.filter(function(x){return x.id===p[0]})[0],bk=(s0.bookings||[]).filter(function(x){return x.id===p[1]})[0];bk.commRecd=true;log(s0,'Commission received: '+inr(ourC(bk)));touch(s0);render();toast('Commission marked as received.');return}
+  if(b=t.closest('[data-open]')){cur=SHEETS.filter(function(x){return x.id===b.dataset.open})[0];render();window.scrollTo(0,0);return}
+  if(t.id==='export'){exportCSV();return}
+  if(!cur)return;var s=cur;
+  if(t.closest('[data-back]')){cur=null;view='sheets';render();return}
+  if(b=t.closest('[data-kind]')){fKind=b.dataset.kind;render();return}
+  if(b=t.closest('[data-add-region]')){var reg=b.dataset.addRegion,last=s.options[s.options.length-1];var no=newOpt({kind:last?last.kind:CFG.kind.def,date:last?last.date:'',region:reg,name:reg==='incl'?'Worldwide Incl. USA & Canada':'Worldwide Excl. USA & Canada'});s.options.push(no);touch(s);render();$('n-'+no.id).focus();return}
+  if(t.closest('[data-addopt]')){var last=s.options[s.options.length-1];var no=newOpt({kind:last?last.kind:CFG.kind.def,date:last?last.date:''});s.options.push(no);touch(s);render();$('n-'+no.id).focus();return}
+  if(b=t.closest('[data-dup]')){var src=s.options.filter(function(x){return x.id===b.dataset.dup})[0],cp=JSON.parse(JSON.stringify(src));cp.id=rid('o');cp.q=false;cp.r={};var ks=CFG.kind.opts.map(function(k){return k[0]});cp.kind=ks[(ks.indexOf(src.kind)+1)%ks.length];s.options.splice(s.options.indexOf(src)+1,0,cp);touch(s);render();toast('Copied as '+KIND[cp.kind]+'. Fill in its prices.');return}
+  if(b=t.closest('[data-rmo]')){e.stopPropagation();if(!b.classList.contains('arm')){b.classList.add('arm');b.style.background='#DC2626';b.style.color='#fff';b.style.borderColor='#DC2626';b.textContent='Click again';setTimeout(function(){if(b&&b.classList.contains('arm')){b.classList.remove('arm');b.style.background='#fff';b.style.color='var(--bad)';b.style.borderColor='#FECACA';b.textContent='Delete';}},4000);return}s.options=s.options.filter(function(x){return x.id!==b.dataset.rmo});if(!s.options.length)s.options=[newOpt()];touch(s);render();HMB.flush();toast('Option deleted.');return}
+  if(b=t.closest('[data-book]')){openBook(s.options.filter(function(x){return x.id===b.dataset.book})[0],null);return}
+  if(b=t.closest('[data-bedit]')){var bk2=s.bookings.filter(function(x){return x.id===b.dataset.bedit})[0];openBook(s.options.filter(function(x){return x.id===bk2.opt})[0]||{},bk2);return}
+  if(b=t.closest('[data-status]')){s.status=b.dataset.status;log(s,s.status==='lost'?'Marked as not going ahead':'Reopened');touch(s);render();return}
+  if(t.id==='q-copy'){copyText(quoteText(s));return}
+  if(t.id==='q-wa'){var m=member(s.client),ph=m&&m.phone?String(m.phone).replace(/\D/g,''):'';if(ph.length===10)ph='91'+ph;var a=document.createElement('a');a.href='https://wa.me/'+ph+'?text='+encodeURIComponent(quoteText(s));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();if(!ph)toast('No phone number saved for this client. Choose the chat in WhatsApp.');return}
+  if(t.id==='q-pdf'){quotePDF(s,t);return}
+  if(t.id==='q-sent'){s.status='quoted';s.quote=s.quote||{};s.quote.sentAt=stamp();log(s,'Quote sent with '+quoteLines(s).length+' option'+(quoteLines(s).length===1?'':'s'));touch(s);render();toast('Marked as sent.');return}
+  if(b=t.closest('[data-inv]')){var bk3=s.bookings.filter(function(x){return x.id===b.dataset.inv})[0],o3=s.options.filter(function(x){return x.id===bk3.opt})[0]||{};
+    bk3.invoiced=true;bk3.invSig=bsig(bk3);touch(s);HMB.flush();
+    HMB.post({t:'goto',page:'invoices',extra:{view:'new',prefill:{client:s.client,lines:[{type:CFG.invType,desc:[optTitle(o3),o3.detail,s.city,o3.date?fds(o3.date):(s.from?fds(s.from):'')].filter(Boolean).join(', ')+(CFG.key==='insurance'?' · '+CFG.refLabel+' '+(bk3.conf||''):''),cost:bk3.purchase,charge:r2(Math.max(0,bk3.sold-bk3.purchase))}]}}});
+    if(!HMB.inShell)toast('Open Invoices to finish this invoice.');return}
+});
+$('main').addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='q'){q=t.value;render();return}
+  if(!cur)return;var s=cur,k,o,tr=t.closest('[data-row]');
+  if(k=t.dataset.s){if(t.tagName==='SELECT')return;s[k]=t.type==='number'?Math.max(0,+t.value||0):t.value;touch(s);if(k==='client'){var h=document.querySelector('.eh h2');if(h)h.textContent=s.client||'New '+CFG.noun+' quote';refreshQuote()}else if(k==='pax'||k==='from'||k==='to')refreshCalc();else refreshQuote();return}
+  if(tr){o=s.options.filter(function(x){return x.id===tr.dataset.row})[0];
+    if(k=t.dataset.o){if(t.tagName==='SELECT')return;o[k]=t.value;if(k==='pu'||k==='dr'){if(o.pu==null)o.pu=$('pu-'+o.id).value;if(o.dr==null)o.dr=$('dr-'+o.id).value;o.name=[o.pu,o.dr].filter(function(x){return String(x||'').trim()}).join(' → ')}touch(s);refreshQuote();return}
+    if(k=t.dataset.p){o.r=o.r||{};o.r[k]=o.r[k]||{};o.r[k].p=num(t.value);if(o.r[k].p==null&&num(o.r[k].c)==null)delete o.r[k];touch(s);refreshRow(o);return}
+    if(k=t.dataset.c){o.r=o.r||{};o.r[k]=o.r[k]||{};o.r[k].c=num(t.value);touch(s);refreshRow(o);return}}
+  if(t.id==='q-v'){s.quote=s.quote||{};s.quote.v=t.value===''?0:+t.value;touch(s);refreshQuote();return}
+  if(t.id==='q-note'){s.quote=s.quote||{};s.quote.note=t.value;touch(s);refreshQuote();return}
+  if(k=t.dataset.sell){s.quote=s.quote||{};s.quote.sell=s.quote.sell||{};var v=num(t.value);if(v==null)delete s.quote.sell[k];else s.quote.sell[k]=v;touch(s);refreshQuote();return}
+});
+$('main').addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='fstatus'){fStatus=t.value;render();return}if(t.id==='fwho'){fWho=t.value;render();return}
+  if(t.id==='bmonth'){bMonth=t.value;render();return}if(t.id==='bwho'){bWho=t.value;render();return}if(t.id==='bcomm'){bComm=t.value;render();return}
+  if(!cur)return;var s=cur,k,tr=t.closest('[data-row]');
+  if((k=t.dataset.s)&&t.tagName==='SELECT'){s[k]=t.value;touch(s);if(k==='currency')render();else if(k==='basis')refreshCalc();return}
+  if(k==='client'){$('ehw').innerHTML=ehHTML(s);return}
+  if(t.id==='q-mode'){s.quote=s.quote||{};s.quote.mode=t.value;if(t.value==='pct')s.quote.v=10;else delete s.quote.v;touch(s);render();return}
+  if(tr&&(k=t.dataset.o)&&t.tagName==='SELECT'){var o=s.options.filter(function(x){return x.id===tr.dataset.row})[0];o[k]=t.value;touch(s);tr.classList.toggle('dim',!shown(o));refreshRow(o);return}
+  if(k=t.dataset.quote){var o2=s.options.filter(function(x){return x.id===k})[0];o2.q=t.checked;touch(s);render();return}
+});
+function exportCSV(){
+  function c(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var rows=[['Booked on','Booked by','Client',CFG.cityLabel,'From','To',CFG.commSplit?'Adults':'Travellers',CFG.itemLabel,'Details','Type','Date','Booked with',CFG.refLabel,CFG.commSplit?'Booking amount':'Purchase','Sold'].concat(CFG.commSplit?['Your commission']:['Commission']).concat(['Commission received','Earned'])];
+  allBookings().forEach(function(x){var b=x.b,s=x.s,o=x.o;rows.push([b.on,sname(b.by),s.client,s.city,s.from,s.to,s.pax,o.name,o.detail,KIND[o.kind],o.date+(o.time?' '+o.time:''),SN[b.via]||b.via,b.conf+(b.pin?' / PIN '+b.pin:''),b.purchase,b.sold,ourC(b),b.commRecd?'Yes':'No',earned(b)])});
+  var csv='﻿'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n'),fn='Aura Voyages '+CFG.title.toLowerCase()+' bookings '+TODAY+'.csv';
+  if(HMB.inShell)HMB.post({t:'download',filename:fn,data:csv});else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=fn;a.click()}
+}
+
+/* ---------- Shared data ---------- */
+HMB.reg('staff',{ro:true,get:function(){return STAFF},set:function(a){STAFF=a.filter(function(x){return !x.gone}).sort(function(a,b){return (a.n||'').localeCompare(b.n||'')})},key:function(x){return x.id}});
+HMB.reg('members',{ro:true,get:function(){return MEMBERS},set:function(a){MEMBERS=a},key:function(m){return m.id}});
+HMB.reg(CFG.coll,{get:function(){return SHEETS},set:function(a){SHEETS=a},key:function(s){return s.id}});
+HMB.ready({
+  data:function(){if(cur&&SHEETS.some(function(x){return x.id===cur.id}))cur=SHEETS.filter(function(x){return x.id===cur.id})[0];render()},
+  ctx:function(){render()},
+  nav:function(m){if(m.view==='book'){view='book';cur=null}if(m.open){cur=SHEETS.filter(function(x){return x.id===m.open})[0]||null}if(m.newSheet){cur=newSheet()}render()}
+});
+render();
+setInterval(function(){var d=istDate();if(d!==TODAY){TODAY=d;if(!HMB.busy())render()}},300000);
+</script>

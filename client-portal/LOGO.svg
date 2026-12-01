@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64">
+  <rect width="280" height="64" rx="12" fill="none"/>
+  <g transform="translate(8,10)">
+    <circle cx="22" cy="22" r="20" fill="#00183C"/>
+    <path d="M22 6L27 20L40 22L27 25L22 38L18 25L6 22L18 20Z" fill="#F5C542"/>
+    <circle cx="22" cy="22" r="3.5" fill="#00183C"/>
+  </g>
+  <text x="58" y="33" font-family="Poppins,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#00183C" letter-spacing="0.5">AURA <tspan fill="#D97706">VOYAGES</tspan></text>
+  <text x="59" y="50" font-family="Poppins,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="2.2">LUXURY TRAVEL &amp; CONCIERGE</text>
+</svg>

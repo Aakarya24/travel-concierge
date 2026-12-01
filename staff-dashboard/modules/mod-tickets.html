@@ -1,0 +1,1118 @@
+<title>Aura Voyages Tickets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  color-scheme:light;
+  --navy:#073763; --navy-light:#105493; --yellow:#F5C542; --sky:#3CADE0;
+  --page:#F4F6F9; --line:#E2E8F0; --line-soft:#EEF2F6; --head:#F8FAFC;
+  --text:#0B2440; --muted:#4A5B6E; --faint:#6B7B8D;
+  --blue-wash:#E6F0F9; --sky-wash:#E8F5FC; --yellow-wash:#FEF6DC;
+  --ok:#1B7F4B; --ok-wash:#E4F4EA; --ok-cell:#D3EFDD; --warn:#9A5B00; --warn-wash:#FFF1D6; --bad:#B42318; --bad-wash:#FDECEA; --purple:#5B3FA8; --purple-wash:#EFEAFB;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--page);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.in{width:100%;max-width:none;margin:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;padding-block:11px}
+.top img{height:34px}.top h1{font-size:17px;font-weight:600;color:var(--navy);padding-left:16px;border-left:1px solid var(--line)}
+.in-shell .top{display:none}
+main{padding-block:20px 60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;font-weight:600;font-size:13.5px;padding:9px 15px;white-space:nowrap;background:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.b-pri{background:var(--navy);color:#fff}.b-pri:hover{background:var(--navy-light)}
+.b-acc{background:var(--yellow);color:var(--navy)}
+.b-sec{background:#fff;border-color:var(--line);color:var(--navy)}.b-sec:hover{border-color:#C3D1DE}
+.b-ok{background:var(--ok);color:#fff}
+.b-sm{padding:6px 11px;font-size:12.5px}
+.b-xs{padding:4px 8px;font-size:12px;border-radius:7px}
+.b-link{padding:4px 6px;color:var(--navy-light);font-size:12.5px}
+.b-danger{background:#fff;border-color:#F3C6C1;color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:22px;color:var(--navy);font-weight:700}
+.head p{color:var(--muted);font-size:13px}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;text-align:left;border-left:4px solid var(--c)}
+.tile small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.tile b{display:block;font-size:21px;font-weight:700;color:var(--navy);line-height:1.25}
+.tile span{font-size:11.5px;color:var(--faint)}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;max-width:200px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1 1 240px;min-width:200px;max-width:none}
+.search svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex-shrink:0}
+.search input{border:0;outline:0;padding:8px 0;font-size:13px;width:100%;background:transparent}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--page);color:var(--muted);white-space:nowrap}
+.s-comparing{background:var(--blue-wash);color:var(--navy-light)}.s-quoted{background:var(--purple-wash);color:var(--purple)}.s-booked{background:var(--ok-wash);color:var(--ok)}.s-lost{background:var(--page);color:var(--faint)}
+.c-warn{background:var(--warn-wash);color:var(--warn)}.c-ok{background:var(--ok-wash);color:var(--ok)}.c-bad{background:var(--bad-wash);color:var(--bad)}.c-bf{background:var(--yellow-wash);color:#7A5600}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+/* Lists */
+.tw{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;min-width:880px}
+.list th{background:var(--head);text-align:left;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:11px 12px;border-bottom:1px solid var(--line-soft);font-size:13.5px;vertical-align:top}
+.list tr.click{cursor:pointer}.list tr.click:hover td{background:#FBFCFE}
+.list td b{color:var(--navy)}.list td small{display:block;font-size:12px;color:var(--muted)}
+.list .r{text-align:right}
+.list tfoot td{font-weight:700;background:var(--head);border-top:1px solid var(--line)}
+
+/* Editor */
+.back{border:0;background:none;color:var(--navy-light);font-weight:600;font-size:13px;padding:4px 0;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.eh h2{font-size:21px;color:var(--navy);font-weight:700}
+.eh .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;min-width:0}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h3{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px}
+.sec-h .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.w2{grid-column:span 2}.f.w3{grid-column:span 3}
+.f label{font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%;min-width:0}
+.f small{font-size:11.5px;color:var(--faint)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filt span{font-size:12px;color:var(--muted);font-weight:600}
+.fc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.fc.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.gridw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+.cmp th{background:var(--head);font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cmp th small{display:block;font-size:10px;text-transform:none;letter-spacing:0;color:var(--faint);font-weight:500}
+.cmp td{padding:6px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:center;background:#fff}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .sticky{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 0 var(--line)}
+.cmp th.sticky{z-index:2}
+.cmp input{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:13px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.cmp input.txt{text-align:left}
+.cmp .hc{width:190px;min-width:190px}
+.cmp .hc input+input{margin-top:4px}
+.cmp .pc{width:88px;min-width:88px}
+.cmp .pc input+input{margin-top:4px}
+.cmp .cat{width:112px;min-width:112px}
+.cmp .cat select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px 4px;font-size:12px;background:#fff}
+.cmp .cat select+select{margin-top:4px}
+.cmp .net{display:block;font-size:11px;color:var(--faint);margin-top:3px;text-align:right}
+.cmp td.low{background:var(--ok-cell)}
+.cmp td.low input{border-color:#9ED3B2;background:#F3FBF6}
+.cmp td.low .net{color:var(--ok);font-weight:600}
+.cmp .best{width:120px;min-width:120px;text-align:right}
+.cmp .best b{display:block;font-size:14px;color:var(--navy)}
+.cmp .best small{display:block;font-size:11px;color:var(--muted)}
+.cmp .best b.pn{font-size:13px;margin-top:4px}.cmp .best small.via{margin-top:4px;color:var(--navy-light);font-weight:600}
+.cmp tr.cheap td.best b{color:var(--ok)}
+.star{display:inline-block;background:var(--ok);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+.cmp .act{width:96px;min-width:96px}
+.cmp .act label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--navy);justify-content:center}
+.cmp .act input[type=checkbox]{width:16px;height:16px;accent-color:var(--navy)}
+.cmp .act .btn{margin-top:5px;width:100%}
+.cmp .act .rm{display:block;margin:4px auto 0;border:0;background:none;color:var(--faint);font-size:11.5px}
+.cmp tr.dim td{opacity:.35}
+.cmp tr.booked td.sticky{box-shadow:inset 4px 0 0 var(--ok),1px 0 0 var(--line)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) 120px 84px 130px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft)}
+.qline b{display:block;font-size:13.5px}.qline small{display:block;font-size:12px;color:var(--muted)}
+.qline input{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:13px;width:100%;text-align:right}
+.qline.qhd{padding:2px 0;border-top:0;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}.qline.qhd span:last-child{text-align:right}
+.qmk{display:flex;align-items:center;gap:4px}.qmk input{text-align:right}.qmk span{font-size:12.5px;color:var(--muted)}
+.qline .cost{text-align:right;font-size:12.5px;color:var(--muted)}
+.qprev{background:var(--page);border-radius:10px;padding:14px}
+.quote{background:#fff;border-radius:10px;padding:22px 22px 18px;box-shadow:0 2px 10px rgba(7,55,99,.08);color:var(--text)}
+.quote .qh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:12px}
+.quote .qh img{height:36px}
+.quote .qh div{text-align:right;font-size:12px;color:var(--muted)}
+.quote .qh div b{display:block;font-size:15px;color:var(--navy);letter-spacing:1px}
+.quote h4{font-size:17px;color:var(--navy);margin-bottom:2px}
+.quote .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.qo{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.qo .t{flex:1;min-width:0}
+.qo .t b{display:block;font-size:14.5px;color:var(--navy)}
+.qo .t span{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.qo .t span.chip{display:inline-flex;margin:0 4px 0 0;font-size:11px}
+.qo .p{text-align:right}
+.qo .p b{display:block;font-size:17px;color:var(--navy)}
+.qo .p b.pn{font-size:14px;margin-top:6px}.qo .p small{display:block;font-size:11px;color:var(--faint)}
+.quote .qf{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px;line-height:1.55}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qsub{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:10px 0;border-top:1px solid var(--line-soft)}
+.mrow .ma{display:flex;gap:6px;align-items:center;padding-bottom:6px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mrow .mh,.mrow .mr{grid-column:1/-1}}
+.pdfbox{position:fixed;left:-10000px;top:0;width:700px;background:#fff}
+
+.bk{display:flex;flex-direction:column}
+.money{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.money b{color:var(--text)}
+.earn{color:var(--ok);font-weight:700}
+.log{list-style:none}.log li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.log li b{color:var(--text);font-weight:600}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 60px rgba(7,30,55,.35);margin:auto}
+dialog::backdrop{background:rgba(7,30,55,.5)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh b{font-size:16px;color:var(--navy)}.dh .btn{margin-left:auto}
+.db{padding:16px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.db .full{grid-column:1/-1}
+.db .sum{grid-column:1/-1;background:var(--ok-wash);border-radius:8px;padding:10px 12px;font-size:13px}
+.df{display:flex;gap:10px;justify-content:flex-start;padding:12px 120px 12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.check input{width:17px;height:17px;accent-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+
+@media(max-width:1200px){.qwrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.w2,.f.w3{grid-column:1/-1}}
+@media(max-width:560px){.qo{flex-direction:column;gap:6px}.qo .p{text-align:left}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.head .right{margin-left:0;width:100%}.search{max-width:none}.bar select{max-width:none;flex:1}.db{grid-template-columns:minmax(0,1fr)}.qline{grid-template-columns:minmax(0,1fr) 76px 110px}.qline .cost{display:none}.eh .right{margin-left:0}}
+
+.segs{display:flex;flex-direction:column;gap:0}
+.sgrow{display:grid;grid-template-columns:24px minmax(58px,.6fr) minmax(58px,.6fr) minmax(84px,.9fr) minmax(132px,1.3fr) minmax(100px,1fr) minmax(100px,1fr) minmax(104px,1fr) minmax(84px,.9fr) 28px;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line-soft)}
+.sgrow:first-child{border-top:0}
+.sgrow .no{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;margin-bottom:7px}
+.sgrow .f input,.sgrow .f select{padding:7px 8px;font-size:13px}
+.sgrow .up{text-transform:uppercase}
+.sgrow .x{border:0;background:none;color:var(--faint);font-size:18px;line-height:1;padding:6px;margin-bottom:3px}
+.sgrow .x:hover{color:var(--bad)}
+.lay{display:flex;align-items:center;gap:8px;margin:2px 0 2px 36px;padding:6px 10px;border-radius:8px;background:var(--yellow-wash);color:#7A5600;font-size:12.5px;font-weight:600}
+.lay.j{background:var(--blue-wash);color:var(--navy-light)}
+.lay.bad{background:var(--bad-wash);color:var(--bad)}
+.jh{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 2px}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:end}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.calc div{background:var(--head);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
+.calc small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.calc b{display:block;font-size:18px;color:var(--navy);margin-top:2px}
+.calc span{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+.calc .hi{background:var(--ok-wash);border-color:#BFE3CC}.calc .hi b{color:var(--ok)}
+.calc .earn{background:var(--sky-wash);border-color:#C5E6F6}
+.rate{font-size:12px;color:var(--muted);margin-top:8px}.rate button{border:0;background:none;color:var(--navy-light);font-weight:600;text-decoration:underline;font-size:12px;padding:0 2px}
+.cil{list-style:none}.cil li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line-soft);font-size:13px;flex-wrap:wrap}.cil li:first-child{border-top:0}
+.cil b{color:var(--navy)}
+.qj{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.qj h5{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy-light);margin-bottom:6px}
+.qs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:5px 0}
+.qs b{display:block;font-size:14px;color:var(--navy)}.qs small{display:block;font-size:12px;color:var(--muted)}.qs .fl{text-align:right;font-size:12px;color:var(--muted)}
+.ql{font-size:12px;color:#7A5600;background:var(--yellow-wash);border-radius:6px;padding:3px 8px;margin:3px 0;display:inline-block}
+.qp{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-top:2px solid var(--navy);margin-top:12px;padding-top:12px}
+.qp .l small{display:block;font-size:12px;color:var(--muted)}
+.qp .r{text-align:right}.qp .r b{display:block;font-size:20px;color:var(--navy)}.qp .r small{display:block;font-size:11.5px;color:var(--faint)}
+.qsave{margin-top:8px;font-size:12.5px;color:var(--ok);font-weight:600}
+.tt b{display:block}.tt small{display:block}
+.stale{background:#FFF1D6;border:1px solid #F2D9A6;color:#7A4A00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.qwrap.one{grid-template-columns:minmax(0,1fr)}
+.jfh,.jfr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr);gap:8px 10px;align-items:center}
+.jfh{margin-top:12px;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}
+.jfr{padding:7px 0;border-top:1px solid var(--line-soft)}.jfr b{display:block;font-size:13.5px;color:var(--navy)}.jfr small{display:block;font-size:11.5px;color:var(--muted)}
+.jfr input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;width:100%;min-width:0;background:#fff}
+.itw{overflow-x:auto}
+.itab{width:100%;border-collapse:collapse;font-size:11.5px;color:#111;min-width:760px}
+.itab th,.itab td{border:1px solid #9AA6B2;padding:6px 6px;text-align:center;vertical-align:middle}
+.itab thead th{font-weight:700;background:#fff}
+.itab th.ttl{font-size:13px;letter-spacing:.3px;padding:9px}
+.itab td.fee{font-weight:600}
+.itab tr.gap td{height:14px;padding:0;border-left:1px solid #9AA6B2;border-right:1px solid #9AA6B2}
+.itab tfoot td{text-align:right;font-size:12px;padding:8px 10px}
+.pdfbox.wide{width:1060px}
+.ptab th.lg{padding:10px}.ptab th.lg img{height:58px}
+.ptab th.nt{font-weight:700}.ptab td.nl{font-weight:600;font-size:11.5px;padding:6px 8px}
+.ptab tfoot td{text-align:center}
+.jpb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.jph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;align-items:center;margin-bottom:6px}.jph b{display:block;color:var(--navy);font-size:13.5px}.jph small{font-size:11.5px;color:var(--muted)}
+.jpr{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) 28px;gap:8px;align-items:center;padding:4px 0}
+.jprh{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px}
+.jph input,.jpr input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;width:100%;min-width:0;background:#fff}
+.jpr .x{border:0;background:none;color:var(--faint);font-size:18px}
+@media(max-width:700px){.jph{grid-template-columns:minmax(0,1fr)}.jprh{display:none}.jpr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jpr .x{justify-self:end}}
+@media(max-width:700px){.jfh{display:none}.jfr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jfr>div{grid-column:1/-1}}
+@media(max-width:1000px){.sgrow{grid-template-columns:repeat(4,minmax(0,1fr))}.sgrow .no{grid-column:1/4;margin-bottom:0}.sgrow .x{grid-column:4;grid-row:1;justify-self:end}}
+@media(max-width:900px){.pg,.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sgrow .no{grid-column:1}.sgrow .x{grid-column:2;grid-row:1;justify-self:end}.lay{margin-left:0}}
+
+.eh{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;flex-wrap:wrap}
+.eh .right{margin-left:0!important;display:flex;gap:8px;justify-content:flex-start!important}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.head .right{display:flex;gap:8px;justify-content:flex-start!important;margin-left:0!important}
+.qacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important}
+main.in{padding-bottom:32px}
+</style>
+
+<header class="top"><div class="in"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgNjQiIHdpZHRoPSIyODAiIGhlaWdodD0iNjQiPgogIDxyZWN0IHdpZHRoPSIyODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0ibm9uZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsMTApIj4KICAgIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjIiIHI9IjIwIiBmaWxsPSIjMDAxODNDIi8+CiAgICA8cGF0aCBkPSJNMjIgNkwyNyAyMEw0MCAyMkwyNyAyNUwyMiAzOEwxOCAyNUw2IDIyTDE4IDIwWiIgZmlsbD0iI0Y1QzU0MiIvPgogICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIyMiIgcj0iMy41IiBmaWxsPSIjMDAxODNDIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjU4IiB5PSIzMyIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzAwMTgzQyIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+QVVSQSA8dHNwYW4gZmlsbD0iI0Q5NzcwNiI+Vk9ZQUdFUzwvdHNwYW4+PC90ZXh0PgogIDx0ZXh0IHg9IjU5IiB5PSI1MCIgZm9udC1mYW1pbHk9IlBvcHBpbnMsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhCIiBsZXR0ZXItc3BhY2luZz0iMi4yIj5MVVhVUlkgVFJBVkVMICZhbXA7IENPTkNJRVJHRTwvdGV4dD4KPC9zdmc+" alt="Aura Voyages"><h1>Tickets</h1></div></header>
+<main class="in" id="main"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ===== Aura Voyages service charges (from the Members and Non-Members rate cards). Edit here only: every section reads from this. ===== */
+var HM_RATES={
+  /* Flight tickets: per passenger, one way */
+  tickets:{
+    'points|intl':{label:'International Point (Redemption) Tickets',member:{'Business':6000,'Premium Economy':4000,'Economy':2900},non:{'Business':7500,'Premium Economy':5000,'Economy':3750}},
+    'revenue|intl':{label:'International Revenue Tickets',member:{'Business':1750,'Premium Economy':1250,'Economy':1000},non:{'Business':2000,'Premium Economy':1500,'Economy':1250}},
+    'points|dom':{label:'Domestic Point (Redemption) Tickets',member:{'Business':2000,'Economy':1000},non:{'Business':2000,'Economy':1000}},
+    'revenue|dom':{label:'Domestic Revenue Tickets',member:{'Business':350,'Economy':250},non:{'Business':350,'Economy':250}}
+  },
+  /* Changes to a booking: per request */
+  changes:{'Date change':200,'Seat':200,'Meal':200,'Fast Forward':200},
+  /* Travel services */
+  hotelNight:{member:200,non:250},
+  insurancePax:{member:200,non:250},
+  trainOneWay:{member:500,non:500},
+  trainReturn:{member:1000,non:1000},
+  gyg:{member:250,non:250},
+  transfer:{member:250,non:250},
+  /* Visa and passport: per person */
+  visa:{evisa:{label:'E-Visa (incl. all documentation)',v:1000},doc:{label:'US / Schengen / Canada and all other visas requiring documentation',v:3000},passport:{label:'New passport application / renewal (excl. process fees)',v:1500}},
+  /* Membership */
+  plans:{'Family (up to 4)':24999,'Additional family member':5000,'Individual':17999},
+  terms:['Service charges are final and non-negotiable under all circumstances.','In the event of any cancellation, service charges are strictly non-refundable.','Any changes to bookings after confirmation may attract additional service fees.']
+};
+
+/* ===== Aura Voyages staff dashboard: link between this section and the shared database ===== */
+function istNow(){return Date.now()+19800000}            /* IST wall-clock, as UTC-based ms */
+function istDate(){return new Date(istNow()).toISOString().slice(0,10)}
+function hnum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)+1}
+var _nid=0;function newId(){return Date.now()*1000+(Math.floor(Math.random()*900)+(_nid=(_nid+1)%100))}
+function rid(p){return (p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var HMB=(function(){
+  var C={},saved={},PL={},ctx={},inShell=window.parent!==window,pend=null,H={data:function(){},ctx:function(){},nav:function(){}};
+  function sk(s){return String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').replace(/^\.+$/,'_').slice(0,180)||'_'}
+  function stab(v){if(Array.isArray(v))return '['+v.map(stab).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+stab(v[k])}).join(',')+'}';return JSON.stringify(v===undefined?null:v)}
+  function snap(c){var o={},d=C[c];d.get().forEach(function(r){if(r)o[sk(d.key(r))]=stab(r)});return o}
+  function post(m,tr){m.hm=1;if(inShell)parent.postMessage(m,'*',tr||[])}
+  function flush(){
+    for(var c in C){var d=C[c];if(!d.loaded||d.ro)continue;if(d.prep)d.get().forEach(function(r){if(r)d.prep(r)});
+      var now=snap(c),old=saved[c]||{},k;
+      PL[c]=PL[c]||{};
+      for(k in now)if(now[k]!==old[k]){post({t:'set',c:c,k:k,v:JSON.parse(now[k])});PL[c][k]={j:now[k],t:Date.now()}}
+      for(k in old)if(!(k in now)){post({t:'del',c:c,k:k});PL[c][k]={j:null,t:Date.now()}}
+      saved[c]=now}
+  }
+  var ft;function soon(ms){clearTimeout(ft);ft=setTimeout(flush,ms||80)}
+  ['click','change','submit'].forEach(function(e){document.addEventListener(e,function(){soon()},true)});
+  document.addEventListener('input',function(){soon(700)},true);
+  function busy(){if(document.querySelector('dialog[open]'))return true;var a=document.activeElement;
+    return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))}
+  function apply(force){
+    if(!pend||(!force&&busy()))return;flush();var p=pend,changed=false;pend=null;
+    for(var c in p){var d=C[c];if(!d)continue;var docs=p[c],pl=PL[c]||{};
+      for(var pk in pl){var e=pl[pk],inc=docs[pk]!==undefined?stab(docs[pk]):null;if(inc===e.j){delete pl[pk];continue}if(Date.now()-e.t<20000){if(e.j===null)delete docs[pk];else docs[pk]=JSON.parse(e.j)}else delete pl[pk]}
+      var keys=Object.keys(docs).sort(),cur=d.loaded?snap(c):null,
+        same=!!cur&&Object.keys(cur).length===keys.length&&keys.every(function(k){return cur[k]===stab(docs[k])});
+      var first=!d.loaded;d.loaded=true;
+      saved[c]={};keys.forEach(function(k){saved[c][k]=stab(docs[k])});
+      if(same&&!first)continue;
+      d.set(keys.map(function(k){return docs[k]}));changed=true}
+    if(changed)H.data();soon();
+  }
+  window.addEventListener('message',function(e){var m=e.data;if(!m||!m.hm||e.source!==parent)return;
+    if(m.t==='data'){pend=pend||{};for(var c in m.data)pend[c]=m.data[c];apply(m.force)}
+    if(m.t==='ctx'){ctx=m.ctx;H.ctx(ctx)}
+    if(m.t==='nav'){H.nav(m)}
+    if(m.t==='flush'){flush()}
+  });
+  setInterval(function(){apply()},1500);
+  document.addEventListener('focusout',function(){setTimeout(function(){apply()},60)});
+  document.addEventListener('close',function(){setTimeout(function(){apply()},60)},true);
+  window.addEventListener('pagehide',flush);
+  return {
+    reg:function(c,d){C[c]=d},
+    ready:function(h){for(var k in h)H[k]=h[k];post({t:'ready',colls:Object.keys(C)})},
+    ctx:function(){return ctx},post:post,flush:flush,soon:soon,inShell:inShell,busy:busy,
+    loaded:function(c){return !!(C[c]&&C[c].loaded)}
+  };
+})();
+if(HMB.inShell)document.documentElement.classList.add('in-shell');
+(function(){var st=document.createElement('style');st.textContent=':root,html{color-scheme:light}:where(input,select,textarea){background-color:#fff;color:#0B2440}';(document.head||document.documentElement).appendChild(st)})();
+
+</script>
+<script>
+/* ---------- Setup ---------- */
+var TODAY=istDate(),LOGO='data:image/png;base64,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vLDwG/eE8/s3BCkeAAAACXBIWXMAAC4jAAAuIwF4pT92AAADbmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4NCjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5BYWthcnlhIFNoYXJtYTwvcmRmOmxpPjwvcmRmOlNlcT4NCgkJCTwvZGM6Y3JlYXRvcj48L3JkZjpEZXNjcmlwdGlvbj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj48ZXhpZjpEYXRlVGltZU9yaWdpbmFsPjIwMjQtMTItMzBUMjE6NTI6MTEuMDYzPC9leGlmOkRhdGVUaW1lT3JpZ2luYWw+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDI0LTEyLTMwVDIxOjUyOjExLjA2MzwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PC9yZGY6UkRGPjwveDp4bXBtZXRhPg0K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';
+var STAFF=[],MEMBERS=[],TICKETS=[],CHECKINS=[],SETTINGS=[];
+var PORTALS=[['mmt','MakeMyTrip'],['indigo','IndiGo'],['airindia','Air India'],['other','Other']];
+var BASEPROGS=['Air India Maharaja Club','IndiGo BluChip','Singapore KrisFlyer','Emirates Skywards','Qatar Privilege Club','Etihad Guest','British Airways Club','Virgin Atlantic Flying Club','Air France-KLM Flying Blue','Lufthansa Miles & More','Turkish Miles&Smiles','Air Canada Aeroplan','United MileagePlus','American AAdvantage','Cathay Asia Miles','Thai Royal Orchid Plus','Vietnam Lotusmiles'];
+var CABINS=['Economy','Premium Economy','Business','First'];
+var STATUS={quote:'Quote',booked:'Booked',cancelled:'Cancelled'};
+/* Service charge rate card (same as Invoices): per passenger, per direction */
+var RATES=HM_RATES.tickets; /* shared rate card, see rates.js */
+/* Online check-in windows, hours before departure (same as Check-ins) */
+var AIRLINES={'6E':{n:'IndiGo',h:48},'AI':{n:'Air India',h:48},'QP':{n:'Akasa Air',h:48},'SG':{n:'SpiceJet',h:48},'EK':{n:'Emirates',h:48},'QR':{n:'Qatar Airways',h:48},'SQ':{n:'Singapore Airlines',h:48},'EY':{n:'Etihad',h:30},'BA':{n:'British Airways',h:24},'LH':{n:'Lufthansa',h:23},'AF':{n:'Air France',h:30},'TG':{n:'Thai Airways',h:24},'VN':{n:'Vietnam Airlines',h:24},'CX':{n:'Cathay Pacific',h:48},'XX':{n:'Other airline',h:24}};
+var ALN={'6E':'IndiGo','AI':'Air India','IX':'Air India Express','QP':'Akasa Air','SG':'SpiceJet','UK':'Vistara','EK':'Emirates','QR':'Qatar Airways','SQ':'Singapore Airlines','EY':'Etihad Airways','BA':'British Airways','LH':'Lufthansa','AF':'Air France','KL':'KLM','TK':'Turkish Airlines','LX':'Swiss','TG':'Thai Airways','FD':'Thai AirAsia','AK':'AirAsia','D7':'AirAsia X','VN':'Vietnam Airlines','VJ':'VietJet Air','9G':'Sun PhuQuoc Airways','QH':'Bamboo Airways','CX':'Cathay Pacific','MH':'Malaysia Airlines','TR':'Scoot','QF':'Qantas','NZ':'Air New Zealand','UA':'United Airlines','AA':'American Airlines','DL':'Delta','AC':'Air Canada','NH':'ANA','JL':'Japan Airlines','KE':'Korean Air','OZ':'Asiana','SV':'Saudia','WY':'Oman Air','GF':'Gulf Air','FZ':'flydubai','G9':'Air Arabia','UL':'SriLankan Airlines','BG':'Biman','KU':'Kuwait Airways','MS':'EgyptAir','ET':'Ethiopian Airlines','VS':'Virgin Atlantic','IB':'Iberia','AZ':'ITA Airways','OS':'Austrian','SK':'SAS','AY':'Finnair'};
+var INDIA='DEL BOM BLR MAA CCU HYD LKO AMD PNQ GOI GOX COK TRV JAI IXC SXR ATQ VNS PAT GAU BBI IXB IDR NAG CJB IXM IXE VTZ RPR BHO DED IXJ IXR UDR JDH STV TRZ IXZ IXA AGR GWL KNU HBX IXL BDQ RAJ DIB JRH IMF AJL IXS'.split(' ');
+
+/* ---------- Helpers ---------- */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function r2(n){return Math.round(n*100)/100}
+var CUR_MAP={INR:{s:'₹',l:'INR (₹)'},USD:{s:'$',l:'USD ($)'},EUR:{s:'€',l:'EUR (€)'},GBP:{s:'£',l:'GBP (£)'},AED:{s:'AED ',l:'AED'},THB:{s:'฿',l:'THB (฿)'},SGD:{s:'S$',l:'SGD (S$)'},CHF:{s:'CHF ',l:'CHF'},AUD:{s:'A$',l:'AUD (A$)'},CAD:{s:'C$',l:'CAD (C$)'},JPY:{s:'¥',l:'JPY (¥)'}};
+function curSym(c){return (CUR_MAP[c||'INR']||{s:(c||'INR')+' '}).s}
+function curOpts(v){return Object.keys(CUR_MAP).map(function(k){return '<option value="'+k+'"'+(k===(v||'INR')?' selected':'')+'>'+CUR_MAP[k].l+'</option>'}).join('')}
+function inr(n,c){var code=c||(typeof cur!=='undefined'&&cur&&cur.currency)||'INR';return curSym(code)+(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function inr0(n,c){var code=c||(typeof cur!=='undefined'&&cur&&cur.currency)||'INR';return curSym(code)+Math.round(+n||0).toLocaleString(code==='INR'?'en-IN':'en-US')}
+function nf(n){return (+n||0).toLocaleString('en-IN')}
+function num(v){if(v===''||v==null)return null;var x=parseFloat(String(v).replace(/,/g,''));return isNaN(x)?null:x}
+function fdmy(d){if(!d)return '';var s=String(d).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);var dt=new Date(d);if(isNaN(+dt))return String(d);var day=('0'+dt.getUTCDate()).slice(-2),mo=('0'+(dt.getUTCMonth()+1)).slice(-2),yr=dt.getUTCFullYear();return day+'/'+mo+'/'+yr;}
+function fd(d){return fdmy(d)}
+function fds(d){return fdmy(d)}
+function fdw(d){if(!d)return '';var dt=new Date(String(d).slice(0,10)+'T00:00:00Z');var w=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getUTCDay()]||'';return w+' '+fdmy(d)}
+function dmy(d){return fdmy(d)}
+function t12(t){if(!t)return '';var p=String(t).trim().split(':'),h=('0'+(parseInt(p[0],10)||0)).slice(-2),m=('0'+(parseInt(p[1],10)||0)).slice(-2);return h+':'+m+' hrs'}
+function hm(min){var h=Math.floor(min/60),m=min%60;return (h?h+'h':'')+(h&&m?' ':'')+(m||!h?m+'m':'')}
+function stamp(){var d=new Date(istNow()),h=('0'+d.getUTCHours()).slice(-2),m=('0'+d.getUTCMinutes()).slice(-2);return fdmy(TODAY)+', '+h+':'+m+' hrs'}
+function staff(id){return STAFF.filter(function(s){return s.id===id})[0]}
+function sname(id){var s=staff(id);return s?s.n:''}
+function meId(){var c=HMB.ctx();return c.me?c.me.id:''}
+function meName(){var c=HMB.ctx();return c.me?c.me.n:'Elena'}
+function canInv(){var c=HMB.ctx();return HMB.inShell?c.invEdit===true:true} /* only the accounts team creates invoices */
+function admin(){var c=HMB.ctx();return HMB.inShell?!!c.admin:true}
+var tt;function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},3200)}
+function member(n){n=(n||'').trim().toLowerCase();return MEMBERS.filter(function(m){return (m.name||'').trim().toLowerCase()===n})[0]}
+function log(t,x){t.log=t.log||[];t.log.push({at:stamp(),by:meName(),text:x})}
+function keepFocus(fn){var a=document.activeElement,id=a&&a.id,st=a&&a.selectionStart,en=a&&a.selectionEnd;fn();if(id){var n=$(id);if(n&&n!==a){try{n.focus({preventScroll:true})}catch(ex){n.focus()}try{if(st!=null)n.setSelectionRange(st,en)}catch(e){}}}}
+function progs(){var d=SETTINGS.filter(function(x){return x._k==='progs'})[0],c=d?(d.list||[]).filter(function(p){return (p.t||'a')==='a'}).map(function(p){return p.n}):[];return BASEPROGS.concat(c).concat(['Other'])}
+function staffOpts(v){return '<option value="">Choose staff member</option>'+STAFF.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===v?' selected':'')+'>'+esc(x.full||x.n)+'</option>'}).join('')}
+
+/* ---------- Ticket maths ---------- */
+function pax(t){return Math.max(1,parseInt(t.pax,10)||1)}
+function names(t){return (t.names||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function leadLast(t){if(t.last)return t.last.trim();var n=names(t)[0];if(!n)return '';var p=n.replace(/^(mr|mrs|ms|miss|mstr|dr)\.?\s+/i,'').split(/\s+/);return p[p.length-1]||''}
+function fl(s){var m=String(s.fno||'').toUpperCase().replace(/\s+/g,' ').trim().match(/^([A-Z0-9]{2})\s?-?(\d{1,4}[A-Z]?)$/);return m?{code:m[1],al:AIRLINES[m[1]]?m[1]:'XX',no:m[2]}:{code:'',al:'XX',no:String(s.fno||'').replace(/^[A-Z0-9]{2}\s*/i,'')}}
+function mins(date,time){return date&&time?Date.parse(date+'T'+time+':00Z')/60000:null}
+function arrMin(s){var a=mins(s.date,s.arr);return a==null?null:a+(+s.plus||0)*1440}
+function validSegs(t){return (t.segs||[]).filter(function(s){return s.from||s.to||s.fno||s.date})}
+/* Group flights into journeys: a gap under 24 hours is a layover, otherwise a new journey */
+function journeys(t){var J=[],cur=null,prev=null;
+  validSegs(t).forEach(function(s){var gap=null;if(prev){var a=arrMin(prev),d=mins(s.date,s.dep);if(a!=null&&d!=null)gap=d-a}
+    var same=false;if(cur){if(gap!=null)same=gap<1440;else same=!!(prev.to&&prev.to===s.from&&(!s.date||prev.date===s.date))}
+    if(same)cur.push(s);else{cur=[s];J.push(cur)}prev=s});
+  return J}
+function layover(a,b){var x=arrMin(a),y=mins(b.date,b.dep);if(x==null||y==null)return null;return {min:y-x,at:a.to,change:a.to&&b.from&&a.to!==b.from?b.from:''}}
+function legs(t){return Math.max(1,journeys(t).length)}
+function jx(t,j){t.jx=t.jx||{};return t.jx[j[0].id]||{}}
+function jAir(t,j){var x=jx(t,j);if(x.al)return x.al;var n=[];j.forEach(function(s){var c=fl(s).code,a=ALN[c]||'';if(a&&n.indexOf(a)<0)n.push(a)});return n.join(' / ')}
+function fareTotal(t){var J=journeys(t),any=false,sum=0;J.forEach(function(j){var v=num(jx(t,j).fare);if(v!=null){any=true;sum+=v}});return any?r2(sum*pax(t)):num(t.fare)}
+var PTS_NOTE='The above fares are not guaranteed until booked.\nIn case of date change, penalty will be charged as per airline rules.\nAura Voyages service fee is non-refundable in case of cancellation.\nAward seats are limited and subject to availability. Kindly confirm within 24 hours to secure the seats, as availability may change at any time.';
+var OLD_NOTE='Fares and award seats are subject to availability until the ticket is issued.';
+var CLS=['Economy','Premium Economy','Business','First','Child Economy','Child Premium Economy','Child Business','Child First'];
+function noteOf(t){return t.type==='points'&&(t.quoteNote==null||t.quoteNote===OLD_NOTE)?PTS_NOTE:(t.quoteNote||'')}
+function optFee(t,cls){var c=String(cls||t.cabin||'Economy').replace(/^child\s+/i,'');c=c.charAt(0).toUpperCase()+c.slice(1).toLowerCase();if(/premium/i.test(c))c='Premium Economy';if(c==='First')c='Business';if(scope(t)==='dom'&&c==='Premium Economy')c='Economy';var R0=RATES['points|'+(scope(t)==='dom'?'dom':'intl')],tb=isMember(t)?R0.member:R0.non;return tb[c]||tb['Economy']||0}
+function jopts(t,j){return (jx(t,j).opts||[])}
+function gst(t){return r2(sc(t)*0.18)}
+function scope(t){return t.scope||'intl'}
+function rateKey(t){return (t.type==='points'?'points':'revenue')+'|'+(scope(t)==='dom'?'dom':'intl')}
+function rateCab(t){var c=t.cabin||'Economy';if(c==='First')c='Business';if(scope(t)==='dom'&&c==='Premium Economy')c='Economy';return c}
+function isMember(t){var m=member(t.client);return !!(m&&m.plan)}
+function rateCard(t){var R=RATES[rateKey(t)],tb=isMember(t)?R.member:R.non,v=tb[rateCab(t)]||0,L=legs(t),p=pax(t),same=R.member[rateCab(t)]===R.non[rateCab(t)];
+  return {v:v,total:v*p*L,txt:inr0(v)+' × '+p+' passenger'+(p===1?'':'s')+' × '+L+(L===1?' (one way)':L===2?' (return)':' journeys')+(same?'':isMember(t)?' · member rate':' · non-member rate')}}
+function invSig(t){return JSON.stringify([clientPays(t),sc(t),route(t),t.pnr||'',t.client||'',firstDate(t)])}
+function chgTotal(t){return r2((t.changes||[]).reduce(function(a,c){return a+(num(c.amt)||0)},0))}
+function sc(t){if(t.scAuto!==false)return rateCard(t).total;return num(t.sc)||0}
+/* Totals for a points ticket: typed in the Price section, or worked out from the first class option of each journey × passengers */
+function optSum(t,k){var J=journeys(t);if(!J.length)return null;var sum=0;for(var i=0;i<J.length;i++){var o=jopts(t,J[i]).filter(function(z){return num(z[k])!=null})[0];if(!o)return null;sum+=num(o[k])}return r2(sum*pax(t))}
+function milesV(t){var v=num(t.miles);return v!=null?v:optSum(t,'pts')}
+function taxesV(t){var v=num(t.taxes);return v!=null?v:optSum(t,'tax')}
+function cpp(t){var a=num(t.actual),x=taxesV(t)||0,m=milesV(t);return a!=null&&m?r2((a-x)/m):null}
+function clientPays(t){return t.type==='points'?r2((taxesV(t)||0)+sc(t)+gst(t)):r2((fareTotal(t)||0)+sc(t)+gst(t))}
+function saves(t){var a=num(t.actual);return t.type==='points'&&a!=null?r2(a-clientPays(t)):null}
+function needs(t){return t.type==='points'?(taxesV(t)==null||milesV(t)==null):fareTotal(t)==null}
+function route(t){var J=journeys(t);return J.map(function(j){return [j[0].from].concat(j.map(function(s){return s.to})).filter(Boolean).join(' → ')}).join(' · ')||'No flights yet'}
+function firstDate(t){var s=validSegs(t)[0];return s?s.date:''}
+function viaName(t){if(t.type==='points')return t.prog==='Other'?(t.progOther||'Other programme'):(t.prog||'');var p=PORTALS.filter(function(x){return x[0]===t.via})[0];return t.via==='other'?(t.viaOther||'Other'):p?p[1]:''}
+function guessScope(t){var a=[];validSegs(t).forEach(function(s){if(s.from)a.push(s.from.toUpperCase());if(s.to)a.push(s.to.toUpperCase())});if(!a.length)return null;return a.every(function(x){return INDIA.indexOf(x)>-1})?'dom':'intl'}
+function typeLabel(t){return (t.type==='points'?'Points':'Revenue')+' · '+(scope(t)==='dom'?'Domestic':'International')}
+
+/* ---------- Check-ins: tickets create and update them ---------- */
+function ciFor(t){return CHECKINS.filter(function(c){return c.ticket===t.id})}
+function syncCI(t){
+  if(!HMB.loaded('checkins'))return 0;
+  var J=t.status==='booked'?journeys(t):[],ok=/^[A-Z0-9]{6}$/.test(t.pnr||'')&&leadLast(t),made=0,mine=ciFor(t);
+  J.forEach(function(j,i){var s0=j[0],end=j[j.length-1];if(!s0.from||!end.to||!s0.date||!s0.dep||!s0.fno)return;
+    var f=fl(s0),d={client:t.client,last:leadLast(t),pnr:t.pnr,al:f.al,fno:f.al==='XX'&&f.code?f.code+' '+f.no:f.no,from:s0.from,to:end.to,dep:s0.date+'T'+s0.dep,pax:pax(t)};
+    var c=mine.filter(function(x){return x.jk===i})[0];
+    if(c){if(!c.done){var ch=false;for(var k in d)if(c[k]!==d[k]){c[k]=d[k];ch=true}if(ch&&AIRLINES[c.al]&&c.hrsAuto!==false)c.hrs=AIRLINES[c.al].h}return}
+    if(!ok)return;if(Date.parse(d.dep+':00Z')<=istNow())return;
+    var n={id:'ci'+t.id+'_'+i,ticket:t.id,jk:i,seat:'No preference',seatTxt:'',meal:'',ff:true,who:t.by||'',notes:'From Tickets',done:null,added:meName(),hrs:AIRLINES[d.al].h,chk:{meal:false,mealCode:'',seat:false,seats:''}};
+    for(var k2 in d)n[k2]=d[k2];CHECKINS.push(n);made++});
+  for(var i=CHECKINS.length-1;i>=0;i--){var c2=CHECKINS[i];if(c2.ticket===t.id&&!c2.done&&(c2.jk>=J.length||t.status!=='booked'))CHECKINS.splice(i,1)}
+  return made;
+}
+
+/* ---------- Views ---------- */
+var cur=null,fType='',fScope='',fStatus='open',fWho='',fMonth='',q='';
+function render(){keepFocus(function(){if(cur)drawEditor();else drawList()})}
+function tiles(){
+  var m=TODAY.slice(0,7),B=TICKETS.filter(function(t){return t.status==='booked'}),bm=B.filter(function(t){return (t.bookedOn||'').slice(0,7)===m}),
+      qo=TICKETS.filter(function(t){return t.status==='quote'}).length,
+      soon=B.filter(function(t){var d=firstDate(t);return d&&d>=TODAY&&(Date.parse(d)-Date.parse(TODAY))/864e5<=7}).length,
+      nd=B.filter(needs).length,
+      canc=TICKETS.filter(function(t){return t.status==='cancelled'}),
+      pendRef=canc.filter(function(t){return t.refundStatus!=='refunded_client'&&t.refundStatus!=='no_refund'});
+  function T(c,l,v,s,k){return '<div class="tile'+(k?' click':'')+'" style="--c:'+c+'"'+(k?' data-tile="'+k+'" title="Click to filter by '+esc(l)+'"':'')+'><small>'+l+'</small><b class="num">'+v+'</b><span>'+s+'</span></div>'}
+  return '<div class="tiles">'+T('#5B3FA8','Quotes open',qo,'Waiting on the client')+T('#1B7F4B','Booked this month',bm.length,bm.filter(function(t){return t.type==='points'}).length+' on points')+T('#105493','Flying in 7 days',soon,'Check the check-ins')+T('#B42318','Missing fare details',nd,'Booked, prices not filled')+
+   T('#D92D20','Cancelled / Refunds',canc.length,pendRef.length+' refund'+(pendRef.length===1?'':'s')+' pending','cancelled')+
+   (admin()?T('#3CADE0','Service charges this month',inr0(bm.reduce(function(a,t){return a+sc(t)},0)),'Total service charges this month'):'')+'</div>';
+}
+function header(){return '<div class="head"><div><h2>Tickets</h2><p>Revenue and points tickets, domestic and international. Booked tickets go to Check-ins automatically.</p></div><div class="right"><button type="button" class="btn b-sec" data-new="cancelled" style="color:#B42318;border-color:#FECDCA;background:#FEF3F2"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;vertical-align:-2px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>+ Cancelled / Refund</button><button type="button" class="btn b-acc" data-new="revenue"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Revenue ticket</button><button type="button" class="btn b-acc" data-new="points"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Points ticket</button></div></div>'}
+function drawList(){
+  var A=admin(),months=[];TICKETS.forEach(function(t){var m=(t.bookedOn||t.created||'').slice(0,7);if(m&&months.indexOf(m)<0)months.push(m)});months.sort().reverse();
+  function mlab(m){return new Date(m+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}
+  var L=TICKETS.filter(function(t){
+    if(fType&&t.type!==fType)return false;if(fScope&&scope(t)!==fScope)return false;if(fWho&&t.by!==fWho)return false;
+    if(fStatus==='open'&&t.status==='cancelled')return false;if(fStatus&&fStatus!=='open'&&t.status!==fStatus)return false;
+    if(fMonth&&(t.bookedOn||t.created||'').slice(0,7)!==fMonth)return false;
+    if(q){var h=[t.client,t.pnr,t.names,route(t),viaName(t)].join(' ').toLowerCase();if(h.indexOf(q.toLowerCase())<0)return false}
+    return true}).sort(function(a,b){var x=firstDate(a)||'9',y=firstDate(b)||'9';return x<y?-1:x>y?1:0});
+  function sel(id,v,opts,lab){return '<select id="'+id+'" aria-label="'+lab+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'}
+  $('main').innerHTML=header()+tiles()+
+   '<div class="bar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="'+esc(q)+'" placeholder="Client, PNR, sector or passenger" aria-label="Search tickets"></label>'+
+   sel('ftype',fType,[['','Revenue and points'],['revenue','Revenue'],['points','Points']],'Ticket type')+sel('fscope',fScope,[['','Domestic and international'],['dom','Domestic'],['intl','International']],'Domestic or international')+
+   sel('fstatus',fStatus,[['open','Quotes and booked'],['quote','Quotes'],['booked','Booked'],['cancelled','Cancelled & Refunds'],['','All']],'Status')+
+   sel('fmonth',fMonth,[['','All months']].concat(months.map(function(m){return [m,mlab(m)]})),'Month')+
+   '<select id="fwho" aria-label="Staff member"><option value="">Everyone</option>'+STAFF.map(function(s){return '<option value="'+esc(s.id)+'"'+(s.id===fWho?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'+
+   (A&&TICKETS.length?'<button type="button" class="btn b-sec" id="export" style="margin-left:auto">Export to Excel (CSV)</button>':'')+'</div>'+
+   '<div class="card">'+(TICKETS.length?'<div class="tw"><table class="list" style="min-width:1050px"><thead><tr><th>Travel</th><th>Client</th><th>Ticket</th><th>Sectors</th><th>Booked through</th><th>PNR</th><th class="r">Client pays</th><th class="r">Service charge</th><th>Status</th><th>By</th><th style="text-align:right">Action</th></tr></thead><tbody>'+
+    (L.map(function(t){var d=firstDate(t);return '<tr class="click" data-open="'+esc(t.id)+'"><td>'+(d?fds(d):'—')+'<small>'+(d?new Date(d+'T00:00:00Z').getUTCFullYear():'')+'</small></td><td><b>'+esc(t.client||'No client yet')+'</b><small>'+pax(t)+' passenger'+(pax(t)===1?'':'s')+' · '+esc(t.cabin||'Economy')+'</small></td>'+
+      '<td><span class="chip '+(t.type==='points'?'c-bf':'s-comparing')+'">'+(t.type==='points'?'Points':'Revenue')+'</span><small>'+(scope(t)==='dom'?'Domestic':'International')+'</small></td>'+
+      '<td>'+esc(route(t))+'<small>'+journeys(t).length+' journey'+(journeys(t).length===1?'':'s')+'</small></td><td>'+esc(viaName(t)||'—')+(t.type==='points'&&milesV(t)?'<small>'+nf(milesV(t))+' miles</small>':'')+'</td><td class="mono">'+esc(t.pnr||'—')+'</td>'+
+      '<td class="r num">'+(needs(t)?'<span class="chip c-warn">Add prices</span>':inr(clientPays(t),t.currency))+'</td>'+'<td class="r num earn">'+inr(sc(t),t.currency)+'</td>'+
+      '<td>'+(t.status==='cancelled'?(
+        t.refundStatus==='refunded_client'?'<span class="chip c-ok">✓ Refunded</span><small>Client Paid</small>':
+        t.refundStatus==='received_airline'?'<span class="chip" style="background:#FEF0C7;color:#93370D;font-weight:700">📥 Recd · Pay Client</span><small>₹'+inr0(+t.refundClientAmt||+t.refundDue||0)+'</small>':
+        t.refundStatus==='credit_shell'?'<span class="chip c-bf">🎫 Credit Shell</span>':
+        t.refundStatus==='no_refund'?'<span class="chip s-lost">Non-refundable</span>':
+        '<span class="chip" style="background:#FEE4E2;color:#912018;font-weight:700">⏳ Refund Due</span><small>₹'+inr0(+t.refundDue||+t.cancOriginalFare||0)+'</small>'
+      ):('<span class="chip '+({quote:'s-quoted',booked:'s-booked',cancelled:'s-lost'})[t.status]+'">'+STATUS[t.status]+'</span>'+(t.src==='checkin'?'<small>From Check-ins</small>':'')))+'</td><td>'+esc(sname(t.by)||'—')+'</td><td style="text-align:right;white-space:nowrap"><button type="button" class="btn b-icon b-danger b-sm del-t-btn" data-tdel="'+esc(t.id)+'" title="Delete ticket" style="color:var(--bad);padding:3px 6px;border-radius:5px;border:1px solid #FECACA;background:#fff;display:inline-flex;align-items:center" aria-label="Delete ticket"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button></td></tr>'}).join('')||'<tr><td colspan="10" class="empty">No tickets match.</td></tr>')+'</tbody></table></div>':
+    '<div class="empty"><b>No tickets yet</b>Start a revenue or points ticket. Add the sectors, fare and service charge, then send the client the quote. When it’s booked, the check-in is set up for you.<br><br><button type="button" class="btn b-acc" data-new="revenue">Revenue ticket</button> <button type="button" class="btn b-acc" data-new="points">Points ticket</button></div>')+'</div>';
+}
+
+/* ---------- Editor ---------- */
+function newSeg(o){var s={id:rid('s'),from:'',to:'',fno:'',date:'',dep:'',arr:'',plus:0,dur:''};for(var k in o||{})s[k]=o[k];return s}
+function newTicket(type){var me=meId(),isCanc=type==='cancelled';return {id:rid('t'),type:isCanc?'revenue':(type||'revenue'),scope:'intl',status:isCanc?'cancelled':'quote',cancDate:isCanc?TODAY:'',cancReason:'',cancOriginalFare:'',cancPenalty:'',cancFee:'',refundDue:'',refundClientAmt:'',refundStatus:'pending_airline',refundRef:'',refundRecdDate:'',refundClientDate:'',refundMode:'Bank Transfer',refundNotes:'',client:'',pax:1,names:'',last:'',cabin:type==='points'?'Business':'Economy',pnr:'',via:type==='revenue'?'mmt':'',viaOther:'',prog:'',progOther:'',fare:'',actual:'',miles:'',taxes:'',sc:'',scAuto:true,by:staff(me)?me:'',bookedOn:'',notes:'',quoteNote:type==='points'?PTS_NOTE:'Fares are subject to availability until the ticket is issued.',segs:[newSeg()],log:[],created:TODAY}}
+function saved(t){return TICKETS.indexOf(t)>-1}
+function touch(t){t.updated=TODAY;if(!saved(t)&&(String(t.client||'').trim()||validSegs(t).length)){log(t,'Ticket started');TICKETS.unshift(t)}if(saved(t))syncCI(t)}
+function ehHTML(t){return '<h2>'+esc(t.client||(t.type==='points'?'New points ticket':'New revenue ticket'))+'</h2><span class="chip '+({quote:'s-quoted',booked:'s-booked',cancelled:'s-lost'})[t.status]+'">'+(t.status==='cancelled'?'Cancelled & Refund':STATUS[t.status])+'</span><span class="chip '+(t.type==='points'?'c-bf':'s-comparing')+'">'+typeLabel(t)+'</span>'+(isMember(t)?'<span class="chip c-ok">Member</span>':'')+
+  '<div class="right">'+(t.status==='quote'?'<button type="button" class="btn b-ok b-sm" data-st="booked">Mark as booked</button><button type="button" class="btn b-sec b-sm" data-st="cancelled" style="color:#B42318">Cancel ticket</button>':'')+(t.status==='booked'?(canInv()?'<button type="button" class="btn b-pri b-sm" data-inv>'+(t.invoiced?'Invoice again':'Create invoice')+'</button>':'')+'<button type="button" class="btn b-sec b-sm" data-st="cancelled" style="color:#B42318">Cancel ticket</button>':'')+(saved(t)?'<button type="button" class="btn b-danger b-sm" id="del-top" style="margin-left:6px">Delete ticket</button>':'')+(t.status==='cancelled'?'<button type="button" class="btn b-ok b-sm" data-st="booked">Mark as booked</button><button type="button" class="btn b-sec b-sm" data-st="quote">Reopen as Quote</button>':'')+'</div>'}
+function fld(id,k,lab,v,o){o=o||{};return '<div class="f'+(o.w?' '+o.w:'')+'"><label for="'+id+'">'+lab+'</label><input id="'+id+'" data-t="'+k+'" value="'+esc(v==null?'':v)+'"'+(o.type?' type="'+o.type+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(o.im?' inputmode="'+o.im+'"':'')+(o.cls?' class="'+o.cls+'"':'')+(o.list?' list="'+o.list+'"':'')+' autocomplete="off">'+(o.small?'<small'+(o.sid?' id="'+o.sid+'"':'')+'>'+o.small+'</small>':'')+'</div>'}
+function sel(id,k,lab,opts,v,o){o=o||{};return '<div class="f'+(o.w?' '+o.w:'')+'"><label for="'+id+'">'+lab+'</label><select id="'+id+'" data-t="'+k+'">'+opts.map(function(x){var a=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return '<option value="'+esc(a)+'"'+(a===v?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></div>'}
+function segHTML(t){
+  var S=t.segs||[],J=journeys(t),idx={},jStart={};J.forEach(function(j,i){j.forEach(function(s,k){idx[s.id]=[i,k]});jStart[j[0].id]=i});
+  var lbl=J.length===2&&J[0][0].from&&J[0][0].from===J[1][J[1].length-1].to?['Outbound','Return']:null;
+  var h='';
+  S.forEach(function(s,i){var p=idx[s.id];
+    if(p&&p[1]===0&&J.length>1)h+='<div class="jh">'+(lbl?lbl[p[0]]:'Journey '+(p[0]+1))+'</div>';
+    if(p&&p[1]>0){var prev=J[p[0]][p[1]-1],L=layover(prev,s);if(L)h+='<div class="lay'+(L.min<45?' bad':'')+'">'+(L.min<0?'Departs before the previous flight lands. Check the times.':(L.change?'Change airports: '+esc(L.at)+' → '+esc(L.change):'Layover in '+esc(L.at||'—'))+' · '+hm(L.min)+(L.min<45?' · very tight':''))+'</div>'}
+    h+='<div class="sgrow" data-seg="'+esc(s.id)+'"><span class="no">'+(i+1)+'</span>'+
+     '<div class="f"><label for="sf-'+s.id+'">From</label><input id="sf-'+s.id+'" data-sg="from" class="up" maxlength="3" placeholder="DEL" value="'+esc(s.from)+'"></div>'+
+     '<div class="f"><label for="st-'+s.id+'">To</label><input id="st-'+s.id+'" data-sg="to" class="up" maxlength="3" placeholder="LHR" value="'+esc(s.to)+'"></div>'+
+     '<div class="f"><label for="sn-'+s.id+'">Flight</label><input id="sn-'+s.id+'" data-sg="fno" class="up" placeholder="AI 111" value="'+esc(s.fno)+'"></div>'+
+     '<div class="f w-d"><label for="sd-'+s.id+'">Date</label><input id="sd-'+s.id+'" data-sg="date" type="date" value="'+esc(s.date)+'"></div>'+
+     '<div class="f w-t1"><label for="sp-'+s.id+'">Departs</label><input id="sp-'+s.id+'" data-sg="dep" type="time" value="'+esc(s.dep)+'"></div>'+
+     '<div class="f w-t2"><label for="sa-'+s.id+'">Arrives</label><input id="sa-'+s.id+'" data-sg="arr" type="time" value="'+esc(s.arr)+'"></div>'+
+     '<div class="f w-p"><label for="sx-'+s.id+'">Arrival day</label><select id="sx-'+s.id+'" data-sg="plus"><option value="0"'+(+s.plus===0?' selected':'')+'>Same day</option><option value="1"'+(+s.plus===1?' selected':'')+'>Next day</option><option value="2"'+(+s.plus===2?' selected':'')+'>+2 days</option><option value="-1"'+(+s.plus===-1?' selected':'')+'>Day before</option></select></div>'+
+     '<div class="f w-u"><label for="su-'+s.id+'">Duration</label><input id="su-'+s.id+'" data-sg="dur" placeholder="e.g. 9h 10m" value="'+esc(s.dur)+'"></div>'+
+     '<button type="button" class="x" data-rmseg="'+esc(s.id)+'" aria-label="Remove flight '+(i+1)+'">×</button></div>'});
+  return h;
+}
+function calcHTML(t){
+  var A=admin(),rc=rateCard(t),s=sc(t);
+  if(t.type==='points'){var c=cpp(t),sv=saves(t);
+    return '<div class="calc"><div><small>Per point value</small><b class="num">'+(c!=null?'₹'+c.toFixed(2):'—')+'</b><span>(Actual fare − taxes) ÷ miles</span></div>'+
+     '<div class="hi"><small>Client pays</small><b class="num">'+inr(clientPays(t))+'</b><span>Taxes + service charge + 18% GST</span></div>'+
+     '<div><small>Client saves</small><b class="num">'+(sv!=null?inr(sv):'—')+'</b><span>Against the cash fare</span></div>'+
+     ''+'</div>'}
+  var ft=fareTotal(t);
+  return '<div class="calc"><div><small>Fares</small><b class="num">'+(ft!=null?inr(ft):'—')+'</b><span>All journeys × '+pax(t)+' passenger'+(pax(t)===1?'':'s')+'</span></div>'+
+   '<div><small>Service fee + 18% GST</small><b class="num">'+inr(r2(sc(t)+gst(t)))+'</b><span>'+inr(r2(sc(t)/pax(t)))+' per pax + GST '+inr(gst(t))+'</span></div>'+
+   '<div class="hi"><small>Client pays</small><b class="num">'+inr(clientPays(t))+'</b><span>'+inr(r2(clientPays(t)/pax(t)))+' per passenger</span></div>'+
+   ''+'</div>';
+}
+function jptsHTML(t){var J=journeys(t);
+  var h='<h4 class="qsub" style="margin-top:16px">Quote options for the client (per passenger)</h4>';
+  if(!J.length)return h+'<p class="note">Add the flights above, then add the class options for each journey here.</p>';
+  J.forEach(function(j){var x=(t.jx=t.jx||{})[j[0].id]=t.jx[j[0].id]||{};if(!(x.opts||[]).length)x.opts=[{id:rid('o'),cls:t.cabin||'Economy',pts:J.length===1&&num(t.miles)!=null?r2(num(t.miles)/pax(t)):'',tax:J.length===1&&num(t.taxes)!=null?r2(num(t.taxes)/pax(t)):'',fee:'',actual:J.length===1&&num(t.actual)!=null?r2(num(t.actual)/pax(t)):''}]});
+  return h+'<datalist id="clslist">'+CLS.map(function(c){return '<option value="'+c+'"></option>'}).join('')+'</datalist>'+J.map(function(j,i){var x=jx(t,j),id=j[0].id,O=jopts(t,j);
+    return '<div class="jpb" data-jid="'+esc(id)+'"><div class="jph"><div><b>'+esc([j[0].from].concat(j.map(function(s){return s.to})).filter(Boolean).join(' → ')||'—')+'</b><small>'+esc(jLabel(t,J,i))+(j[0].date?' · '+fds(j[0].date):'')+'</small></div><input id="ja-'+id+'" data-jx="al" value="'+esc(x.al||'')+'" placeholder="'+esc(jAir(t,j)||'Airline')+'" aria-label="Airline"></div>'+
+     (O.length?'<div class="jpr jprh"><span>Class</span><span>Points per pax</span><span>Taxes per pax ('+curSym(t.currency||'INR').trim()+')</span><span>Service fee per pax ('+curSym(t.currency||'INR').trim()+')</span><span>Actual fare per pax ('+curSym(t.currency||'INR').trim()+')</span><span></span></div>':'')+
+     O.map(function(o){return '<div class="jpr" data-oid="'+esc(o.id)+'"><input id="oc-'+o.id+'" data-op="cls" list="clslist" value="'+esc(o.cls||'')+'" placeholder="Economy"><input id="op-'+o.id+'" data-op="pts" inputmode="numeric" value="'+esc(o.pts==null?'':o.pts)+'" placeholder="0"><input id="ot-'+o.id+'" data-op="tax" inputmode="decimal" value="'+esc(o.tax==null?'':o.tax)+'" placeholder="0.00"><input id="of-'+o.id+'" data-op="fee" inputmode="decimal" value="'+esc(o.fee==null?'':o.fee)+'" placeholder="'+optFee(t,o.cls)+'"><input id="oa-'+o.id+'" data-op="actual" inputmode="decimal" value="'+esc(o.actual==null?'':o.actual)+'" placeholder="'+(num(t.actual)!=null?r2(num(t.actual)/pax(t)):'0.00')+'"><button type="button" class="x" data-oprm="'+esc(o.id)+'" aria-label="Remove option">×</button></div>'}).join('')+
+     '<button type="button" class="btn b-sec b-xs" data-opadd="'+esc(id)+'" style="margin-top:6px">+ Add class option</button></div>'}).join('')+'<p class="note">Each row is one choice shown to the client, e.g. Premium Economy and Economy, or Business and Child Business. Service fee fills in from the rate card for that class; type over it if needed.</p>';
+}
+function jfareHTML(t){var J=journeys(t);
+  if(!J.length)return '<p class="note">Add the flights above, then enter the fare for each journey here.</p>';
+  return '<div class="jfh"><span>Journey</span><span>Airline</span><span>Fare per passenger ('+curSym(t.currency||'INR').trim()+')</span><span>Includes</span></div>'+J.map(function(j,i){var x=jx(t,j),id=j[0].id;
+    return '<div class="jfr" data-jid="'+esc(id)+'"><div><b>'+esc([j[0].from].concat(j.map(function(s){return s.to})).filter(Boolean).join(' → ')||'—')+'</b><small>'+esc(jLabel(t,J,i))+(j[0].date?' · '+fds(j[0].date):'')+'</small></div>'+
+     '<input id="ja-'+id+'" data-jx="al" value="'+esc(x.al||'')+'" placeholder="'+esc(jAir(t,j)||'Airline')+'" aria-label="Airline">'+
+     '<input id="jf-'+id+'" data-jx="fare" inputmode="decimal" value="'+esc(x.fare==null?'':x.fare)+'" placeholder="0.00" aria-label="Fare per passenger">'+
+     '<input id="ji-'+id+'" data-jx="inc" value="'+esc(x.inc||'')+'" placeholder="e.g. 20kg baggage, seat & meal" aria-label="Includes"></div>'}).join('')+
+   (num(t.fare)!=null&&!J.some(function(j){return num(jx(t,j).fare)!=null})?'<p class="note">Older total fare on file: '+inr(num(t.fare))+'. Enter the fare per journey to replace it.</p>':'');
+}
+function rateHTML(t){var rc=rateCard(t);return t.scAuto!==false?'Rate card: '+rc.txt+' = <b>'+inr0(rc.total)+'</b>':'Edited by hand · rate card '+inr0(rc.total)+' <button type="button" data-rc>Use rate card</button>'}
+
+/* ---------- Fast Auto-Fill & Document Parser for Tickets ---------- */
+function parseTicketDoc(txt){
+  if(!txt) return {};
+  var res = {};
+  var pnrM = txt.match(/\b(?:PNR(?:\s*(?:No\.?|Code|#|:))?\s*[:\s]*|Booking\s*(?:Ref(?:erence)?|ID|#)?\s*[:\s]*)([A-Z0-9]{6})\b/i) || txt.match(/\b([A-Z0-9]{6})\b/);
+  if(pnrM) res.pnr = pnrM[1].toUpperCase();
+
+  var flM = txt.match(/\b(VN|6E|AI|UK|SG|QP|G8|IX|AK|FD|TG|SQ|EK|EY|QR|BA|AF|AC|LH|MH)\s*[- ]?([0-9]{2,4})\b/i);
+  if(flM){
+    res.al = flM[1].toUpperCase();
+    res.fno = flM[2];
+  } else {
+    var flM2 = txt.match(/(?:Flight|Flt|Flight No\.?)\s*[:\- ]*\s*([A-Z0-9]{2})\s*[- ]?([0-9]{2,4})\b/i);
+    if(flM2){ res.al = flM2[1].toUpperCase(); res.fno = flM2[2]; }
+  }
+
+  var routeM = txt.match(/\b([A-Z]{3})\s*(?:→|->|to|–|-)\s*([A-Z]{3})\b/i);
+  if(routeM){
+    res.from = routeM[1].toUpperCase();
+    res.to = routeM[2].toUpperCase();
+  }
+
+  var dtM = txt.match(/\b(\d{1,2})[\s/\-.]([A-Za-z]{3}|\d{1,2})[\s/\-.](\d{2,4})\b/);
+  if(dtM){
+    var day = +dtM[1], moStr = dtM[2], yr = +dtM[3];
+    if(yr < 100) yr += 2000;
+    var months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    var mo = isNaN(moStr) ? (months[moStr.slice(0,3).toLowerCase()]||1) : +moStr;
+    res.date = yr + '-' + (mo<10?'0':'') + mo + '-' + (day<10?'0':'') + day;
+  }
+
+  var tmM = txt.match(/\b([0-2]?[0-9]:[0-5][0-9])\s*(am|pm|hrs)?\b/i);
+  if(tmM){
+    var rawT = tmM[1], ap = (tmM[2]||'').toLowerCase();
+    var parts = rawT.split(':');
+    var hr = +parts[0], mn = parts[1];
+    if(ap === 'pm' && hr < 12) hr += 12;
+    if(ap === 'am' && hr === 12) hr = 0;
+    res.time = (hr<10?'0':'') + hr + ':' + mn;
+  }
+
+  var paxM = txt.match(/(?:Passenger|Pax|Name|Traveller)\s*(?:Name)?\s*[:\- ]*([A-Za-z\s]+?)(?:(?:\s+MR|\s+MRS|\s+MS|\s+MSTR|\s+DR|\/|\n|\r|$))/i) ||
+             txt.match(/([A-Z]+)\s*\/\s*([A-Z]+(?:\s+[A-Z]+)?)/);
+  if(paxM){
+    if(paxM[2]){
+      res.last = paxM[1].trim().toUpperCase();
+      res.client = (paxM[2].trim() + ' ' + paxM[1].trim()).toUpperCase();
+    } else {
+      var full = paxM[1].trim().replace(/\s+(?:MR|MRS|MS|MSTR|DR)$/i,'');
+      var pparts = full.split(/\s+/);
+      res.last = pparts[pparts.length-1].toUpperCase();
+      res.client = full;
+    }
+  }
+
+  var fareM = txt.match(/(?:Total(?:\s+Fare)?|Amount(?:\s+Paid)?|Fare|Price)\s*[:\- ]*₹?\s*([0-9,]+(?:\.[0-9]{2})?)/i);
+  if(fareM) res.actual = fareM[1].replace(/,/g,'');
+
+  if(/business/i.test(txt)) res.cabin = 'Business';
+  else if(/first/i.test(txt)) res.cabin = 'First';
+  else if(/premium/i.test(txt)) res.cabin = 'Premium Economy';
+  else if(/economy/i.test(txt)) res.cabin = 'Economy';
+
+  return res;
+}
+
+
+function applyParsedToTicket(t, d){
+  if(!d) return;
+  if(d.client && !t.client) t.client = d.client;
+  if(d.last && !t.last) t.last = d.last;
+  if(d.pnr) t.pnr = d.pnr;
+  if(d.cabin) t.cabin = d.cabin;
+  if(d.actual && !t.actual) t.actual = d.actual;
+  if(d.al || d.fno || d.from || d.to || d.date || d.time){
+    t.segs = t.segs || [newSeg()];
+    var s0 = t.segs[0];
+    if(d.al) s0.al = d.al;
+    if(d.fno) s0.fno = d.fno;
+    if(d.from) s0.from = d.from;
+    if(d.to) s0.to = d.to;
+    if(d.date) s0.date = d.date;
+    if(d.time) s0.dep = d.time;
+  }
+}
+
+function fastAutoFillHTML(t){
+  return '<div class="f autofill-box" style="background:#F0F7FF;border:1px dashed #3CADE0;padding:12px 14px;border-radius:8px;margin-bottom:14px;">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'+
+      '<div style="display:flex;align-items:center;gap:8px;">'+
+        '<span style="font-size:18px;">⚡</span>'+
+        '<div>'+
+          '<strong style="color:var(--navy);font-size:13px;">Fast Auto-fill from Ticket Screenshot / PDF / Paste</strong>'+
+          '<p style="margin:2px 0 0;font-size:11px;color:#555;">Upload ticket confirmation screenshot, PDF, CSV, or paste booking text to auto-fill sectors, PNR, client & fare.</p>'+
+        '</div>'+
+      '</div>'+
+      '<div style="display:flex;gap:6px;align-items:center;">'+
+        '<label class="btn b-sec b-sm" style="cursor:pointer;margin:0;font-size:12px;display:inline-flex;align-items:center;gap:4px;">'+
+          '<span>📎 Upload File / Screenshot</span>'+
+          '<input type="file" id="t-file-input" accept=".txt,.pdf,.csv,.png,.jpg,.jpeg,.webp" style="display:none">'+
+        '</label>'+
+        '<button type="button" class="btn b-sec b-sm" id="t-toggle-paste" style="font-size:12px;">📋 Paste Text</button>'+
+      '</div>'+
+    '</div>'+
+    '<div id="t-paste-box" style="display:none;margin-top:10px;">'+
+      '<textarea id="t-paste-area" rows="3" style="width:100%;font-size:12px;font-family:monospace;padding:6px;border:1px solid #B0C4DE;border-radius:4px;" placeholder="Paste booking confirmation email, SMS, or ticket text here..."></textarea>'+
+      '<div style="margin-top:6px;display:flex;gap:6px;">'+
+        '<button type="button" class="btn b-pri b-sm" id="t-btn-parse">Auto-fill Details</button>'+
+        '<button type="button" class="btn b-sec b-sm" id="t-btn-clear-paste">Cancel</button>'+
+      '</div>'+
+    '</div>'+
+    '<div id="t-preview-box" style="display:none;margin-top:10px;"></div>'+
+  '</div>';
+}
+
+function refundHTML(t){
+  if(t.status!=='cancelled') return '';
+  var origFare = (+t.cancOriginalFare || clientPays(t) || 0);
+  var penalty = (+t.cancPenalty || 0);
+  var ourFee = (+t.cancFee || 0);
+  var refundDue = t.refundDue != null && t.refundDue !== '' ? +t.refundDue : Math.max(0, origFare - penalty);
+  var refundClient = t.refundClientAmt != null && t.refundClientAmt !== '' ? +t.refundClientAmt : Math.max(0, refundDue - ourFee);
+
+  return '<section class="sec" style="border:2px solid #FECDCA;background:#FFF9F9;border-radius:8px;padding:16px;margin-top:16px;">'+
+    '<div class="sec-h" style="border-bottom:1px solid #FECDCA;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">'+
+      '<div style="display:flex;align-items:center;gap:8px;">'+
+        '<span style="font-size:18px;">🛑</span>'+
+        '<h3 style="color:#B42318;margin:0;font-size:16px;">Ticket Cancellation & Refund Tracking</h3>'+
+      '</div>'+
+      '<div style="display:flex;gap:6px;">'+
+        '<button type="button" class="btn b-sm" id="btn-recd-airline" style="background:#FEF0C7;color:#93370D;border:1px solid #FDE293;font-weight:600;">📥 Mark Recd from Airline</button>'+
+        '<button type="button" class="btn b-sm" id="btn-done-client" style="background:#D1FADF;color:#05603A;border:1px solid #A6F4C5;font-weight:600;">✅ Mark Paid to Client</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="fg">'+
+      fld('t-canc-date','cancDate','Cancellation date',t.cancDate||TODAY,{type:'date'})+
+      fld('t-canc-reason','cancReason','Reason for cancellation',t.cancReason,{ph:'e.g. Passenger change of plans / flight cancelled'})+
+      '<div class="f"><label for="t-ref-status">Refund status</label>'+
+        '<select id="t-ref-status" data-t="refundStatus">'+
+          '<option value="pending_airline"'+(t.refundStatus==='pending_airline'?' selected':'')+'>⏳ Pending from Airline</option>'+
+          '<option value="received_airline"'+(t.refundStatus==='received_airline'?' selected':'')+'>📥 Received from Airline (Pending to Client)</option>'+
+          '<option value="refunded_client"'+(t.refundStatus==='refunded_client'?' selected':'')+'>✅ Refunded to Client</option>'+
+          '<option value="credit_shell"'+(t.refundStatus==='credit_shell'?' selected':'')+'>🎫 Converted to Credit Shell / Voucher</option>'+
+          '<option value="no_refund"'+(t.refundStatus==='no_refund'?' selected':'')+'>❌ Non-Refundable / No Refund</option>'+
+        '</select>'+
+      '</div>'+
+      fld('t-canc-orig','cancOriginalFare','Original fare paid ('+curSym(t.currency||'INR').trim()+')',origFare,{im:'decimal'})+
+      fld('t-canc-pen','cancPenalty','Airline cancellation penalty ('+curSym(t.currency||'INR').trim()+')',t.cancPenalty||0,{im:'decimal'})+
+      fld('t-canc-fee','cancFee','Our cancellation fee ('+curSym(t.currency||'INR').trim()+')',t.cancFee||0,{im:'decimal'})+
+      fld('t-ref-due','refundDue','Expected refund from airline ('+curSym(t.currency||'INR').trim()+')',refundDue,{im:'decimal',small:'Calculated: Original Fare - Penalty'})+
+      fld('t-ref-client','refundClientAmt','Refund payable to client ('+curSym(t.currency||'INR').trim()+')',refundClient,{im:'decimal',small:'Calculated: Refund from Airline - Our Fee'})+
+      fld('t-ref-no','refundRef','Airline ARN / Credit Note / Ref No.',t.refundRef,{ph:'e.g. ARN-9876543210'})+
+      fld('t-ref-recd-on','refundRecdDate','Date recd from airline',t.refundRecdDate,{type:'date'})+
+      fld('t-ref-client-on','refundClientDate','Date refunded to client',t.refundClientDate,{type:'date'})+
+      '<div class="f"><label for="t-ref-mode">Refund payment mode</label>'+
+        '<select id="t-ref-mode" data-t="refundMode">'+
+          ['Bank Transfer / NEFT / IMPS','UPI','Original Credit Card','Credit Shell / Voucher','Adjusted in other invoice','Cash'].map(function(m){return '<option value="'+esc(m)+'"'+(t.refundMode===m?' selected':'')+'>'+esc(m)+'</option>'}).join('')+
+        '</select>'+
+      '</div>'+
+      '<div class="f w3"><label for="t-ref-notes">Refund tracking notes</label><input id="t-ref-notes" data-t="refundNotes" value="'+esc(t.refundNotes||'')+'" placeholder="Notes on follow-up with airline or client acknowledgment"></div>'+
+    '</div>'+
+  '</section>';
+}
+
+function drawEditor(){
+
+  var t=cur,P=t.type==='points',A=admin(),m=member(t.client),accs=m?(m.accounts||[]).filter(function(a){return a.prog===t.prog}):[];
+  var h='<button type="button" class="back" data-back>← All tickets</button><div class="eh" id="ehw">'+ehHTML(t)+'</div>'+(t.invoiced&&t.invSig&&t.invSig!==invSig(t)?'<div class="stale"><b>Changed since the invoice was made.</b> Update the invoice: Invoices → find it → More → Edit invoice. Or click Invoice again to start a fresh one.</div>':'');
+  h+=fastAutoFillHTML(t);
+  h+=refundHTML(t);
+  h+='<section class="sec"><div class="sec-h"><h3>Ticket</h3><div class="right"><div class="seg" role="group" aria-label="Ticket type"><button type="button" data-type="revenue" class="'+(P?'':'on')+'">Revenue</button><button type="button" data-type="points" class="'+(P?'on':'')+'">Points</button></div><div class="seg" role="group" aria-label="Domestic or international"><button type="button" data-scope="dom" class="'+(scope(t)==='dom'?'on':'')+'">Domestic</button><button type="button" data-scope="intl" class="'+(scope(t)==='intl'?'on':'')+'">International</button></div></div></div><div class="fg">'+
+   '<div class="f w2"><label for="t-client">Client</label><input id="t-client" data-t="client" list="mlist" value="'+esc(t.client)+'" placeholder="Type a name" autocomplete="off"><datalist id="mlist">'+MEMBERS.map(function(x){return '<option value="'+esc(x.name)+'"></option>'}).join('')+'</datalist></div>'+
+   fld('t-pax','pax','Passengers',t.pax,{type:'number',im:'numeric'})+sel('t-cabin','cabin','Cabin',CABINS,t.cabin||'Economy')+
+   fld('t-pnr','pnr','PNR',t.pnr,{cls:'mono up',ph:'6 characters'})+
+   '<div class="f"><label for="t-by">Handled by</label><select id="t-by" data-t="by">'+staffOpts(t.by)+'</select></div>'+
+   '<div class="f w3"><label for="t-names">Passenger names (one per line, as on passport)</label><textarea id="t-names" data-t="names" rows="2" placeholder="Mr Arthur Pendelton&#10;Mrs Anjali Mehta">'+esc(t.names)+'</textarea></div>'+
+   fld('t-last','last','Lead passenger last name',t.last,{ph:leadLast(t)||'For online check-in',small:'Used for online check-in'})+
+   fld('t-on','bookedOn','Booked on',t.bookedOn,{type:'date'})+
+   '</div></section>';
+  /* Booked through */
+  h+='<section class="sec"><div class="sec-h"><h3>'+(P?'Frequent flyer programme':'Booked through')+'</h3></div><div class="fg">';
+  if(P){var PL=progs();h+=sel('t-prog','prog','Programme',[['','Choose programme']].concat(PL.map(function(p){return [p,p]})),t.prog||'',{w:'w2'})+(t.prog==='Other'?fld('t-progo','progOther','Programme name',t.progOther,{w:'w2',ph:'e.g. Avianca LifeMiles'}):'')+
+     (t.prog&&t.prog!=='Other'?'<div class="f w2"><label>In the Miles ledger</label><div style="font-size:13px;padding:8px 0">'+(accs.length?accs.map(function(a){return '<b>'+nf(a.bal)+'</b> available'+(a.no?' · '+esc(a.no):'')}).join('<br>'):(m?'No '+esc(t.prog)+' account for this client':'Client not in Members yet'))+'</div></div>':'')}
+  else h+=sel('t-via','via','Portal',PORTALS,t.via||'mmt',{w:'w2'})+(t.via==='other'?fld('t-viao','viaOther','Portal name',t.viaOther,{w:'w2',ph:'e.g. TripJack, airline website'}):'');
+  h+='</div></section>';
+  /* Flights */
+  var J=journeys(t),isRT=J.length>1;
+  h+='<section class="sec"><div class="sec-h"><h3>Flights</h3><div class="right"><small class="note" style="margin:0">Times as on the ticket (local time). A gap under 24 hours is shown as a layover.</small></div></div>'+
+   '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;background:#F8FAFC;padding:8px 12px;border:1px solid #E2E8F0;border-radius:6px;">'+
+     '<div style="display:flex;align-items:center;gap:12px;">'+
+       '<span style="font-size:12px;font-weight:700;color:var(--navy);">TRIP TYPE:</span>'+
+       '<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;font-weight:600;"><input type="radio" name="t_trip_type" value="oneway" '+(isRT?'':'checked')+'> One Way</label>'+
+       '<label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;font-weight:600;"><input type="radio" name="t_trip_type" value="roundtrip" '+(isRT?'checked':'')+'> Round Trip</label>'+
+     '</div>'+
+     '<div><button type="button" class="btn b-sec b-sm" data-addret>+ Add Return Flights (Reverse)</button></div>'+
+   '</div>'+
+   '<div class="segs" id="segs">'+segHTML(t)+'</div>'+
+   '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn b-sec b-sm" data-addseg>+ Add flight</button>'+(validSegs(t).length?'<button type="button" class="btn b-sec b-sm" data-addret>+ Add return (reverse)</button>':'')+'</div></section>';
+  /* Price */
+  var tcs = curSym(t.currency||'INR').trim();
+  h+='<section class="sec"><div class="sec-h"><h3>Price</h3></div><div class="pg">'+
+   '<div class="f"><label for="t-currency">Currency</label><select id="t-currency" data-t="currency">'+curOpts(t.currency||'INR')+'</select></div>'+
+   (P?fld('t-actual','actual','Actual fare ('+tcs+', cash price)',t.actual,{im:'decimal',ph:'0.00'})+fld('t-miles','miles','Miles redeemed (all passengers)',t.miles,{im:'numeric',ph:optSum(t,'pts')!=null?String(optSum(t,'pts')):'0'})+fld('t-taxes','taxes','Airline taxes ('+tcs+', all passengers)',t.taxes,{im:'decimal',ph:optSum(t,'tax')!=null?optSum(t,'tax').toFixed(2):'0.00'})
+     :'')+
+   '<div class="f"><label for="t-sc">Service charge ('+tcs+')</label><input id="t-sc" data-t="sc" inputmode="decimal" value="'+(t.scAuto!==false?rateCard(t).total:esc(t.sc))+'"></div>'+
+   '</div>'+(P?jptsHTML(t):jfareHTML(t))+'<p class="rate" id="ratehint">'+rateHTML(t)+'</p><div id="calc">'+calcHTML(t)+'</div></section>';
+  /* Quote */
+  h+='<section class="sec"><div class="sec-h"><h3>Customer quote</h3>'+(t.quoteSent?'<span class="chip s-quoted">Sent '+esc(t.quoteSent)+'</span>':'')+'</div><div class="qwrap one"><div>'+
+   '<div class="f"><label for="t-qn">Note on the quote</label><textarea id="t-qn" data-t="quoteNote" rows="'+(P?5:3)+'">'+esc(noteOf(t))+'</textarea>'+(P?'<small>One note per line; each line is a row under NOTE.</small>':'')+'</div>'+
+   '<div class="qacts"><button type="button" class="btn b-pri b-sm" id="q-copy">Copy for WhatsApp</button><button type="button" class="btn b-sec b-sm" id="q-wa">Open WhatsApp</button><button type="button" class="btn b-sec b-sm" id="q-pdf">Download PDF</button>'+(t.status==='quote'?'<button type="button" class="btn b-acc b-sm" id="q-sent">Mark quote as sent</button>':'')+'</div></div>'+
+   '<div class="qprev" id="qprev">'+quoteHTML(t)+'</div></div></section>';
+  /* Changes after booking */
+  if(t.status==='booked'){var CH=t.changes||[];
+    h+='<section class="sec"><div class="sec-h"><h3>Changes to booking</h3><span class="chip">'+inr0(HM_RATES.changes['Date change'])+' per request</span>'+(CH.length&&A?'<div class="right"><span class="note" style="margin:0">Change charges: <b>'+inr(chgTotal(t))+'</b></span></div>':'')+'</div>'+
+     (CH.length?'<div class="tw"><table class="list"><thead><tr><th>Date</th><th>Change</th><th>Details</th><th class="r">Charge</th><th>By</th><th></th></tr></thead><tbody>'+CH.map(function(c){return '<tr><td>'+fds(c.date)+'</td><td><b>'+esc(c.kind)+'</b></td><td>'+esc(c.note||'—')+'</td><td class="r num">'+inr(c.amt)+'</td><td>'+esc(sname(c.by)||'—')+'</td><td style="white-space:nowrap">'+(canInv()?'<button type="button" class="btn b-link" data-chinv="'+esc(c.id)+'">'+(c.invoiced?'Invoice again':'Invoice')+'</button>':'')+(A?'<button type="button" class="btn b-link" data-chrm="'+esc(c.id)+'">Remove</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="note" style="margin:0 0 10px">Record date changes, seats, meals and Fast Forward the client asks for after booking. Each is charged per request.</p>')+
+     '<div class="fg" style="margin-top:10px;align-items:end">'+
+      '<div class="f"><label for="c-kind">Change</label><select id="c-kind">'+Object.keys(HM_RATES.changes).map(function(k){return '<option>'+esc(k)+'</option>'}).join('')+'</select></div>'+
+      '<div class="f"><label for="c-date">Date</label><input id="c-date" type="date" value="'+TODAY+'"></div>'+
+      '<div class="f"><label for="c-amt">Charge ('+tcs+')</label><input id="c-amt" inputmode="decimal" value="'+HM_RATES.changes['Date change']+'"></div>'+
+      '<div class="f"><label for="c-by">Done by</label><select id="c-by">'+staffOpts(staff(meId())?meId():t.by)+'</select></div>'+
+      '<div class="f"><label for="c-note">Details (optional)</label><input id="c-note" placeholder="e.g. Moved to 22 Nov"></div>'+
+      '<div class="f"><button type="button" class="btn b-acc" id="c-add">Add change</button></div></div></section>'}
+  /* Check-ins */
+  var C=ciFor(t);
+  h+='<section class="sec"><div class="sec-h"><h3>Check-ins</h3></div>'+(t.status!=='booked'?'<p class="note" style="margin:0">When you mark this ticket as booked, each journey is added to Check-ins with its reminders.</p>':
+   (C.length?'<ul class="cil">'+C.sort(function(a,b){return a.jk-b.jk}).map(function(c){return '<li><b>'+esc(c.from)+' → '+esc(c.to)+'</b><span>'+esc(((c.al==='XX'&&c.alOther)?c.alOther:(AIRLINES[c.al]||{}).n)||c.al)+' '+esc(c.fno)+' · '+fdw(c.dep)+', '+t12(c.dep.slice(11,16))+'</span>'+(c.done?'<span class="chip c-ok">Checked in</span>':'<span class="chip">Reminder set</span>')+'<span class="note" style="margin:0">'+esc(sname(c.who)||'')+'</span></li>'}).join('')+'</ul><p class="note">Times are taken as entered on the ticket. For flights leaving from outside India, check the reminder time in Check-ins.</p>':
+   '<p class="note" style="margin:0">'+(!/^[A-Z0-9]{6}$/.test(t.pnr||'')?'Add the 6-character PNR':!leadLast(t)?'Add the lead passenger’s last name':'Add each flight’s number, date and departure time')+' to set up the check-in.</p>'))+'</section>';
+  h+='<section class="sec"><div class="sec-h"><h3>Notes</h3></div><div class="f"><textarea id="t-notes" data-t="notes" rows="2" placeholder="Baggage, meal requests, special assistance, refund rules…">'+esc(t.notes)+'</textarea></div></section>';
+  h+='<section class="sec"><div class="sec-h"><h3>Activity</h3>'+(saved(t)?'<div class="right"><button type="button" class="btn b-danger b-sm" id="del">Delete ticket</button></div>':'')+'</div><ul class="log">'+((t.log||[]).slice().reverse().slice(0,20).map(function(l){return '<li>'+esc(l.at)+' · <b>'+esc(l.by)+'</b> · '+esc(l.text)+'</li>'}).join('')||'<li>Nothing yet.</li>')+'</ul></section>';
+  $('main').innerHTML=h;
+}
+function refreshCalc(){if(!cur)return;var t=cur;if(t.type==='points'){var mi=$('t-miles'),tx=$('t-taxes'),ms=optSum(t,'pts'),ts=optSum(t,'tax');if(mi)mi.placeholder=ms!=null?String(ms):'0';if(tx)tx.placeholder=ts!=null?ts.toFixed(2):'0.00'}if($('calc'))$('calc').innerHTML=calcHTML(t);if($('ratehint'))$('ratehint').innerHTML=rateHTML(t);if($('qprev'))$('qprev').innerHTML=quoteHTML(t);if(t.scAuto!==false&&$('t-sc')&&document.activeElement!==$('t-sc'))$('t-sc').value=rateCard(t).total;$('ehw').innerHTML=ehHTML(t)}
+
+/* ---------- Quote ---------- */
+function jLabel(t,J,i){return J.length===2&&J[0][0].from&&J[0][0].from===J[1][J[1].length-1].to?(i?'Return':'Outbound'):J.length>1?'Journey '+(i+1):'Flight'}
+function dmy(d){return fdmy(d)}
+function itinHTML(t){
+  var J=journeys(t),p=pax(t),m=isMember(t),feePax=r2(sc(t)/p),rows=0,body='';
+  J.forEach(function(j,i){var x=jx(t,j),n=j.length,last=j[n-1],R=[],via=j.slice(0,-1).map(function(s){return s.to}),lay=[];
+    for(var k=1;k<n;k++){var L=layover(j[k-1],j[k]);if(L&&L.min>=0)lay.push(hm(L.min).toUpperCase().replace('H','HR ').replace('M','MIN').replace(/\s+/g,' '))}
+    var dur=n===1?(j[0].dur||''):lay.join(' / ');
+    var plus=function(s){return +s.plus>0?' (+'+s.plus+')':''};
+    if(n===1){R.push(['<td rowspan="2">'+esc(j[0].fno||'')+'</td>','<td>'+esc(j[0].from||'')+'</td>','<td rowspan="2">NON-STOP</td>','<td>'+esc(j[0].to||'')+'</td>']);
+      R.push(['<td>'+esc(j[0].dep||'')+'</td>','<td>'+esc((j[0].arr||'')+plus(j[0]))+'</td>'])}
+    else{R.push(['<td rowspan="2">'+esc(j[0].fno||'')+'</td>','<td>'+esc(j[0].from||'')+'</td>','<td>'+esc(via.join(' / '))+'</td>','<td>'+esc(last.to||'')+'</td>']);
+      R.push(['<td>'+esc(j[0].dep||'')+'</td>','<td>'+esc((j[0].arr||'')+plus(j[0]))+'</td>','<td></td>']);
+      for(var k2=1;k2<n;k2++){var s=j[k2],end=k2===n-1;R.push(['<td>'+esc(s.fno||'')+'</td>','<td></td>','<td>'+esc(s.dep||'')+(end?'':' → '+esc((s.arr||'')+plus(s)))+'</td>','<td>'+(end?esc((s.arr||'')+plus(s)):'')+'</td>'])}}
+    var fare=num(x.fare),fc=fare!=null?nf(fare)+'/-'+(x.inc?' '+esc(x.inc.toUpperCase()):''):'—';
+    R[0]=['<td rowspan="'+R.length+'">'+dmy(j[0].date)+'</td>'].concat(R[0]).concat(['<td rowspan="'+R.length+'">'+esc(dur)+'</td>','<td rowspan="'+R.length+'">'+esc(jAir(t,j).toUpperCase())+'</td>','<td rowspan="'+R.length+'">'+esc((t.cabin||'Economy').toUpperCase())+'</td>','<td rowspan="'+R.length+'">'+fc+'</td>']);
+    if(i>0){body+='<tr class="gap"><td colspan="9"></td></tr>';rows++}
+    R.forEach(function(r){body+='<tr>'+r.join('')+'</tr>';rows++});
+  });
+  if(!J.length)return '<article class="quote itq"><div class="qh"><img src="'+LOGO+'" alt="Aura Voyages"><div><b>TRAVEL ITINERARY</b>'+fd(TODAY)+'</div></div><p class="note">Add the flights to see the itinerary here.</p></article>';
+  body=body.replace('</tr>','<td rowspan="'+rows+'" class="fee">'+nf(feePax)+'/- PER PAX<br>+18% GST</td></tr>');
+  return '<article class="quote itq"><div class="qh"><img src="'+LOGO+'" alt="Aura Voyages"><div><b>FLIGHT QUOTE</b>'+fd(TODAY)+'</div></div>'+
+   '<div class="itw"><table class="itab"><thead><tr><th colspan="10" class="ttl">TRAVEL ITINERARY FOR '+esc((t.client||'CLIENT').toUpperCase())+'</th></tr><tr><th>DATE OF TRAVEL</th><th>FLIGHT NO.</th><th>DEP</th><th>VIA</th><th>ARRIVAL</th><th>LAYOVER/ DURATION</th><th>AIRLINE</th><th>CLASS</th><th>FARE PER PAX</th><th>HM '+(m?'MEMBER ':'')+'SERVICE FEE +18% GST</th></tr></thead><tbody>'+body+'</tbody>'+
+   '<tfoot><tr><td colspan="10">'+(fareTotal(t)!=null?'Total for '+p+' passenger'+(p===1?'':'s')+': fares '+inr(fareTotal(t))+' + service fee '+inr(sc(t))+' + GST '+inr(gst(t))+' = <b>'+inr(clientPays(t))+'</b>':'Add the fare per passenger for each journey to see the total.')+'</td></tr></tfoot></table></div>'+
+   '<div class="qf">'+esc(t.quoteNote||'')+'<br>Aura Voyages · Suite 400, Meridian Tower, Demo City · concierge@auravoyages.example</div></article>';
+}
+function ptsHTML(t){
+  var J=journeys(t),m=isMember(t),body='';
+  J.forEach(function(j,i){var n=j.length,last=j[n-1],F=[],via=j.slice(0,-1).map(function(s){return s.to}),lay=[];
+    for(var k=1;k<n;k++){var L=layover(j[k-1],j[k]);if(L&&L.min>=0)lay.push(hm(L.min).toUpperCase().replace('H','HR ').replace('M','MIN').replace(/\s+/g,' '))}
+    var dur=n===1?(j[0].dur||''):lay.join(' / '),plus=function(s){return +s.plus>0?' (+'+s.plus+')':''},O=jopts(t,j).filter(function(o){return num(o.pts)!=null||num(o.tax)!=null}),ns=n===1;
+    if(!O.length&&J.length===1&&(num(t.miles)!=null||num(t.taxes)!=null))O=[{cls:t.cabin,pts:num(t.miles)!=null?r2(num(t.miles)/pax(t)):'',tax:num(t.taxes)!=null?r2(num(t.taxes)/pax(t)):'',fee:'',actual:num(t.actual)!=null?r2(num(t.actual)/pax(t)):''}];
+    if(ns){F.push(['__FNO__','<td><b>'+esc(j[0].from||'')+'</b></td>','__VIA__','<td><b>'+esc(j[0].to||'')+'</b></td>']);F.push(['<td>'+esc(j[0].dep||'')+'</td>','<td>'+esc((j[0].arr||'')+plus(j[0]))+'</td>'])}
+    else{F.push(['<td rowspan="2">'+esc(j[0].fno||'')+'</td>','<td><b>'+esc(j[0].from||'')+'</b></td>','<td><b>'+esc(via.join(' / '))+'</b></td>','<td><b>'+esc(last.to||'')+'</b></td>']);F.push(['<td>'+esc(j[0].dep||'')+'</td>','<td>'+esc((j[0].arr||'')+plus(j[0]))+'</td>','<td></td>']);
+      for(var k2=1;k2<n;k2++){var s=j[k2],end=k2===n-1;F.push(['<td>'+esc(s.fno||'')+'</td>','<td></td>','<td>'+esc(s.dep||'')+(end?'':' → '+esc((s.arr||'')+plus(s)))+'</td>','<td>'+(end?esc((s.arr||'')+plus(s)):'')+'</td>'])}}
+    var N=Math.max(F.length,O.length||1);
+    if(ns){F[0][0]='<td rowspan="'+N+'">'+esc(j[0].fno||'')+'</td>';F[0][2]='<td rowspan="'+N+'">NON-STOP</td>';for(var a=F.length;a<N;a++)F.push(['<td></td>','<td></td>'])}
+    else for(var b=F.length;b<N;b++)F.push(['<td></td>','<td></td>','<td></td>','<td></td>']);
+    var OR=O.length?O.map(function(o,q){var rs=q===O.length-1?N-O.length+1:1,a=rs>1?' rowspan="'+rs+'"':'',fee=num(o.fee)!=null?num(o.fee):optFee(t,o.cls);
+      var actF=num(o.actual)!=null?num(o.actual):(J.length===1&&num(t.actual)!=null?r2(num(t.actual)/pax(t)):null);
+      var ptsV=num(o.pts),taxV=num(o.tax)||0;
+      var ppv=(actF!=null&&ptsV!=null&&ptsV>0)?((actF-taxV)/ptsV):null;
+      var cs=curSym(t.currency||'INR').trim();
+      var symPfx=(t.currency&&t.currency!=='INR')?cs+' ':'';
+      var sfx=(!t.currency||t.currency==='INR')?'/-':'';
+      return '<td'+a+'>'+esc(String(o.cls||'').toUpperCase())+'</td><td'+a+'>'+(num(o.pts)!=null?nf(num(o.pts)):'')+'</td><td'+a+'>'+(num(o.tax)!=null?symPfx+nf(num(o.tax))+sfx:'')+'</td><td'+a+'>'+nf(fee)+'/- +18% GST</td><td'+a+'>'+(actF!=null?symPfx+nf(actF)+sfx:'')+'</td><td'+a+'>'+(ppv!=null?curSym(t.currency||'INR')+ppv.toFixed(2):'')+'</td>'}):['<td rowspan="'+N+'">'+esc((t.cabin||'').toUpperCase())+'</td><td rowspan="'+N+'"></td><td rowspan="'+N+'"></td><td rowspan="'+N+'"></td><td rowspan="'+N+'"></td><td rowspan="'+N+'"></td>'];
+    if(i>0)body+='<tr class="gap"><td colspan="13"></td></tr>';
+    for(var r=0;r<N;r++){body+='<tr>'+(r===0?'<td rowspan="'+N+'">'+dmy(j[0].date)+'</td>':'')+F[r].join('')+(r===0?'<td rowspan="'+N+'">'+esc(dur)+'</td><td rowspan="'+N+'">'+esc(jAir(t,j).toUpperCase())+'</td>':'')+(OR[r]||'')+'</tr>'}
+  });
+  var NL=noteOf(t).split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  return '<article class="quote itq"><div class="itw"><table class="itab ptab"><thead><tr><th colspan="13" class="lg"><img src="'+LOGO+'" alt="Aura Voyages"></th></tr><tr><th colspan="13" class="ttl">TRAVEL ITINERARY FOR '+esc((t.client||'CLIENT').toUpperCase())+'</th></tr><tr><th>DATE OF TRAVEL</th><th>FLIGHT NO.</th><th>DEP</th><th>VIA</th><th>ARRIVAL</th><th>LAYOVER/ DURATION</th><th>AIRLINE</th><th>CLASS</th><th>POINT PER PAX</th><th>TAXES PER PAX</th><th>HM '+(m?'MEMBER ':'')+'SERVICE FEE +18% GST</th><th>ACTUAL FARE</th><th>PER POINT VALUE</th></tr></thead><tbody>'+
+   (body||'<tr><td colspan="13" class="note">Add the flights to see the itinerary here.</td></tr>')+'</tbody>'+
+   (NL.length?'<tfoot>'+NL.map(function(x,q){return '<tr>'+(q===0?'<th rowspan="'+NL.length+'" class="nt">NOTE</th>':'')+'<td colspan="12" class="nl">'+esc(x.toUpperCase())+'</td></tr>'}).join('')+'</tfoot>':'')+'</table></div>'+
+   '<div class="qf">Aura Voyages · Suite 400, Meridian Tower, Demo City · concierge@auravoyages.example</div></article>';
+}
+function quoteHTML(t){
+  if(t.type!=='points')return itinHTML(t);
+  return ptsHTML(t);
+  var J=journeys(t),P=t.type==='points',p=pax(t);
+  return '<article class="quote"><div class="qh"><img src="'+LOGO+'" alt="Aura Voyages"><div><b>FLIGHT QUOTE</b>'+fd(TODAY)+'</div></div>'+
+   '<h4>'+esc(t.client||'Client')+'</h4><div class="meta">'+p+' passenger'+(p===1?'':'s')+' · '+esc(t.cabin||'Economy')+(P&&viaName(t)?' · Award ticket with '+esc(viaName(t)):'')+'</div>'+
+   (J.map(function(j,i){return '<div class="qj"><h5>'+jLabel(t,J,i)+(j[0].date?' · '+fdw(j[0].date):'')+'</h5>'+j.map(function(s,k){var L=k?layover(j[k-1],s):null;
+      return (L&&L.min>=0?'<span class="ql">'+(L.change?'Change airports '+esc(L.at)+' → '+esc(L.change):'Layover in '+esc(L.at))+' · '+hm(L.min)+'</span>':'')+
+       '<div class="qs"><div><b>'+esc(s.from||'—')+' '+t12(s.dep)+' → '+esc(s.to||'—')+' '+t12(s.arr)+(+s.plus>0?' <sup>+'+s.plus+'</sup>':+s.plus<0?' <sup>'+s.plus+'</sup>':'')+'</b><small>'+(s.date?fdw(s.date):'')+'</small></div><div class="fl">'+esc(s.fno||'')+(s.dur?'<br>'+esc(s.dur):'')+'</div></div>'}).join('')+'</div>'}).join('')||'<p class="note">Add the flights to see them here.</p>')+
+   '<div class="qp"><div class="l">'+(P?(num(t.miles)?'<small>Miles needed: <b>'+nf(t.miles)+'</b></small>':'')+'<small>Airline taxes '+inr(num(t.taxes)||0)+' + service charge '+inr(sc(t))+' + 18% GST '+inr(gst(t))+'</small>':'<small>Total for '+p+' passenger'+(p===1?'':'s')+'</small>')+'</div><div class="r"><b class="num">'+inr(clientPays(t))+'</b><small>'+(p>1?inr(r2(clientPays(t)/p))+' per passenger':'Total payable')+'</small></div></div>'+
+   (P&&saves(t)>0?'<div class="qsave">You save '+inr(saves(t))+' against the cash fare of '+inr(num(t.actual))+'.</div>':'')+
+   '<div class="qf">'+esc(t.quoteNote||'')+'<br>Aura Voyages · Suite 400, Meridian Tower, Demo City · concierge@auravoyages.example</div></article>';
+}
+function quoteText(t){
+  var J=journeys(t),P=t.type==='points',p=pax(t);
+  if(P)return 'TRAVEL ITINERARY FOR '+(t.client||'').toUpperCase()+'\n'+(viaName(t)?'Award ticket with '+viaName(t)+'\n':'')+'\n'+
+   J.map(function(j){return dmy(j[0].date)+' · '+(jAir(t,j)||'')+'\n'+j.map(function(s,k){var L=k?layover(j[k-1],s):null;return (L&&L.min>=0?'  Layover in '+(L.at||'')+' · '+hm(L.min)+'\n':'')+(s.fno?s.fno+'  ':'')+(s.from||'')+' '+(s.dep||'')+' → '+(s.to||'')+' '+(s.arr||'')+(+s.plus>0?' (+'+s.plus+')':'')}).join('\n')+(j.length===1?' · Non-stop'+(j[0].dur?' · '+j[0].dur:''):'')+
+     jopts(t,j).filter(function(o){return o.cls||o.pts}).map(function(o){return '\n• '+(o.cls||'')+': '+(num(o.pts)!=null?nf(num(o.pts))+' points':'')+(num(o.tax)!=null?' + '+nf(num(o.tax))+'/- taxes':'')+' + service fee '+nf(num(o.fee)!=null?num(o.fee):optFee(t,o.cls))+'/- +18% GST (per pax)'}).join('')}).join('\n\n')+
+   '\n\nNOTE\n'+noteOf(t).split('\n').filter(Boolean).map(function(x){return '- '+x}).join('\n')+'\n\nAura Voyages';
+  if(!P)return 'TRAVEL ITINERARY FOR '+(t.client||'').toUpperCase()+'\n'+p+' passenger'+(p===1?'':'s')+' · '+(t.cabin||'Economy')+'\n\n'+
+   J.map(function(j,i){var x=jx(t,j),f=num(x.fare);return dmy(j[0].date)+' · '+(jAir(t,j)||'')+'\n'+j.map(function(s,k){var L=k?layover(j[k-1],s):null;return (L&&L.min>=0?'  Layover in '+(L.at||'')+' · '+hm(L.min)+'\n':'')+(s.fno?s.fno+'  ':'')+(s.from||'')+' '+(s.dep||'')+' → '+(s.to||'')+' '+(s.arr||'')+(+s.plus>0?' (+'+s.plus+')':'')}).join('\n')+(j.length===1?' · Non-stop'+(j[0].dur?' · '+j[0].dur:''):'')+'\nFare per pax: '+(f!=null?nf(f)+'/-':'—')+(x.inc?' '+x.inc:'')}).join('\n\n')+
+   '\n\nHM '+(isMember(t)?'member ':'')+'service fee: '+nf(r2(sc(t)/p))+'/- per pax + 18% GST'+(fareTotal(t)!=null?'\nTotal for '+p+' passenger'+(p===1?'':'s')+': '+inr(clientPays(t)):'')+'\n\n'+(t.quoteNote||'')+'\nAura Voyages';
+  return 'Flight quote for '+(t.client||'you')+'\n'+p+' passenger'+(p===1?'':'s')+' · '+(t.cabin||'Economy')+(P&&viaName(t)?' · award ticket with '+viaName(t):'')+'\n\n'+
+   J.map(function(j,i){return jLabel(t,J,i)+(j[0].date?' · '+fdw(j[0].date):'')+'\n'+j.map(function(s,k){var L=k?layover(j[k-1],s):null;
+     return (L&&L.min>=0?'  Layover in '+(L.at||'')+' · '+hm(L.min)+'\n':'')+(s.fno?s.fno+'  ':'')+(s.from||'')+' '+t12(s.dep)+' → '+(s.to||'')+' '+t12(s.arr)+(+s.plus>0?' (+'+s.plus+')':'')+(s.dur?' · '+s.dur:'')}).join('\n')}).join('\n\n')+'\n\n'+
+   (P?(num(t.miles)?'Miles needed: '+nf(t.miles)+'\n':'')+'Airline taxes '+inr(num(t.taxes)||0)+' + service charge '+inr(sc(t))+'\n':'')+
+   'Total: '+inr(clientPays(t))+(p>1?' ('+inr(r2(clientPays(t)/p))+' per passenger)':'')+(P&&saves(t)>0?'\nYou save '+inr(saves(t))+' against the cash fare of '+inr(num(t.actual)):'')+'\n\n'+(t.quoteNote||'')+'\nAura Voyages';
+}
+function copyText(x){
+  function done(){toast('Quote copied. Paste it into WhatsApp.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(done,fb);else fb();
+  function fb(){var a=document.createElement('textarea');a.value=x;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Select the quote text to copy it.')}a.remove()}
+}
+var H2P=['https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'];
+function loadOne(u){return new Promise(function(res,rej){var x=document.createElement('script');x.src=u;x.onload=res;x.onerror=function(){x.remove();rej()};document.head.appendChild(x)})}
+function loadH2P(){return window.html2pdf?Promise.resolve():loadOne(H2P[0]).catch(function(){return loadOne(H2P[1])})}
+function quotePDF(t,btn){
+  btn.disabled=true;btn.textContent='Preparing…';
+  loadH2P().then(function(){var SY=window.scrollY;window.scrollTo(0,0);var box=document.createElement('div');box.className='pdfbox wide';box.innerHTML=quoteHTML(t);document.body.appendChild(box);
+    return html2pdf().set({margin:[24,24,24,24],image:{type:'jpeg',quality:0.96},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'pt',format:'a4',orientation:'landscape'}}).from(box.firstChild).outputPdf('blob').then(function(blob){window.scrollTo(0,SY);
+      box.remove();var fn=('Flight quote '+(t.client||'')+' '+route(t).replace(/ → /g,'-')).trim().replace(/[\/\\:*?"<>|·]+/g,'-').slice(0,90)+'.pdf';
+      if(HMB.inShell)HMB.post({t:'download',filename:fn,data:blob});else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}})})
+  .catch(function(){toast('Couldn’t make the PDF here. Copy the quote for WhatsApp instead.')}).then(function(){btn.disabled=false;btn.textContent='Download PDF'});
+}
+
+/* ---------- Events ---------- */
+function segOf(el){var r=el.closest('[data-seg]');return r?(cur.segs||[]).filter(function(s){return s.id===r.dataset.seg})[0]:null}
+$('main').addEventListener('click',function(e){
+  var b,t=e.target;
+  if(b=t.closest('[data-tile]')){var tk=b.dataset.tile;if(tk==='cancelled'){fStatus='cancelled';render();return}}
+  if(b=t.closest('[data-new]')){var ntype=b.dataset.new;cur=newTicket(ntype);if(ntype==='cancelled'){cur.status='cancelled';cur.cancDate=TODAY;cur.refundStatus='pending_airline';}render();window.scrollTo(0,0);try{$('t-client').focus({preventScroll:true});}catch(ex){}return}
+  if(b=t.closest('[data-tdel]')){
+    e.stopPropagation();
+    var tid=b.dataset.tdel, tk=TICKETS.filter(function(x){return x.id===tid})[0];
+    if(!tk)return;
+    if(!b.classList.contains('arm')){
+      b.classList.add('arm');
+      b.style.background='#DC2626';b.style.color='#fff';b.style.borderColor='#DC2626';
+      b.innerHTML='<span style="font-weight:700;font-size:11px;padding:0 4px">Click again</span>';
+      setTimeout(function(){
+        if(b&&b.classList.contains('arm')){
+          b.classList.remove('arm');
+          b.style.background='#fff';b.style.color='var(--bad)';b.style.borderColor='#FECACA';
+          b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>';
+        }
+      },4000);
+      return;
+    }
+    tk.status='cancelled';syncCI(tk);
+    TICKETS=TICKETS.filter(function(x){return x.id!==tid});
+    render();HMB.flush();toast('Ticket deleted.');
+    return;
+  }
+  if(b=t.closest('[data-open]')){cur=TICKETS.filter(function(x){return x.id===b.dataset.open})[0];if(cur&&cur.status==='booked')syncCI(cur);render();window.scrollTo(0,0);return}
+  if(t.id==='export'){exportCSV();return}
+  if(!cur)return;var k=cur;
+  if(t.closest('[data-back]')){cur=null;render();window.scrollTo(0,0);return}
+  if(t.id==='t-toggle-paste'){var box=$('t-paste-box');if(box){box.style.display=box.style.display==='none'?'block':'none';if(box.style.display==='block')$('t-paste-area').focus();}return}
+  if(t.id==='t-btn-clear-paste'){var box=$('t-paste-box');if(box)box.style.display='none';return}
+  if(t.id==='t-btn-parse'){
+    var ptext=$('t-paste-area')?$('t-paste-area').value:'';
+    if(!ptext.trim()){toast('Paste ticket text first.');return}
+    var d=parseTicketDoc(ptext);
+    applyParsedToTicket(k, d);
+    touch(k);render();toast('Ticket details pre-filled! Review and save.');return
+  }
+  if(t.id==='btn-recd-airline'){
+    k.refundStatus='received_airline';
+    k.refundRecdDate=TODAY;
+    touch(k);render();toast('Refund marked as received from airline. Pending to client.');return
+  }
+  if(t.id==='btn-done-client'){
+    k.refundStatus='refunded_client';
+    k.refundClientDate=TODAY;
+    touch(k);render();toast('Refund marked as paid to client.');return
+  }
+
+  if(b=t.closest('[data-type]')){if(k.type!==b.dataset.type){k.type=b.dataset.type;if(k.type==='points'&&!k.prog)k.prog='';log(k,'Changed to '+typeLabel(k));touch(k);render()}return}
+  if(b=t.closest('[data-scope]')){if(k.scope!==b.dataset.scope){k.scope=b.dataset.scope;k.scopeSet=true;touch(k);render()}return}
+  if(t.closest('[data-addseg]')){var last=(k.segs||[])[k.segs.length-1];var ns=newSeg({from:last&&last.to?last.to:'',date:last?last.date:''});k.segs=(k.segs||[]).concat([ns]);touch(k);render();$('sf-'+ns.id).focus();if(last&&last.to)$('st-'+ns.id).focus();return}
+  if(t.closest('[data-addret]')){var J=journeys(k),j=J[J.length-1];var rs=j.slice().reverse().map(function(s){return newSeg({from:s.to,to:s.from})});k.segs=k.segs.concat(rs);touch(k);render();$('sn-'+rs[0].id).focus();toast('Return sectors added. Fill in the flight numbers, dates and times.');return}
+  if(b=t.closest('[data-rmseg]')){if(k.segs.length===1){k.segs=[newSeg()]}else k.segs=k.segs.filter(function(s){return s.id!==b.dataset.rmseg});touch(k);render();return}
+  if(b=t.closest('[data-opadd]')){k.jx=k.jx||{};var xj=k.jx[b.dataset.opadd]=k.jx[b.dataset.opadd]||{};var no={id:rid('o'),cls:(xj.opts||[]).length?'':(k.cabin||'Economy'),pts:'',tax:'',fee:'',actual:''};xj.opts=(xj.opts||[]).concat([no]);touch(k);render();$('oc-'+no.id).focus();return}
+  if(b=t.closest('[data-oprm]')){var jb2=b.closest('[data-jid]'),xj2=k.jx[jb2.dataset.jid];xj2.opts=xj2.opts.filter(function(z){return z.id!==b.dataset.oprm});touch(k);render();return}
+  if(t.closest('[data-rc]')){k.scAuto=true;k.sc='';touch(k);render();return}
+  if(b=t.closest('[data-st]')){var st=b.dataset.st;
+    if(st==='booked'){if(!k.by){toast('Choose who is handling this ticket first.');$('t-by').focus();return}if(!String(k.client||'').trim()){toast('Add the client’s name first.');$('t-client').focus();return}
+      k.status='booked';if(!k.bookedOn)k.bookedOn=TODAY;log(k,'Booked'+(k.pnr?' · PNR '+k.pnr:''));touch(k);var n=ciFor(k).length;render();toast(n?'Booked. '+n+' check-in'+(n===1?'':'s')+' set up.':'Booked. Add the PNR, last name and flight times to set up the check-in.');return}
+    if(st==='cancelled'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to cancel';return}k.status='cancelled';k.cancDate=TODAY;k.cancOriginalFare=clientPays(k)||0;k.refundStatus='pending_airline';k.refundDue=Math.max(0,k.cancOriginalFare-(+k.cancPenalty||0));k.refundClientAmt=Math.max(0,k.refundDue-(+k.cancFee||0));log(k,'Ticket cancelled & moved to refund tracking');touch(k);render();toast('Ticket cancelled. Fill in refund details in the red section below.');return}
+    k.status='quote';log(k,'Reopened as a quote');touch(k);render();return}
+  if(t.closest('[data-inv]')){k.invoiced=true;k.invSig=invSig(k);touch(k);HMB.flush();
+    var cab=rateCab(k),desc=route(k).replace(/ → /g,'-');
+    HMB.post({t:'goto',page:'invoices',extra:{view:'new',prefill:{client:k.client,from:'ticket',lines:[{type:'Tickets',desc:desc,cost:k.type==='points'?(taxesV(k)||0):(fareTotal(k)||0),charge:sc(k),tk:(k.type==='points'?'Points':'Revenue')+' · '+(scope(k)==='dom'?'Domestic':'International'),tdate:firstDate(k),person:(function(){var cl=String(k.client||'').toLowerCase().replace(/^(mr|mrs|ms|miss|dr)\.?\s+/,'').trim(),N=names(k);return N.some(function(n){return n.toLowerCase().replace(/^(mr|mrs|ms|miss|mstr|dr)\.?\s+/,'').trim()===cl})?'':N.join(', ')})(),ref:k.pnr||'',airline:(function(){var n=[];journeys(k).forEach(function(j){var a=jAir(k,j);if(a&&n.indexOf(a)<0)n.push(a)});return n.join(' / ')})(),cabin:cab,trip:legs(k)===2?'Return':'One way',pax:pax(k)}]}}});
+    if(!HMB.inShell)toast('Open Invoices to finish this invoice.');return}
+  if(t.id==='del'||t.id==='del-top'){if(!t.classList.contains('arm')){t.classList.add('arm');t.textContent='Click again to delete';return}k.status='cancelled';syncCI(k);TICKETS=TICKETS.filter(function(x){return x!==k});cur=null;render();HMB.flush();toast('Ticket deleted.');return}
+  if(t.id==='c-add'){if(!$('c-by').value){toast('Choose who made the change.');$('c-by').focus();return}var amt=num($('c-amt').value);if(amt==null){toast('Enter the charge.');$('c-amt').focus();return}
+    var ch={id:rid('c'),kind:$('c-kind').value,date:$('c-date').value||TODAY,amt:r2(amt),by:$('c-by').value,note:$('c-note').value.trim()};k.changes=(k.changes||[]).concat([ch]);log(k,ch.kind+' change recorded ('+inr(ch.amt)+')');touch(k);render();toast(ch.kind+' change added.');return}
+  if(b=t.closest('[data-chrm]')){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again';return}var gone=(k.changes||[]).filter(function(c){return c.id===b.dataset.chrm})[0];k.changes=k.changes.filter(function(c){return c!==gone});log(k,'Removed '+gone.kind+' change');touch(k);render();return}
+  if(b=t.closest('[data-chinv]')){var cg=(k.changes||[]).filter(function(c){return c.id===b.dataset.chinv})[0];cg.invoiced=true;touch(k);HMB.flush();
+    HMB.post({t:'goto',page:'invoices',extra:{view:'new',prefill:{client:k.client,from:'ticket',lines:[{type:cg.kind==='Date change'?'Date Change':cg.kind==='Fast Forward'?'Fast Forward':'Booking changes',desc:route(k)+(k.pnr?' · PNR '+k.pnr:'')+(cg.note?' · '+cg.note:''),cost:0,charge:cg.amt,chg:cg.kind,qty:1}]}}});return}
+  if(t.id==='q-copy'){copyText(quoteText(k));return}
+  if(t.id==='q-wa'){var m=member(k.client),ph=m&&m.phone?String(m.phone).replace(/\D/g,''):'';if(ph.length===10)ph='91'+ph;window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(quoteText(k)),'_blank');return}
+  if(t.id==='q-pdf'){quotePDF(k,t);return}
+  if(t.id==='q-sent'){k.quoteSent=stamp();log(k,'Quote sent');touch(k);render();toast('Marked as sent.');return}
+});
+$('main').addEventListener('input',function(e){
+  var t=e.target,k;
+  if(t.id==='q'){q=t.value;render();return}
+  if(!cur)return;var x=cur;
+  if(t.name==='t_trip_type'){
+    if(t.value==='roundtrip'){
+      var J=journeys(x);
+      if(J.length===1){
+        var j=J[0];
+        var rs=j.slice().reverse().map(function(s){return newSeg({from:s.to,to:s.from})});
+        x.segs=x.segs.concat(rs);
+        touch(x);render();toast('Return journey added for Round Trip.');return
+      }
+    }
+    return;
+  }
+  if(t.id==='t-file-input'){
+    var file=t.files[0];
+    if(!file) return;
+    if(file.type.indexOf('image/')===0){
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        var prev=$('t-preview-box');
+        if(prev){
+          prev.style.display='block';
+          prev.innerHTML='<div style="background:#fff;border:1px solid #B0C4DE;padding:8px;border-radius:6px;display:flex;align-items:center;gap:10px;"><img src="'+ev.target.result+'" style="max-height:80px;border-radius:4px;border:1px solid #ccc;"><div><b>Screenshot uploaded: '+esc(file.name)+'</b><p style="margin:2px 0 0;font-size:11px;color:#555;">Visible while editing. Paste any text from it below if needed.</p></div></div>';
+        }
+        toast('Screenshot uploaded. Paste ticket text if available, or review and fill.');
+      };
+      reader.readAsDataURL(file);
+    } else {
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        var txt=ev.target.result;
+        var d=parseTicketDoc(txt);
+        applyParsedToTicket(x, d);
+        touch(x);render();toast('Ticket file parsed! Details pre-filled.');
+      };
+      reader.readAsText(file);
+    }
+    return;
+  }
+
+  if((k=t.dataset.t)&&t.tagName!=='SELECT'){
+    if(k==='sc'){x.scAuto=false;x.sc=num(t.value)==null?'':num(t.value)}
+    else if(k==='pnr'){x.pnr=t.value.toUpperCase().replace(/\s/g,'').slice(0,6)}
+  if(k==='cancPenalty'||k==='cancFee'||k==='cancOriginalFare'){
+    var orig=num($('t-canc-orig')?$('t-canc-orig').value:x.cancOriginalFare)||clientPays(x)||0;
+    var pen=num($('t-canc-pen')?$('t-canc-pen').value:x.cancPenalty)||0;
+    var fee=num($('t-canc-fee')?$('t-canc-fee').value:x.cancFee)||0;
+    x.refundDue=Math.max(0,orig-pen);
+    x.refundClientAmt=Math.max(0,x.refundDue-fee);
+    if($('t-ref-due')) $('t-ref-due').value=x.refundDue;
+    if($('t-ref-client')) $('t-ref-client').value=x.refundClientAmt;
+    touch(x);return
+  }
+
+    else x[k]=t.value;
+    touch(x);if(k==='client'){$('ehw').innerHTML=ehHTML(x)}refreshCalc();return}
+  if(k=t.dataset.op){var or=t.closest('[data-oid]'),jb=t.closest('[data-jid]'),xo=(x.jx||{})[jb.dataset.jid],op=xo&&(xo.opts||[]).filter(function(z){return z.id===or.dataset.oid})[0];if(!op)return;op[k]=k==='cls'?t.value:(num(t.value)==null?'':num(t.value));if(k==='cls'){var fi=$('of-'+op.id);if(fi)fi.placeholder=optFee(x,op.cls)}touch(x);if($('qprev'))$('qprev').innerHTML=quoteHTML(x);return}
+  if(k=t.dataset.jx){var jr=t.closest('[data-jid]');x.jx=x.jx||{};var o=x.jx[jr.dataset.jid]=x.jx[jr.dataset.jid]||{};o[k]=k==='fare'?(num(t.value)==null?'':num(t.value)):t.value;touch(x);refreshCalc();return}
+  if(k=t.dataset.sg){var s=segOf(t);if(!s)return;s[k]=(k==='from'||k==='to')?t.value.toUpperCase().replace(/[^A-Z]/g,''):k==='fno'?t.value.toUpperCase():t.value;touch(x);if($('qprev'))$('qprev').innerHTML=quoteHTML(x);return}
+});
+$('main').addEventListener('change',function(e){
+  var t=e.target,k;
+  if(t.id==='c-kind'){$('c-amt').value=HM_RATES.changes[t.value]||200;return}
+  if(t.id==='ftype'){fType=t.value;render();return}if(t.id==='fscope'){fScope=t.value;render();return}if(t.id==='fstatus'){fStatus=t.value;render();return}if(t.id==='fwho'){fWho=t.value;render();return}if(t.id==='fmonth'){fMonth=t.value;render();return}
+  if(!cur)return;var x=cur;
+  if(t.name==='t_trip_type'){
+    if(t.value==='roundtrip'){
+      var J=journeys(x);
+      if(J.length===1){
+        var j=J[0];
+        var rs=j.slice().reverse().map(function(s){return newSeg({from:s.to,to:s.from})});
+        x.segs=x.segs.concat(rs);
+        touch(x);render();toast('Return journey added for Round Trip.');return
+      }
+    }
+    return;
+  }
+  if(t.id==='t-file-input'){
+    var file=t.files[0];
+    if(!file) return;
+    if(file.type.indexOf('image/')===0){
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        var prev=$('t-preview-box');
+        if(prev){
+          prev.style.display='block';
+          prev.innerHTML='<div style="background:#fff;border:1px solid #B0C4DE;padding:8px;border-radius:6px;display:flex;align-items:center;gap:10px;"><img src="'+ev.target.result+'" style="max-height:80px;border-radius:4px;border:1px solid #ccc;"><div><b>Screenshot uploaded: '+esc(file.name)+'</b><p style="margin:2px 0 0;font-size:11px;color:#555;">Visible while editing. Paste any text from it below if needed.</p></div></div>';
+        }
+        toast('Screenshot uploaded. Paste ticket text if available, or review and fill.');
+      };
+      reader.readAsDataURL(file);
+    } else {
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        var txt=ev.target.result;
+        var d=parseTicketDoc(txt);
+        applyParsedToTicket(x, d);
+        touch(x);render();toast('Ticket file parsed! Details pre-filled.');
+      };
+      reader.readAsText(file);
+    }
+    return;
+  }
+
+  if(k=t.dataset.t){
+    if(t.tagName==='SELECT'){var old=x[k];x[k]=t.value;if(k==='by')log(x,'Handled by '+(sname(x.by)||'nobody'));if(k==='via'||k==='prog')log(x,(k==='via'?'Portal: ':'Programme: ')+viaName(x));touch(x);render();return}
+    if(k==='pnr'){t.value=x.pnr}
+    if(k==='client'||k==='pax'||k==='names'||k==='last'){touch(x);setTimeout(render,0);return}
+    return}
+  if(k=t.dataset.sg){var s=segOf(t);if(!s)return;if(k==='plus')s.plus=+t.value;if(!x.scopeSet){var g=guessScope(x);if(g)x.scope=g}touch(x);setTimeout(render,0);return}
+});
+function exportCSV(){
+  function c(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var rows=[['Status','Booked on','Type','Scope','Client','Passengers','Cabin','PNR','Booked through','Sectors','First travel date','Fare','Actual fare','Miles redeemed','Airline taxes','Per point value','Service charge','Client pays','Handled by']];
+  TICKETS.forEach(function(t){rows.push([STATUS[t.status],t.bookedOn||'',t.type==='points'?'Points':'Revenue',scope(t)==='dom'?'Domestic':'International',t.client,pax(t),t.cabin,t.pnr,viaName(t),route(t),firstDate(t),t.type==='points'?'':fareTotal(t),t.type==='points'?t.actual:'',t.type==='points'?t.miles:'',t.type==='points'?t.taxes:'',t.type==='points'&&cpp(t)!=null?cpp(t).toFixed(2):'',sc(t).toFixed(2),clientPays(t).toFixed(2),sname(t.by)])});
+  var csv='﻿'+rows.map(function(r){return r.map(c).join(',')}).join('\r\n'),fn='Tickets '+TODAY+'.csv';
+  if(HMB.inShell)HMB.post({t:'download',filename:fn,data:csv});else{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv]));a.download=fn;a.click()}
+}
+
+/* ---------- Shared data ---------- */
+HMB.reg('staff',{ro:true,get:function(){return STAFF},set:function(a){STAFF=a.filter(function(x){return !x.gone}).sort(function(a,b){return (a.n||'').localeCompare(b.n||'')})},key:function(x){return x.id}});
+HMB.reg('members',{ro:true,get:function(){return MEMBERS},set:function(a){MEMBERS=a},key:function(m){return m.id}});
+HMB.reg('settings',{ro:true,get:function(){return SETTINGS},set:function(a){SETTINGS=a},key:function(x){return x._k}});
+HMB.reg('tickets',{get:function(){return TICKETS},set:function(a){TICKETS=a},key:function(x){return x.id},prep:function(t){t.scVal=r2(sc(t));t.payVal=clientPays(t);t.chgVal=chgTotal(t)}});
+HMB.reg('checkins',{get:function(){return CHECKINS},set:function(a){CHECKINS=a},key:function(c){return c.id}});
+HMB.ready({
+  data:function(){if(cur&&TICKETS.some(function(x){return x.id===cur.id}))cur=TICKETS.filter(function(x){return x.id===cur.id})[0];render()},
+  ctx:function(){render()},
+  nav:function(m){if(m.open){cur=TICKETS.filter(function(x){return x.id===m.open})[0]||null}if(m.newTicket){cur=newTicket(m.newTicket)}render()}
+});
+render();
+setInterval(function(){var d=istDate();if(d!==TODAY){TODAY=d;if(!HMB.busy())render()}},300000);
+</script>
